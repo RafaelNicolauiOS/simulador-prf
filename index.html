@@ -14,10 +14,11 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#" id="brand">
-        <span class="brand-mark">PRF</span>
-        <span class="brand-text">Simulador <small>Certo ou Errado · estilo CEBRASPE</small></span>
+        <span class="brand-mark" id="brand-mark">PRF</span>
+        <span class="brand-text">Simulador <small id="brand-sub">Certo ou Errado · estilo CEBRASPE</small></span>
       </a>
-      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html">Edital</a></nav>
+      <nav class="concursos" aria-label="Concurso"><a href="index.html" data-c="prf">PRF</a><a href="pcmg.html" data-c="pcmg">PCMG</a><a href="pmerj.html" data-c="pmerj">PMERJ</a></nav>
+      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a></nav>
     </div>
   </header>
 
@@ -25,8 +26,8 @@
     <!-- INÍCIO -->
     <section id="view-home" class="view">
       <div class="hero">
-        <h1>Treine para a PRF no formato da banca</h1>
-        <p>Julgue cada item como <b>Certo</b> ou <b>Errado</b>. Na correção CEBRASPE, cada erro anula um acerto — deixar em branco não pontua nem desconta.</p>
+        <h1 id="hero-titulo">Treine para a PRF no formato da banca</h1>
+        <p id="hero-texto">Julgue cada item como <b>Certo</b> ou <b>Errado</b>. Na correção CEBRASPE, cada erro anula um acerto — deixar em branco não pontua nem desconta.</p>
       </div>
 
       <div class="grid-2">
@@ -127,7 +128,7 @@
         <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
         <p id="q-texto" class="q-text"></p>
 
-        <div class="answers">
+        <div class="answers" id="answers">
           <button class="btn-answer certo" data-resp="C" type="button"><kbd>C</kbd> Certo</button>
           <button class="btn-answer errado" data-resp="E" type="button"><kbd>E</kbd> Errado</button>
         </div>
@@ -198,6 +199,11 @@
       <div id="port-lista"></div>
     </section>
 
+    <!-- EDITAL (concursos com estrutura em window.ESTRUTURA) -->
+    <section id="view-edital" class="view doc" hidden>
+      <div id="edital-conteudo"></div>
+    </section>
+
     <!-- EVOLUÇÃO -->
     <section id="view-evolucao" class="view" hidden>
       <div class="hero">
@@ -212,7 +218,7 @@
     </section>
   </main>
 
-  <footer class="wrap footer">
+  <footer class="wrap footer" id="rodape">
     Itens elaborados no estilo CEBRASPE para estudo. Os marcados com o nome de uma prova foram adaptados (redação própria) de assuntos cobrados nela, e não reproduzem o texto oficial.
   </footer>
 

@@ -13,19 +13,24 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const N = +process.argv[2] || 20;
+// Uso: node tools/gerar-simulados.js [quantidade=20] [--concurso pcmg]
+const args = process.argv.slice(2);
+const iC = args.indexOf('--concurso');
+const CONC = iC >= 0 ? args[iC + 1] : null;
+const N = +args.filter((a, i) => i !== iC && i !== iC + 1)[0] || 20;
 const raiz = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(raiz, CONC ? CONC + '.html' : 'index.html'), 'utf8');
 const ctx = { window: {} };
 vm.createContext(ctx);
+if (CONC) { const inl = html.match(/<script>(window\.CONCURSO[\s\S]*?)<\/script>/); vm.runInContext(inl[1], ctx); }
 for (const m of html.matchAll(/<script src="(data\/[^"?]+)/g)) {
-  if (m[1].endsWith('simulados.js')) continue;
+  if (/simulados\.js$|\/estudo/.test(m[1])) continue;
   vm.runInContext(fs.readFileSync(path.join(raiz, m[1]), 'utf8'), ctx);
 }
-const BANCO = ctx.window.QUESTOES;
+const BANCO = ctx.window.QUESTOES.filter(q => (q.concurso || 'prf') === (CONC || 'prf'));
 
 // Distribuição (análise da prova objetiva PRF 2021) — total 120
-const BLOCOS = [
+const BLOCOS = CONC ? ctx.window.CONCURSO.prova.blocos.map(b => ({ bloco: b.bloco, itens: b.itens })) : [
   { bloco: 'I', itens: [['Língua Portuguesa', 18], ['Raciocínio Lógico-Matemático', 6], ['Informática', 7], ['Física', 5],
     ['Ética e Cidadania', 6], ['Geopolítica', 5], ['LINGUA', 8]] },
   { bloco: 'II', itens: [['Legislação de Trânsito', 30]] },
@@ -54,7 +59,7 @@ const filas = {};
 function fila(disc, gab) {
   const k = disc + '|' + gab;
   if (!filas[k]) {
-    const itens = BANCO.filter(q => q.disciplina === disc && q.gabarito === gab).map(q => q.id);
+    const itens = BANCO.filter(q => q.disciplina === disc && (gab === 'MC' || q.gabarito === gab)).map(q => q.id);
     filas[k] = { ordem: embaralhar(itens, rng(seedDe(k))), pos: 0, voltas: 0 };
   }
   return filas[k];
@@ -80,9 +85,13 @@ for (let s = 1; s <= N; s++) {
     for (const [discBase, n] of b.itens) {
       const discs = discBase === 'LINGUA' ? ['Língua Inglesa', 'Língua Espanhola'] : [discBase];
       for (const disc of discs) {
-        const nC = Math.floor(n / 2) + ((n % 2) && (s % 2) ? 1 : 0);
         const usados = new Set();
-        const ids = embaralhar(tirar(disc, 'C', nC, usados).concat(tirar(disc, 'E', n - nC, usados)), r);
+        let ids;
+        if (CONC) ids = embaralhar(tirar(disc, 'MC', n, usados), r);
+        else {
+          const nC = Math.floor(n / 2) + ((n % 2) && (s % 2) ? 1 : 0);
+          ids = embaralhar(tirar(disc, 'C', nC, usados).concat(tirar(disc, 'E', n - nC, usados)), r);
+        }
         if (ids.length !== n) throw new Error('Itens insuficientes em ' + disc);
         ids.forEach(id => { uso[id] = (uso[id] || 0) + 1; });
         if (discBase === 'LINGUA') sim.lingua[disc] = ids.map(id => ({ id, bloco: b.bloco }));
@@ -106,10 +115,11 @@ for (const [d, k] of Object.entries(rel)) console.log(d.padEnd(30), String(k.ban
 const compacto = simulados.map(s => ({
   id: s.id, nome: s.nome,
   i: s.itens.map(x => x.id + ':' + x.bloco).join(','),
-  ing: s.lingua['Língua Inglesa'].map(x => x.id).join(','),
-  esp: s.lingua['Língua Espanhola'].map(x => x.id).join(',')
+  ing: (s.lingua['Língua Inglesa'] || []).map(x => x.id).join(','),
+  esp: (s.lingua['Língua Espanhola'] || []).map(x => x.id).join(',')
 }));
 const out = '/* Gerado por tools/gerar-simulados.js — ' + N + ' simulados fixos no formato da prova objetiva PRF 2021. Não edite à mão. */\n' +
   'window.SIMULADOS = ' + JSON.stringify(compacto, null, 1) + ';\n';
-fs.writeFileSync(path.join(raiz, 'data', 'simulados.js'), out);
+const destino = CONC ? path.join(raiz, 'data', CONC, 'simulados.js') : path.join(raiz, 'data', 'simulados.js');
+fs.writeFileSync(destino, out);
 console.log('\nGerado data/simulados.js com', N, 'simulados.');

@@ -1,9 +1,34 @@
-/* Simulador PRF — Certo ou Errado (estilo CEBRASPE) */
+/* Simulador de questões — PRF (Certo/Errado) e outros concursos (múltipla escolha), configurável por window.CONCURSO */
 (function () {
   'use strict';
 
-  var BANCO = window.QUESTOES || [];
-  var STORE = 'prf-simulador-v1';
+  var ORDEM_PRF = ['Língua Portuguesa', 'Raciocínio Lógico-Matemático', 'Informática', 'Física', 'Ética e Cidadania',
+    'Geopolítica', 'Língua Inglesa', 'Língua Espanhola', 'Legislação de Trânsito', 'Direito Administrativo',
+    'Direito Constitucional', 'Direito Penal', 'Direito Processual Penal', 'Legislação Especial', 'Direitos Humanos'];
+  // Configuração padrão = PRF (Edital nº 1/2021). Outras páginas definem window.CONCURSO antes deste script.
+  var CFG = window.CONCURSO || {
+    id: 'prf', sigla: 'PRF', nome: 'PRF — Policial Rodoviário Federal', store: 'prf-simulador-v1',
+    formato: { tipo: 'certo_errado', erroDesconta: true },
+    ordem: ORDEM_PRF, padrao: 'Informática', rotuloEdital: 'Edital PRF',
+    prova: {
+      blocos: [
+        { bloco: 'I', minimo: 15, itens: [['Língua Portuguesa', 18], ['Raciocínio Lógico-Matemático', 6], ['Informática', 7],
+          ['Física', 5], ['Ética e Cidadania', 6], ['Geopolítica', 5], ['LINGUA', 8]] },
+        { bloco: 'II', minimo: 10, itens: [['Legislação de Trânsito', 30]] },
+        { bloco: 'III', minimo: 10, itens: [['Direito Administrativo', 7], ['Direito Constitucional', 7], ['Direito Penal', 5],
+          ['Direito Processual Penal', 5], ['Legislação Especial', 6], ['Direitos Humanos', 5]] }
+      ],
+      minimoTotal: 50, lingua: true, tempo: '4h30 para a prova objetiva e a discursiva',
+      nota: 'Distribuição por disciplina conforme a prova objetiva de 2021; o edital fixa apenas o total de cada bloco.'
+    }
+  };
+  var MC = CFG.formato.tipo === 'multipla';
+  var LETRAS = (CFG.formato.alternativas || ['A', 'B', 'C', 'D', 'E']);
+  function notaDe(c, e) { return CFG.formato.erroDesconta ? c - e : c; }
+  function rotResp(v) { return MC ? v : (v === 'C' ? 'Certo' : 'Errado'); }
+
+  var BANCO = (window.QUESTOES || []).filter(function (q) { return (q.concurso || 'prf') === CFG.id; });
+  var STORE = CFG.store;
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- Persistência (somente no navegador) ---------- */
@@ -64,6 +89,14 @@
       return '<p' + (/^• /.test(l) ? ' class="item"' : '') + '>' + h + '</p>';
     }).join('');
   }
+  function htmlAlternativas(q, resp) {
+    if (!q.alternativas) return '';
+    return '<ol class="alts">' + q.alternativas.map(function (t, i) {
+      var L = (LETRAS[i] || String.fromCharCode(65 + i));
+      var cls = L === q.gabarito ? ' class="gab"' : (resp === L ? ' class="sua"' : '');
+      return '<li' + cls + '><b>' + L + ')</b> ' + esc(t) + '</li>';
+    }).join('') + '</ol>';
+  }
   function embaralhar(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -79,8 +112,8 @@
     return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
   }
   function mostrar(view) {
-    ['home', 'quiz', 'result', 'portfolio', 'evolucao'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
-    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (view !== 'portfolio' && view !== 'evolucao' && a.dataset.view === 'home')); });
+    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital'].indexOf(view) < 0 && a.dataset.view === 'home')); });
     window.scrollTo(0, 0);
   }
 
@@ -119,14 +152,12 @@
   }
 
   function montarDisciplinas() {
-    var ORDEM = ['Língua Portuguesa', 'Raciocínio Lógico-Matemático', 'Informática', 'Física', 'Ética e Cidadania',
-      'Geopolítica', 'Língua Inglesa', 'Língua Espanhola', 'Legislação de Trânsito', 'Direito Administrativo',
-      'Direito Constitucional', 'Direito Penal', 'Direito Processual Penal', 'Legislação Especial', 'Direitos Humanos'];
+    var ORDEM = CFG.ordem || [];
     var pos = function (d) { var i = ORDEM.indexOf(d); return i < 0 ? 99 : i; };
     var ds = unicos(BANCO.map(function (q) { return q.disciplina; })).sort(function (a, b) { return pos(a) - pos(b); });
     var cont = function (d) { return BANCO.filter(function (q) { return q.disciplina === d; }).length; };
     selDisc.innerHTML = ds.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + ' (' + cont(d) + ')</option>'; }).join('');
-    if (ds.indexOf('Informática') >= 0) selDisc.value = 'Informática';
+    if (CFG.padrao && ds.indexOf(CFG.padrao) >= 0) selDisc.value = CFG.padrao;
     montarFontes();
     montarTopicos();
     montarTemas();
@@ -195,7 +226,7 @@
       html += '<h3>Últimas sessões</h3><ul class="hist">' + db.hist.slice(-5).reverse().map(function (h) {
         var d = new Date(h.d);
         return '<li><span>' + d.toLocaleDateString('pt-BR') + ' · ' + (h.modo === 'prova' ? (h.sim ? 'Simulado ' + h.sim.slice(1) : 'Prova completa') : h.modo === 'simulado' ? 'Simulado' : 'Treino') + '</span>' +
-          '<span><b>' + (h.c - h.e) + '</b> <span class="muted">líq. (' + h.c + '✓ ' + h.e + '✗ de ' + h.n + ')</span></span></li>';
+          '<span><b>' + notaDe(h.c, h.e) + '</b> <span class="muted">' + (CFG.formato.erroDesconta ? 'líq. ' : 'pts ') + '(' + h.c + '✓ ' + h.e + '✗ de ' + h.n + ')</span></span></li>';
       }).join('') + '</ul>';
       html += '<button type="button" class="link-btn" id="zerar">Zerar histórico</button>';
     } else {
@@ -226,14 +257,11 @@
   });
 
   /* ---------- Prova completa (Edital PRF nº 1/2021, item 9.12) ---------- */
-  var PROVA = [
-    { bloco: 'I', minimo: 15, itens: [['Língua Portuguesa', 18], ['Raciocínio Lógico-Matemático', 6], ['Informática', 7],
-      ['Física', 5], ['Ética e Cidadania', 6], ['Geopolítica', 5], ['LINGUA', 8]] },
-    { bloco: 'II', minimo: 10, itens: [['Legislação de Trânsito', 30]] },
-    { bloco: 'III', minimo: 10, itens: [['Direito Administrativo', 7], ['Direito Constitucional', 7], ['Direito Penal', 5],
-      ['Direito Processual Penal', 5], ['Legislação Especial', 6], ['Direitos Humanos', 5]] }
-  ];
-  var MINIMO_TOTAL = 50;
+  var PROVA = CFG.prova.blocos;
+  var MINIMO_TOTAL = CFG.prova.minimoTotal;
+  var TOTAL_PROVA = PROVA.reduce(function (s, b) { return s + b.itens.reduce(function (t, p) { return t + p[1]; }, 0); }, 0);
+  function rotBloco(b) { return /^[IVX]+$/.test(b) ? 'Bloco ' + b : b; }
+  if (!CFG.prova.lingua) { var lf = document.querySelector('#lingua'); if (lf) lf.closest('.field').hidden = true; }
   var SIMULADOS = window.SIMULADOS || [];
   var POR_ID = {};
   BANCO.forEach(function (q) { POR_ID[q.id] = q; });
@@ -250,8 +278,9 @@
   function itensSimulado(id) {
     var sm = SIMULADOS.filter(function (x) { return x.id === id; })[0];
     if (!sm) return null;
+    var base = sm.i.split(',').map(function (p) { var a = p.split(':'); return { q: POR_ID[a[0]], bloco: a.slice(1).join(':') }; });
+    if (!CFG.prova.lingua) return base.filter(function (x) { return x.q; });
     var lingua = $('#lingua').value === 'Língua Espanhola' ? sm.esp : sm.ing;
-    var base = sm.i.split(',').map(function (p) { var a = p.split(':'); return { q: POR_ID[a[0]], bloco: a[1] }; });
     var ling = lingua.split(',').map(function (id2) { return { q: POR_ID[id2], bloco: 'I' }; });
     // língua estrangeira entra no fim do Bloco I, como na prova
     var fimI = 0; base.forEach(function (x, i) { if (x.bloco === 'I') fimI = i + 1; });
@@ -270,6 +299,7 @@
         // só repete itens quando a disciplina não tem pendentes suficientes (fim da rodada)
         var pool = pend.length >= par[1] ? pend : todos;
         if (pool === todos) pool = pend.concat(embaralhar(todos.filter(function (q) { return !pendente(q); })).slice(0, par[1] - pend.length));
+        if (MC) { embaralhar(pool).slice(0, par[1]).forEach(function (q) { lista.push({ q: q, bloco: b.bloco }); }); return; }
         // metade Certo, metade Errado (aprox.), para não favorecer chute
         var cs = embaralhar(pool.filter(function (q) { return q.gabarito === 'C'; }));
         var es = embaralhar(pool.filter(function (q) { return q.gabarito === 'E'; }));
@@ -283,11 +313,11 @@
   }
 
   function resumoProva() {
-    $('#prova-resumo').innerHTML = '<b>120 itens · nota = acertos − erros</b>' + PROVA.map(function (b) {
+    $('#prova-resumo').innerHTML = '<b>' + TOTAL_PROVA + ' ' + (MC ? 'questões' : 'itens') + ' · nota = ' + (CFG.formato.erroDesconta ? 'acertos − erros' : 'número de acertos') + '</b>' + PROVA.map(function (b) {
       var n = b.itens.reduce(function (s, p) { return s + p[1]; }, 0);
-      return '<div style="margin-top:8px"><b>Bloco ' + b.bloco + '</b> (' + n + ' itens, mínimo ' + b.minimo + ' pontos): ' +
+      return '<div style="margin-top:8px"><b>' + esc(rotBloco(b.bloco)) + '</b> (' + n + (MC ? ' questões' : ' itens') + (b.minimo != null ? ', mínimo ' + b.minimo + ' pontos' : '') + '): ' +
         b.itens.map(function (p) { return (p[0] === 'LINGUA' ? 'Língua estrangeira' : p[0]) + ' ' + p[1]; }).join(' · ') + '</div>';
-    }).join('') + '<div style="margin-top:8px">Mínimo de ' + MINIMO_TOTAL + ' pontos no total. Distribuição por disciplina conforme a prova objetiva de 2021; o edital fixa apenas o total de cada bloco.</div>';
+    }).join('') + '<div style="margin-top:8px">' + (MINIMO_TOTAL != null ? 'Mínimo de ' + MINIMO_TOTAL + ' pontos no total. ' : '') + esc(CFG.prova.nota || '') + '</div>';
   }
 
   function aplicarModo() {
@@ -298,8 +328,8 @@
       resumoProva();
       montarSimuladosFixos();
       var qual = $('#prova-qual').value;
-      $('#setup-info').textContent = (qual ? 'Simulado fixo: sempre os mesmos 120 itens, para você comparar sua evolução. ' :
-        'Prova aleatória com itens que você ainda não respondeu. ') + 'Tempo oficial: 4h30 para a prova objetiva e a discursiva.';
+      $('#setup-info').textContent = (qual ? 'Simulado fixo: sempre os mesmos ' + TOTAL_PROVA + (MC ? ' questões' : ' itens') + ', para você comparar sua evolução. ' :
+        'Prova aleatória com ' + (MC ? 'questões' : 'itens') + ' que você ainda não respondeu. ') + (CFG.prova.tempo ? 'Tempo oficial: ' + CFG.prova.tempo + '.' : '');
       $('#setup button[type=submit]').disabled = false;
     } else atualizarInfo();
   }
@@ -343,16 +373,29 @@
 
   function render() {
     var q = S.lista[S.i], n = S.lista.length, r = S.resp[q.id];
-    $('#contador').textContent = 'Item ' + (S.i + 1) + ' de ' + n + (S.blocos ? ' · Bloco ' + S.blocos[S.i] : '');
+    $('#contador').textContent = 'Item ' + (S.i + 1) + ' de ' + n + (S.blocos ? ' · ' + rotBloco(S.blocos[S.i]) : '');
     $('#progress-bar').style.width = ((S.i + 1) / n * 100) + '%';
     $('#q-tema').textContent = S.modo === 'prova' ? q.disciplina : q.tema;
     $('#q-id').textContent = '#' + q.id;
-    $('#q-fonte').textContent = q.fonte ? q.fonte + (q.ref ? ' · ' + q.ref : '') : (q.topico ? 'Edital PRF · item ' + q.topico.split(' ')[0] : '');
+    $('#q-fonte').textContent = q.fonte ? q.fonte + (q.ref ? ' · ' + q.ref : '') : (q.topico ? (CFG.rotuloEdital || 'Edital') + ' · item ' + q.topico.split(' ')[0] : '');
     $('#q-fonte').hidden = !q.fonte && !q.topico;
     $('#q-texto').textContent = q.enunciado;
 
     var travado = S.modo === 'treino' && S.revelado[q.id];
-    document.querySelectorAll('.btn-answer').forEach(function (b) {
+    var box = $('#answers');
+    if (q.alternativas) {
+      box.className = 'answers answers-mc';
+      box.innerHTML = q.alternativas.map(function (t, i) {
+        var L = LETRAS[i] || String.fromCharCode(65 + i);
+        var extra = travado ? (L === q.gabarito ? ' gab' : '') : '';
+        return '<button class="btn-answer alt' + extra + '" data-resp="' + L + '" type="button"><kbd>' + L + '</kbd><span>' + esc(t) + '</span></button>';
+      }).join('');
+    } else if (!box.querySelector('[data-resp="C"]')) {
+      box.className = 'answers';
+      box.innerHTML = '<button class="btn-answer certo" data-resp="C" type="button"><kbd>C</kbd> Certo</button>' +
+        '<button class="btn-answer errado" data-resp="E" type="button"><kbd>E</kbd> Errado</button>';
+    }
+    box.querySelectorAll('.btn-answer').forEach(function (b) {
       var v = b.dataset.resp;
       b.classList.toggle('sel', r === v);
       b.classList.toggle('dim', !!r && r !== v);
@@ -364,7 +407,7 @@
       var ok = r === q.gabarito;
       fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
       fb.innerHTML = '<h4>' + (ok ? '✓ Você acertou' : '✗ Você errou') + ' — gabarito: ' +
-        (q.gabarito === 'C' ? 'CERTO' : 'ERRADO') + '</h4><div class="coment-corpo">' + comentarioHtml(q.comentario) + '</div>';
+        rotResp(q.gabarito).toUpperCase() + '</h4><div class="coment-corpo">' + comentarioHtml(q.comentario) + '</div>';
       fb.hidden = false;
     } else {
       fb.hidden = true;
@@ -460,7 +503,7 @@
       else if (r === q.gabarito) { c++; t.c++; }
       else e++;
     });
-    var liq = c - e, n = S.lista.length;
+    var liq = notaDe(c, e), n = S.lista.length;
     var por = {};
     S.lista.forEach(function (q) {
       var k = por[q.disciplina] = por[q.disciplina] || { c: 0, e: 0, b: 0, n: 0 }, r = S.resp[q.id];
@@ -476,8 +519,10 @@
     $('#r-brancos').textContent = b;
     $('#r-tempo').textContent = fmtTempo(S.fim - S.inicio);
     var pct = Math.round((Math.max(liq, 0) / n) * 100);
-    $('#r-msg').textContent = 'Nota líquida = acertos − erros. Você aproveitou ' + pct + '% do total possível (' + n + ' pontos).' +
-      (e > 0 && b === 0 && liq < n / 2 ? ' Dica: na CEBRASPE, deixar em branco itens de que você não tem segurança pode elevar a nota.' : '');
+    $('#r-msg').textContent = (CFG.formato.erroDesconta ? 'Nota líquida = acertos − erros. ' : 'Nota = número de acertos (erro não desconta). ') +
+      'Você aproveitou ' + pct + '% do total possível (' + n + ' pontos).' +
+      (CFG.formato.erroDesconta && e > 0 && b === 0 && liq < n / 2 ? ' Dica: na CEBRASPE, deixar em branco itens de que você não tem segurança pode elevar a nota.' : '') +
+      (!CFG.formato.erroDesconta && b > 0 ? ' Dica: como o erro não desconta, nunca deixe questão em branco.' : '');
 
     renderBlocos(liq);
     var avisoPort = $('#r-port');
@@ -496,11 +541,11 @@
 
     $('#revisao').innerHTML = S.lista.map(function (q, idx) {
       var r = S.resp[q.id], cls = !r ? 'blank' : r === q.gabarito ? 'ok' : 'bad';
-      var sua = !r ? 'em branco' : r === 'C' ? 'Certo' : 'Errado';
+      var sua = !r ? 'em branco' : rotResp(r);
       return '<div class="rev ' + cls + '"><div class="rev-head"><span>' + (idx + 1) + '. ' + esc(q.tema) + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' · #' + q.id + '</span>' +
         '<span>Sua resposta: <span class="pill ' + (cls === 'blank' ? '' : cls) + '">' + sua + '</span> · Gabarito: <b>' +
-        (q.gabarito === 'C' ? 'Certo' : 'Errado') + '</b></span></div>' +
-        '<p>' + esc(q.enunciado) + '</p><div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
+        rotResp(q.gabarito) + '</b></span></div>' +
+        '<p>' + esc(q.enunciado) + '</p>' + htmlAlternativas(q, r) + '<div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
     }).join('');
 
     var erradas = S.lista.filter(function (q) { return S.resp[q.id] && S.resp[q.id] !== q.gabarito; });
@@ -521,16 +566,24 @@
         var r = S.resp[q.id];
         if (r) { if (r === q.gabarito) c++; else e++; }
       });
-      var nota = c - e, ok = nota >= b.minimo;
-      if (!ok) reprovado.push('Bloco ' + b.bloco + ' abaixo de ' + b.minimo);
-      return '<div class="bloco ' + (ok ? 'ok' : 'bad') + '"><span><b>Bloco ' + b.bloco + '</b> · ' + c + ' acertos, ' + e + ' erros, ' +
-        (n - c - e) + ' em branco</span><span><b>' + nota + '</b> / mín. ' + b.minimo + '</span><span class="st">' + (ok ? 'OK' : 'ABAIXO') + '</span></div>';
+      var nota = notaDe(c, e), temMin = b.minimo != null, ok = !temMin || nota >= b.minimo;
+      if (!ok) reprovado.push(rotBloco(b.bloco) + ' abaixo de ' + b.minimo);
+      return '<div class="bloco ' + (ok ? 'ok' : 'bad') + '"><span><b>' + esc(rotBloco(b.bloco)) + '</b> · ' + c + ' acertos, ' + e + ' erros, ' +
+        (n - c - e) + ' em branco</span><span><b>' + nota + '</b> / ' + (temMin ? 'mín. ' + b.minimo : n) + '</span><span class="st">' + (temMin ? (ok ? 'OK' : 'ABAIXO') : Math.round(c / Math.max(n, 1) * 100) + '%') + '</span></div>';
     }).join('');
-    if (liq < MINIMO_TOTAL) reprovado.push('total abaixo de ' + MINIMO_TOTAL);
+    if (MINIMO_TOTAL != null && liq < MINIMO_TOTAL) reprovado.push('total abaixo de ' + MINIMO_TOTAL + ' acertos');
+    if (CFG.prova.naoZerar) {
+      var zeradas = unicos(S.lista.map(function (q) { return q.disciplina; })).filter(function (d) {
+        return !S.lista.some(function (q) { return q.disciplina === d && S.resp[q.id] === q.gabarito; });
+      });
+      if (zeradas.length) reprovado.push('zerou ' + zeradas.join(', '));
+    }
     if (S.simId) { db.sims[S.simId] = { liq: liq, d: Date.now(), ok: !reprovado.length }; salvar(); }
     html += '<div class="veredito ' + (reprovado.length ? 'bad' : 'ok') + '">' + (reprovado.length
       ? 'Pelos critérios do edital, você seria eliminado na prova objetiva: ' + reprovado.join('; ') + '.'
-      : 'Pelos critérios do edital, você passaria na prova objetiva (nota total ' + liq + ' de 120).') + '</div>';
+      : (MINIMO_TOTAL != null || PROVA.some(function (b) { return b.minimo != null; })
+        ? 'Pelos critérios do edital, você passaria na prova objetiva (nota total ' + liq + ' de ' + TOTAL_PROVA + ').'
+        : 'Nota total: ' + liq + ' de ' + TOTAL_PROVA + ' (' + Math.round(liq / TOTAL_PROVA * 100) + '%). ' + esc(CFG.prova.criterios || ''))) + '</div>';
     box.innerHTML = '<div class="blocos">' + html + '</div>';
     box.hidden = false;
   }
@@ -546,9 +599,7 @@
   }
   var POR_ID_GLOBAL = {};
   BANCO.forEach(function (q) { POR_ID_GLOBAL[q.id] = q; });
-  var ORDEM_DISC = ['Língua Portuguesa', 'Raciocínio Lógico-Matemático', 'Informática', 'Física', 'Ética e Cidadania',
-    'Geopolítica', 'Língua Inglesa', 'Língua Espanhola', 'Legislação de Trânsito', 'Direito Administrativo',
-    'Direito Constitucional', 'Direito Penal', 'Direito Processual Penal', 'Legislação Especial', 'Direitos Humanos'];
+  var ORDEM_DISC = CFG.ordem || [];
   function ordemDisc(a, b) { var x = ORDEM_DISC.indexOf(a), y = ORDEM_DISC.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }
 
   function htmlEstudo(k) {
@@ -622,7 +673,7 @@
             return '<div class="rev ' + (p.rec ? 'ok' : 'bad') + '"><div class="rev-head"><span>#' + q.id + (q.fonte ? ' · ' + esc(q.fonte) : '') + '</span>' +
               '<span>' + (p.rec ? '<span class="pill ok">Recuperada</span>' : '<span class="pill bad">' + (p.ult === 'branco' ? 'Em branco' : 'Errada') + '</span>') +
               ' · separada ' + p.vezes + 'x · tentativas depois: ' + p.tent + '</span></div>' +
-              '<p>' + esc(q.enunciado) + '</p><p class="coment"><b>Gabarito: ' + (q.gabarito === 'C' ? 'Certo' : 'Errado') + '</b></p><div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
+              '<p>' + esc(q.enunciado) + '</p>' + htmlAlternativas(q) + '<p class="coment"><b>Gabarito: ' + rotResp(q.gabarito) + '</b></p><div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
           }).join('') + '</details></article>';
       }).join('') + '</section>';
     }).join('');
@@ -680,7 +731,7 @@
 
   function renderEvolucao() {
     var provas = db.hist.filter(function (h) { return h.modo !== 'treino' && h.n; });
-    var aprov = provas.map(function (h) { return Math.round((h.c - h.e) / h.n * 1000) / 10; });
+    var aprov = provas.map(function (h) { return Math.round(notaDe(h.c, h.e) / h.n * 1000) / 10; });
     var port = itensPortfolio(), recup = port.filter(function (x) { return x.p.rec; }).length;
     var taxaRec = port.length ? Math.round(recup / port.length * 100) : null;
     var k = Math.min(3, Math.floor(aprov.length / 2));
@@ -702,7 +753,7 @@
       var ticks = []; for (var t = yMin; t <= 100; t += 25) ticks.push(t);
       c1.innerHTML = svgLinhas([{ nome: 'Aproveitamento', cls: 's1', pts: provas.map(function (h, i) {
         return { y: aprov[i], rot: (h.sim ? 'Simulado ' + h.sim.slice(1) : h.modo === 'prova' ? 'Prova completa' : 'Simulado') + ' · ' +
-          new Date(h.d).toLocaleDateString('pt-BR') + ' · ' + aprov[i] + '% (' + (h.c - h.e) + ' líq. de ' + h.n + ')' };
+          new Date(h.d).toLocaleDateString('pt-BR') + ' · ' + aprov[i] + '% (' + notaDe(h.c, h.e) + ' pts de ' + h.n + ')' };
       }) }], { yMax: 100, yMin: yMin, ticks: ticks, fmt: function (v) { return v + '%'; }, titulo: 'Aproveitamento por simulado ou prova' });
     }
 
@@ -762,13 +813,15 @@
       var v = a.dataset.view;
       if (v === 'portfolio') abrirPortfolio();
       else if (v === 'evolucao') abrirEvolucao();
+      else if (v === 'edital') { renderEdital(); mostrar('edital'); }
       else { montarStats(); aplicarModo(); mostrar('home'); }
     });
   });
 
   /* ---------- Eventos ---------- */
-  document.querySelectorAll('.btn-answer').forEach(function (b) {
-    b.addEventListener('click', function () { responder(b.dataset.resp); });
+  $('#answers').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.btn-answer');
+    if (b && !b.disabled) responder(b.dataset.resp);
   });
   $('#proxima').addEventListener('click', avancar);
   $('#anterior').addEventListener('click', function () { if (S.i > 0) { S.i--; render(); } });
@@ -795,12 +848,67 @@
     if (!S || $('#view-quiz').hidden || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var k = ev.key.toLowerCase();
     if (k === 'enter' && document.activeElement && document.activeElement.tagName === 'BUTTON') return;
-    if (k === 'c') responder('C');
-    else if (k === 'e') responder('E');
+    var q0 = S.lista[S.i];
+    if (q0 && q0.alternativas) {
+      var idx = LETRAS.map(function (x) { return x.toLowerCase(); }).indexOf(k);
+      if (idx >= 0 && idx < q0.alternativas.length) { responder(LETRAS[idx]); return; }
+    }
+    if (q0 && !q0.alternativas && k === 'c') responder('C');
+    else if (q0 && !q0.alternativas && k === 'e') responder('E');
     else if (k === 'arrowright' || k === 'enter') { if (!$('#proxima').disabled) avancar(); }
     else if (k === 'arrowleft') { if (S.i > 0) { S.i--; render(); } }
   });
 
+  /* ---------- Identidade do concurso ---------- */
+  function aplicarIdentidade() {
+    document.querySelectorAll('.concursos a').forEach(function (a) { a.classList.toggle('ativo', a.dataset.c === CFG.id); });
+    var T = CFG.textos;
+    if (!T) return;
+    document.title = T.titulo || document.title;
+    $('#brand-mark').textContent = CFG.sigla;
+    $('#brand-sub').textContent = T.sub || '';
+    $('#hero-titulo').textContent = T.heroTitulo || '';
+    $('#hero-texto').innerHTML = T.heroTexto || '';
+    $('#rodape').textContent = T.rodape || '';
+    var ed = $('#nav-edital');
+    if (window.ESTRUTURA) {
+      ed.setAttribute('href', '#'); ed.dataset.view = 'edital';
+      ed.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (S && !$('#view-quiz').hidden && !confirm('Sair da sessão atual? O progresso desta sessão será descartado.')) return;
+        clearInterval(tick); S = null; fecharCiclos(); renderEdital(); mostrar('edital');
+      });
+    }
+  }
+  function renderEdital() {
+    var E = window.ESTRUTURA;
+    if (!E) return;
+    var linhas = [];
+    (E.blocos || []).forEach(function (b) {
+      (b.disciplinas || []).forEach(function (d) {
+        var n = BANCO.filter(function (q) { return q.disciplina === d.nome; }).length;
+        linhas.push('<tr><td>' + esc(b.nome) + '</td><td><b>' + esc(d.nome) + '</b></td><td class="c">' + (d.questoes || '—') + '</td><td class="c">' + n + '</td></tr>');
+      });
+    });
+    var topicos = '';
+    (E.blocos || []).forEach(function (b) {
+      (b.disciplinas || []).forEach(function (d) {
+        topicos += '<details class="port-det"><summary>' + esc(d.nome) + ' (' + (d.topicos || []).length + ' tópicos)</summary><ul class="edital-top">' +
+          (d.topicos || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
+      });
+    });
+    $('#edital-conteudo').innerHTML = '<h1>' + esc(E.nome) + '</h1>' +
+      '<p class="lead">Banca: <b>' + esc(E.banca || '—') + '</b> · Edital: ' + esc(E.edital || '—') + ' · Prova: ' + esc(String(E.anoProva || '—')) +
+      ' · ' + (E.totalQuestoes || '—') + ' questões · ' + (E.formato && E.formato.tipo === 'multipla' ? 'múltipla escolha (' + (E.formato.alternativas || []).join(', ') + ')' : 'Certo/Errado') +
+      (E.formato && E.formato.erroDesconta ? ', erro desconta' : ', erro não desconta') + '.</p>' +
+      (E.criterios ? '<p class="muted">' + esc(E.criterios) + '</p>' : '') +
+      '<h2>Distribuição das questões</h2><div class="table-wrap"><table><thead><tr><th>Bloco</th><th>Disciplina</th><th>Na prova</th><th>No simulador</th></tr></thead><tbody>' + linhas.join('') + '</tbody></table></div>' +
+      (E.estilo && E.estilo.length ? '<h2>Como a banca cobra</h2><ul>' + E.estilo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<h2>Conteúdo programático</h2>' + topicos +
+      (E.fontes && E.fontes.length ? '<h2>Fontes</h2><ul class="fontes">' + E.fontes.map(function (f) { return '<li><a href="' + esc(f) + '" target="_blank" rel="noopener">' + esc(f) + '</a></li>'; }).join('') + '</ul>' : '');
+  }
+
+  aplicarIdentidade();
   fecharCiclos();
   montarDisciplinas();
   montarStats();

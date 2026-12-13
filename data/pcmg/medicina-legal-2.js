@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-ML2-001",
@@ -97,7 +97,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "6 horas depois do óbito, salvo evidência dos sinais de morte.",
    "imediatamente, sempre.",
    "48 horas depois.",
-   "12 horas antes do sepultamento."
+   "12 horas antes do sepultamento, ainda que a morte seja evidente."
   ],
   "gabarito": "B",
   "comentario": "Gabarito: B.\nArt. 162 do CPP."
@@ -111,7 +111,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Constitui sinal de certeza de conjunção carnal",
   "alternativas": [
    "o relato isolado.",
-   "o hímen complacente íntegro.",
+   "o hímen complacente íntegro, sem qualquer outro vestígio material.",
    "a presença de leucorreia.",
    "a menstruação.",
    "a presença de espermatozoides na cavidade vaginal."
@@ -128,7 +128,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A prova de que o recém-nascido respirou é buscada pelas",
   "alternativas": [
    "manchas de Tardieu apenas.",
-   "docimasias de embriaguez.",
+   "docimasias de embriaguez, realizadas no sangue materno.",
    "docimasias, como a hidrostática pulmonar de Galeno.",
    "provas de DNA parental.",
    "reações de Uhlenhuth."
@@ -165,7 +165,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "culposa.",
    "preordenada.",
    "completa, proveniente de caso fortuito ou força maior, que retire inteiramente a capacidade de entendimento ou determinação.",
-   "habitual de qualquer grau."
+   "habitual de qualquer grau, desde que comprovada por testemunhas, familiares ou registros de atendimento anteriores ao fato criminoso."
   ],
   "gabarito": "D",
   "comentario": "Gabarito: D.\nArt. 28, § 1º, do CP."

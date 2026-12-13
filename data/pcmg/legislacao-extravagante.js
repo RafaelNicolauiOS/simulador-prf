@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-LEX-001",
@@ -11,7 +11,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "aplica-se a fatos anteriores, ainda que decididos por sentença condenatória transitada em julgado.",
    "não retroage.",
    "retroage só antes da denúncia.",
-   "retroage só antes da sentença.",
+   "retroage só antes da sentença, não alcançando os fatos que já tenham sido julgados em primeiro grau, mesmo com recurso pendente.",
    "depende de concordância do MP."
   ],
   "gabarito": "A",
@@ -59,7 +59,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "5.1 e 5.2 Aplicação da lei penal e teoria do crime",
   "enunciado": "São causas de exclusão da ilicitude previstas no art. 23 do CP",
   "alternativas": [
-   "coação irresistível e obediência hierárquica.",
+   "coação irresistível e obediência hierárquica, além da inexigibilidade de conduta diversa e do erro inevitável sobre a ilicitude do fato.",
    "erro de proibição e menoridade.",
    "embriaguez voluntária e emoção.",
    "doença mental e prescrição.",
@@ -80,7 +80,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "é irrelevante.",
    "exclui o dolo, mas permite a punição por crime culposo, se previsto em lei.",
    "exclui apenas a pena de multa.",
-   "gera sempre isenção de pena."
+   "gera sempre isenção de pena, ainda que o agente não tivesse como evitar o engano nas circunstâncias do caso."
   ],
   "gabarito": "C",
   "comentario": "Gabarito: C.\nArt. 20 do CP."
@@ -95,7 +95,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "1 dia de trabalho.",
    "3 dias de trabalho ou 12 horas de estudo divididas em, no mínimo, 3 dias.",
-   "5 dias de trabalho ou 20 horas de estudo.",
+   "5 dias de trabalho ou 20 horas de estudo, limitada a remição ao máximo de um terço do total da pena imposta.",
    "3 horas de estudo.",
    "10 dias de trabalho."
   ],
@@ -113,7 +113,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "apenas castigar o condenado.",
    "investigar novos crimes.",
    "substituir a sentença.",
-   "garantir somente a reparação civil.",
+   "garantir somente a reparação civil, assegurando à vítima a indenização fixada, sem qualquer finalidade voltada à reintegração social do apenado.",
    "efetivar a sentença ou decisão criminal e proporcionar condições para a harmônica integração social do condenado."
   ],
   "gabarito": "E",
@@ -146,7 +146,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "legal, pelo qual é hediondo o crime assim indicado em lei.",
    "judicial, a cargo do juiz.",
-   "misto, a cargo do delegado.",
+   "misto, a cargo do delegado, que avalia a gravidade concreta do fato no inquérito.",
    "da pena aplicada.",
    "da repercussão social."
   ],
@@ -181,7 +181,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "houver indícios razoáveis de autoria.",
    "o crime for punido com reclusão.",
    "o fato investigado constituir infração punida, no máximo, com pena de detenção.",
-   "a prova não puder ser feita de outro modo.",
+   "a prova não puder ser feita de outro modo, ainda que haja indícios de autoria de crime punido com reclusão e ordem do juiz.",
    "houver ordem judicial."
   ],
   "gabarito": "C",
@@ -198,7 +198,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "15 dias, renovável por igual período se comprovada a indispensabilidade.",
    "30 dias, improrrogáveis.",
    "5 dias.",
-   "60 dias sem renovação.",
+   "60 dias sem renovação, contados do início da diligência, após o que o juiz não poderá autorizá-la novamente.",
    "prazo indeterminado."
   ],
   "gabarito": "A",
@@ -213,7 +213,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Constitui sinal do crime do art. 306 do CTB a concentração de álcool igual ou superior a",
   "alternativas": [
    "2 dg por litro de sangue.",
-   "10 dg por litro de sangue.",
+   "10 dg por litro de sangue, aferidos obrigatoriamente por exame de sangue em laboratório.",
    "0,05 mg por litro de ar.",
    "6 dg por litro de sangue ou 0,3 mg por litro de ar alveolar.",
    "1 mg por litro de ar apenas."
@@ -333,7 +333,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "laudo de constatação da natureza e quantidade da droga, firmado por perito oficial ou, na falta, pessoa idônea.",
    "confissão do preso.",
-   "laudo definitivo obrigatório.",
+   "laudo definitivo obrigatório, a ser juntado aos autos antes da própria lavratura do auto de prisão, sob pena de relaxamento.",
    "depoimento do condutor apenas.",
    "sentença anterior."
   ],
@@ -452,7 +452,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "lucro exclusivamente.",
    "nenhuma: basta culpa.",
-   "obter vantagem eleitoral apenas.",
+   "obter vantagem eleitoral apenas, em favor de candidato ou partido, sendo atípica a conduta praticada com qualquer outra motivação pessoal.",
    "prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou mero capricho ou satisfação pessoal.",
    "atingir a imprensa."
   ],
@@ -501,7 +501,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "5.7.9 a 5.7.11 Crime organizado, abuso de autoridade e Anticrime",
   "enunciado": "A Lei 13.964/2019 considerou também em legítima defesa o agente de segurança pública que",
   "alternativas": [
-   "atira em suspeito em fuga.",
+   "atira em suspeito em fuga, quando houver ordem de parada desobedecida e não existir risco atual a qualquer pessoa.",
    "age por violenta emoção.",
    "repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes.",
    "invade domicílio sem mandado.",

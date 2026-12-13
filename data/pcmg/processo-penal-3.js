@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-DPP3-001",

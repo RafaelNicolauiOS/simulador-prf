@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-LP3-001",
@@ -11,7 +11,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "o receio de novas perdas mudou um hábito de consumo dos moradores, que passaram a evitar gastos com bens expostos à água",
    "os móveis passaram a ser vendidos por preços muito mais altos em toda a cidade depois das chuvas",
    "a prefeitura proibiu que os moradores adquirissem mobília enquanto durassem as obras de drenagem",
-   "as três enchentes destruíram definitivamente todas as casas existentes naquela rua",
+   "as três enchentes destruíram definitivamente todas as casas existentes naquela rua, obrigando os moradores a se mudar definitivamente para outros bairros da cidade",
    "os moradores nunca haviam comprado qualquer móvel antes de ocorrer a primeira inundação"
   ],
   "gabarito": "A",
@@ -76,7 +76,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "3 a 5 Sinônimos, antônimos, sentido figurado e figuras de linguagem",
   "enunciado": "Em \"O quartel inteiro comemorou a promoção\", ocorre:",
   "alternativas": [
-   "metáfora, pois o quartel é comparado implicitamente a uma festa",
+   "metáfora, pois o quartel é comparado implicitamente a uma festa, na qual todos os militares participam com grande alegria",
    "antítese, em razão do contraste entre o prédio e a comemoração",
    "metonímia, pois o lugar é empregado no lugar das pessoas que nele trabalham ou que dele fazem parte",
    "eufemismo, já que se suaviza uma notícia desagradável",
@@ -282,7 +282,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "O cabo assistiu o desfile da tribuna de honra.",
    "O novo soldado aspirava a um posto de maior responsabilidade.",
-   "Os recrutas obedeceram o comandante sem hesitar.",
+   "Os recrutas obedeceram o comandante sem hesitar quando receberam a ordem.",
    "Prefiro patrulhar a pé do que ficar na viatura.",
    "A equipe chegou no local logo após o chamado."
   ],

@@ -1,4 +1,4 @@
-/* PMERJ — Língua Portuguesa: questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-LP-001",
@@ -11,7 +11,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "a câmera documenta a conduta do policial, mas não determina a qualidade dessa conduta;",
    "a câmera corporal torna o bom senso do policial dispensável;",
    "o policial que trabalha sem câmera age sem bom senso;",
-   "o bom senso só existe quando há uma câmera registrando a ação;",
+   "o bom senso só existe quando há uma câmera registrando a ação, pois sem a gravação não há como o agente decidir o que é sensato;",
    "a câmera é inútil para avaliar a atuação do policial."
   ],
   "gabarito": "A",
@@ -44,7 +44,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "a decisão foi aprovada por maioria apertada;",
    "houve concordância geral entre os participantes quanto à decisão;",
-   "a decisão foi imposta pelo comandante mais antigo;",
+   "a decisão foi imposta pelo comandante mais antigo, contra a vontade dos demais presentes;",
    "a discussão foi adiada para outra reunião;",
    "as divergências foram registradas em ata."
   ],
@@ -96,7 +96,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "o jornal garante que as obras terminarão em março;",
    "a previsão é atribuída à prefeitura, sem que o jornal garanta o prazo;",
    "as obras já terminaram em março;",
-   "a prefeitura duvida de que as obras acabem em março;",
+   "a prefeitura duvida de que as obras acabem em março por considerar o cronograma apertado demais para a empresa;",
    "o prazo foi calculado pelo próprio jornal."
   ],
   "gabarito": "B",
@@ -145,7 +145,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Em uma repartição, alguém afixou o cartaz: “Reclamações: favor depositar na lixeira ao lado.”\nO efeito de humor do cartaz resulta do fato de que:",
   "alternativas": [
    "ele sugere, de forma irônica, que as reclamações serão desprezadas;",
-   "ele informa com precisão o local da urna de sugestões;",
+   "ele informa com precisão o local da urna de sugestões instalada no setor de atendimento ao público;",
    "ele incentiva o cidadão a reclamar com mais frequência;",
    "ele proíbe que reclamações sejam feitas por escrito;",
    "ele demonstra preocupação com a limpeza do local."
@@ -163,7 +163,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "as manchetes só tratam de assaltos;",
    "prevenir é mais caro do que remediar;",
-   "remediar é preferível porque dá mais visibilidade;",
+   "remediar é preferível porque dá mais visibilidade na imprensa e reconhecimento imediato da sociedade;",
    "ações preventivas tendem a ser pouco visíveis, embora sejam vantajosas;",
    "onde há prevenção nunca acontecem assaltos."
   ],
@@ -213,7 +213,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "“Quem não sabe ouvir dificilmente aprende a mandar.”\nO aforismo sugere que:",
   "alternativas": [
    "quem manda não precisa ouvir ninguém;",
-   "quem sabe ouvir certamente saberá mandar;",
+   "quem sabe ouvir certamente saberá mandar com eficiência, sem precisar de qualquer outro preparo;",
    "os bons líderes falam mais do que ouvem;",
    "saber ouvir é condição importante para quem pretende liderar;",
    "aprender a mandar dispensa aprender a ouvir."
@@ -265,7 +265,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "os ferreiros preferem a madeira ao ferro;",
    "o trabalho manual é mal remunerado;",
-   "quem trabalha muito não tem tempo para descansar;",
+   "quem trabalha muito não tem tempo para descansar com a própria família ao fim do expediente;",
    "alguém pode não aplicar em seu próprio benefício o ofício que domina;",
    "os objetos de madeira são mais resistentes."
   ],
@@ -315,7 +315,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A frase abaixo em que todas as palavras estão grafadas de acordo com a norma ortográfica vigente é:",
   "alternativas": [
    "“O atrazo do voo irritou os passageiros.”",
-   "“A pesquiza mostrou aumento da confiança na polícia.”",
+   "“A pesquiza mostrou aumento da confiança na polícia.” entre os moradores de todos os bairros atendidos",
    "“A equipe teve de improvisar uma barreira para frisar o perigo da pista.”",
    "“O motorista cometeu um deslise grave.”",
    "“A empresa vai analizar o pedido amanhã.”"
@@ -437,7 +437,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "“Ele é um mal exemplo para os colegas.”",
    "“O suspeito estava de mal humor.”",
    "“O preso se comportou mau na cela.”",
-   "“Mau chegou ao quartel, já foi escalado.”"
+   "“Mau chegou ao quartel, já foi escalado.” às pressas para o serviço noturno"
   ],
   "gabarito": "A",
   "comentario": "Gabarito: A.\nPor que A está certa: “Mal” é advérbio (oposto de bem): passou mal × passou bem.\n• B: antes de substantivo, como adjetivo, usa-se “mau” (oposto de bom): mau exemplo.\n• C: o correto é “mau humor” (bom humor × mau humor).\n• D: advérbio: o correto é “mal” (comportou-se bem × mal).\n• E: conjunção temporal (= assim que): o correto é “mal”.\nDica de prova: troque por bom/bem: se couber “bom”, use mau; se couber “bem”, use mal."
@@ -467,7 +467,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "2 e 2.1 Ortografia e emprego das letras",
   "enunciado": "A frase abaixo em que todas as palavras estão grafadas de acordo com a norma ortográfica vigente é:",
   "alternativas": [
-   "“A confissão do suspeito foi expontânea.”",
+   "“A confissão do suspeito foi expontânea.” diante do delegado responsável pelo caso",
    "“O excesso de velocidade causou a extensão do engarrafamento.”",
    "“Vamos extender o prazo da operação.”",
    "“O depoimento foi uma esplicação confusa.”",
@@ -487,7 +487,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "“Ter carro oficial não é um previlégio.”",
    "“O corremão da escada estava quebrado.”",
    "“O preso apresentou um quadro de desinteria.”",
-   "“O documento foi entitulado ‘Relatório Final’.”",
+   "“O documento foi entitulado ‘Relatório Final’.” pelo oficial encarregado da conclusão do inquérito",
    "“Nenhum empecilho impediu que o relatório fosse intitulado assim.”"
   ],
   "gabarito": "E",
@@ -552,7 +552,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "3 a 5 Sinônimos, antônimos, sentido figurado e figuras de linguagem",
   "enunciado": "A frase abaixo em que a expressão com nome de animal está adequada ao contexto é:",
   "alternativas": [
-   "“Por ser uma raposa velha, o novato caiu facilmente no golpe.”",
+   "“Por ser uma raposa velha, o novato caiu facilmente no golpe.” armado pelos colegas mais antigos do quartel",
    "“Ele pagou o pato e, por isso, ficou com todo o lucro.”",
    "“Ao ver o carro rondando a escola, o porteiro ficou com a pulga atrás da orelha e anotou a placa.”",
    "“Estava com uma fome de leão e recusou o almoço.”",
@@ -624,7 +624,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "“O soldado era forte como um touro.”",
    "“Subiu para cima do muro para ver a rua.”",
    "“O depoente faltou com a verdade.”",
-   "“O suspeito andou, correu, voou pela rua.”"
+   "“O suspeito andou, correu, voou pela rua.” diante dos pedestres assustados com a cena"
   ],
   "gabarito": "A",
   "comentario": "Gabarito: A.\nPor que A está certa: Elogia-se a pontualidade para criticar o atraso: diz-se o contrário do que se pensa.\n• B: é comparação.\n• C: é pleonasmo vicioso.\n• D: é eufemismo (= mentiu).\n• E: é gradação.\nDica de prova: ironia depende do contexto: o elogio aparente contrasta com um fato negativo."
@@ -637,7 +637,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "3 a 5 Sinônimos, antônimos, sentido figurado e figuras de linguagem",
   "enunciado": "A frase abaixo que apresenta eufemismo é:",
   "alternativas": [
-   "“A voz do sargento era um trovão no quartel.”",
+   "“A voz do sargento era um trovão no quartel.” quando cobrava os recrutas no pátio",
    "“Esperei uma eternidade na fila do banco.”",
    "“O silêncio da cela era ensurdecedor.”",
    "“O comerciante faltou com a verdade ao prestar depoimento.”",
@@ -725,7 +725,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "“peças de reposição” está em sentido próprio e se refere às peças do carro;",
    "há uma antítese entre “cuidado” e “vida”;",
    "o cartaz emprega hipérbole para exagerar o perigo;",
-   "o cartaz é irônico, pois diz o contrário do que pretende.",
+   "o cartaz é irônico, pois diz o contrário do que pretende alertar os motoristas sobre os riscos da imprudência ao volante nas rodovias.",
    "“peças de reposição” é expressão usada em sentido figurado para enfatizar que a vida perdida não pode ser substituída;"
   ],
   "gabarito": "E",
@@ -791,7 +791,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A frase abaixo que se organiza por gradação é:",
   "alternativas": [
    "“O guarda era alto como um poste.”",
-   "“Ouvi um silêncio barulhento na rua.”",
+   "“Ouvi um silêncio barulhento na rua.” enquanto a patrulha passava devagar",
    "“Primeiro um aviso, depois uma advertência, por fim a prisão.”",
    "“A lua espiava o pátio do batalhão.”",
    "“Ele bebeu um copo de água gelada.”"
@@ -808,7 +808,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A frase abaixo que apresenta sinestesia é:",
   "alternativas": [
    "“Sentiu o cheiro doce da madrugada ao sair do plantão.”",
-   "“A madrugada parecia um túnel sem fim.”",
+   "“A madrugada parecia um túnel sem fim.” que os policiais atravessavam em silêncio",
    "“O plantão durou uma eternidade.”",
    "“A rua dormia depois do plantão.”",
    "“Saiu do plantão e voltou para casa.”"
@@ -860,7 +860,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "em I, só parte dos candidatos foi eliminada; em II, todos os candidatos faltaram e foram eliminados;",
    "as duas frases têm exatamente o mesmo sentido;",
-   "em I, todos os candidatos faltaram; em II, apenas alguns faltaram;",
+   "em I, todos os candidatos faltaram; em II, apenas alguns faltaram mas, ao final, somente os ausentes foram eliminados do concurso;",
    "a frase II está incorreta, pois não se usa vírgula antes de “que”;",
    "em ambas as frases, a oração “que faltaram à prova” é restritiva."
   ],
@@ -892,7 +892,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6 Pontuação",
   "enunciado": "A frase abaixo em que o ponto e vírgula foi corretamente empregado é:",
   "alternativas": [
-   "“O sargento; chegou cedo ao quartel.”",
+   "“O sargento; chegou cedo ao quartel.” pela manhã, antes dos demais militares",
    "“Os oficiais ficaram no auditório; os praças, no pátio.”",
    "“Comprou pão; e leite para a equipe.”",
    "“Ele disse que; viria mais tarde.”",
@@ -909,7 +909,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6 Pontuação",
   "enunciado": "“O motivo da demora era simples: o pneu havia furado.”\nNa frase, os dois-pontos introduzem:",
   "alternativas": [
-   "uma citação direta;",
+   "uma citação direta atribuída ao motorista da viatura;",
    "uma enumeração;",
    "uma ideia de oposição;",
    "um vocativo.",
@@ -926,7 +926,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6 Pontuação",
   "enunciado": "“O comandante chamou a operação de ‘sucesso absoluto’, mas três suspeitos fugiram.”\nAs aspas simples na frase servem para:",
   "alternativas": [
-   "destacar um termo estrangeiro;",
+   "destacar um termo estrangeiro empregado pelo comandante em seu discurso oficial à imprensa;",
    "indicar um título de obra;",
    "marcar palavras de outra pessoa, das quais o autor se distancia;",
    "assinalar um erro gramatical;",
@@ -1079,7 +1079,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "7 a 7.6 Classes de palavras",
   "enunciado": "A frase abaixo em que o adjetivo indica um estado passageiro, e não uma característica permanente, é:",
   "alternativas": [
-   "“O motorista era alto e magro.”",
+   "“O motorista era alto e magro.” desde os tempos de juventude",
    "“O motorista estava nervoso durante a abordagem.”",
    "“O motorista tinha olhos verdes.”",
    "“A viatura era branca e azul.”",

@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-PEN3-001",
@@ -538,7 +538,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "somente a mulher pode ser vítima, exigindo-se sempre a conjunção carnal para que o delito se consume",
    "o casamento entre autor e vítima extingue a punibilidade, por restabelecer a honra da pessoa ofendida",
    "a violência física é o único meio de execução admitido, não bastando a grave ameaça para o constrangimento",
-   "a ação penal é privada, cabendo exclusivamente ao ofendido decidir se o autor deve ser processado",
+   "a ação penal é privada, cabendo exclusivamente ao ofendido decidir se o autor deve ser processado pelo crime, mesmo quando a ofendida for menor de dezoito anos",
    "homem ou mulher podem figurar como vítima, pois o tipo penal se refere ao constrangimento de \"alguém\", sem distinguir o sexo"
   ],
   "gabarito": "E",
@@ -962,7 +962,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "pode ser instaurado de ofício pela autoridade, que colherá a representação somente após o relatório final",
    "depende de requisição escrita do juiz, mesmo quando o ofendido comparece e pede providências",
-   "é substituído obrigatoriamente por queixa-crime apresentada diretamente pelo advogado da vítima",
+   "é substituído obrigatoriamente por queixa-crime apresentada diretamente pelo advogado da vítima perante o juízo criminal, sendo vedada qualquer investigação policial prévia sobre os fatos",
    "só pode ser aberto após o recebimento da denúncia pelo juízo competente para julgar o caso",
    "não pode ser iniciado sem a representação do ofendido ou de quem tenha qualidade para representá-lo, pois ela é condição de procedibilidade"
   ],

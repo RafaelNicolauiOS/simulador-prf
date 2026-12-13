@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-DAD3-001",
@@ -26,7 +26,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A respeito das fontes do Direito Administrativo, a súmula vinculante do Supremo Tribunal Federal:",
   "alternativas": [
    "possui caráter meramente orientativo, podendo o gestor afastá-la sempre que considerar inconveniente a sua aplicação",
-   "vincula somente os órgãos do Poder Judiciário, permanecendo a Administração livre para decidir em sentido contrário",
+   "vincula somente os órgãos do Poder Judiciário, permanecendo a Administração livre para decidir em sentido contrário, mesmo quando o seu enunciado tratar diretamente de matéria administrativa e de condutas de gestores públicos",
    "aplica-se apenas à União, pois Estados e Municípios dependem de lei local que expressamente a incorpore",
    "obriga a Administração Pública direta e indireta de todas as esferas, tanto a federal quanto a estadual e a municipal, a partir da sua publicação na imprensa oficial",
    "equivale à doutrina, servindo somente como apoio teórico na interpretação das normas administrativas"
@@ -231,7 +231,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "disciplinar sobre o comerciante",
    "de polícia administrativa, que condiciona e restringe o exercício de atividades privadas em favor da coletividade",
-   "hierárquico sobre o estabelecimento",
+   "hierárquico sobre o estabelecimento interno, que autoriza o superior a dar ordens e a fiscalizar os atos praticados pelos seus subordinados",
    "regulamentar de caráter normativo",
    "jurisdicional da fiscalização"
   ],
@@ -247,7 +247,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A autoexecutoriedade, atributo frequentemente presente no poder de polícia, significa que a Administração pode:",
   "alternativas": [
    "aplicar qualquer sanção sem observar o devido processo, o contraditório ou os limites da proporcionalidade",
-   "criar infrações e penalidades por simples portaria, independentemente de previsão em lei formal",
+   "criar infrações e penalidades por simples portaria, independentemente de previsão em lei formal, bastando que a autoridade encarregada da fiscalização considere a medida conveniente para alcançar o interesse público naquele caso concreto",
    "delegar livremente a particulares o poder de decidir quais cidadãos devem ser fiscalizados",
    "impedir definitivamente que o Poder Judiciário examine a legalidade do ato de fiscalização praticado",
    "executar diretamente suas decisões, sem prévia autorização judicial, quando a lei permite ou há urgência, como na apreensão de mercadorias estragadas que ofereçam risco imediato à saúde dos consumidores"
@@ -467,7 +467,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "LEG-1 a LEG-3 Constituições e Decreto-Lei 667/1969",
   "enunciado": "As polícias militares, forças auxiliares e reserva do Exército, subordinam-se:",
   "alternativas": [
-   "diretamente ao Comandante do Exército, mesmo em tempo de paz e para as atividades de policiamento",
+   "diretamente ao Comandante do Exército, mesmo em tempo de paz e para as atividades de policiamento, ficando os Governadores sem qualquer poder de comando sobre o efetivo estadual",
    "aos Governadores dos Estados, do Distrito Federal e dos Territórios, ainda que sejam consideradas forças auxiliares e reserva do Exército",
    "ao Ministro da Justiça, que nomeia os comandantes-gerais de todas as unidades da Federação",
    "às Assembleias Legislativas, que aprovam previamente cada operação de policiamento ostensivo",
@@ -553,7 +553,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "De acordo com o Estatuto dos Policiais Militares do RJ, a base institucional da Polícia Militar é constituída pela:",
   "alternativas": [
    "legalidade e publicidade dos atos",
-   "antiguidade e estabilidade funcional",
+   "antiguidade e estabilidade funcional adquirida após o estágio probatório, asseguradas em qualquer hipótese ao militar, ainda que em inatividade",
    "hierarquia e disciplina, que devem ser mantidas em todas as circunstâncias da vida, na ativa ou na inatividade",
    "lealdade política ao chefe do Executivo",
    "autonomia financeira e administrativa"

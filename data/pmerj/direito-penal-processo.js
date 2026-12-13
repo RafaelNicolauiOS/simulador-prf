@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-PEN-001",
@@ -12,7 +12,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "resultado",
    "ubiquidade",
    "consumação",
-   "habitualidade"
+   "habitualidade, considerada a reiteração da conduta no tempo"
   ],
   "gabarito": "A",
   "comentario": "Gabarito: A.\nArt. 4º do CP: ainda que outro seja o momento do resultado.\nDica de prova: LUTA: Lugar Ubiquidade, Tempo Atividade."
@@ -27,7 +27,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "só se aplica a fatos futuros",
    "aplica-se apenas antes da sentença",
-   "depende da concordância do Ministério Público",
+   "depende da concordância do Ministério Público e da homologação do juiz responsável pela execução da pena",
    "aplica-se a fatos anteriores, mesmo com condenação transitada em julgado",
    "não alcança o condenado que já cumpre pena"
   ],
@@ -231,7 +231,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "o valor da coisa",
    "o emprego de violência, grave ameaça ou redução da resistência",
-   "o horário do fato",
+   "o horário do fato em que é praticado, exigindo-se que ocorra no período noturno",
    "a coisa ser imóvel",
    "a primariedade do agente"
   ],
@@ -384,7 +384,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "com finalidade específica de prejudicar, beneficiar a si ou a terceiro, ou por capricho ou satisfação pessoal",
    "apenas com culpa grave",
-   "com qualquer erro de interpretação",
+   "com qualquer erro de interpretação da lei, ainda que a divergência decorra de avaliação razoável e fundamentada dos fatos e das provas",
    "somente em serviço ordinário",
    "com resultado lesão corporal"
   ],
@@ -451,7 +451,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Nos casos de violência doméstica contra a mulher, é vedado:",
   "alternativas": [
    "decretar prisão preventiva",
-   "conceder medidas protetivas",
+   "conceder medidas protetivas de urgência à ofendida antes de sentença condenatória definitiva",
    "o registro de ocorrência pela vítima",
    "aplicar penas de cesta básica ou o pagamento isolado de multa",
    "afastar o agressor do lar"
@@ -538,7 +538,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "retroage sempre para anular atos",
    "só vale para crimes futuros",
    "depende de benefício ao réu",
-   "não se aplica a processos em curso",
+   "não se aplica a processos em curso, que continuam regidos integralmente pela lei anterior até a sentença final",
    "aplica-se desde logo, sem prejuízo da validade dos atos anteriores"
   ],
   "gabarito": "E",
@@ -621,7 +621,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "O prazo decadencial para representar é, em regra, de:",
   "alternativas": [
    "6 meses, contados do conhecimento da autoria",
-   "3 meses da data do fato",
+   "3 meses da data do fato da infração, independentemente da autoria",
    "1 ano do fato",
    "6 meses do fato, sempre",
    "30 dias da autoria"
@@ -638,7 +638,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A ação penal privada subsidiária da pública cabe quando:",
   "alternativas": [
    "o MP pede arquivamento",
-   "a vítima discorda da denúncia",
+   "a vítima discorda da denúncia oferecida e pretende ampliar a acusação",
    "o juiz absolve",
    "o Ministério Público não oferece denúncia no prazo legal",
    "o delegado não indicia"
@@ -673,7 +673,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "o oferecimento da denúncia",
    "a entrega do laudo ao juiz",
-   "o recebimento no instituto",
+   "o recebimento no instituto de criminalística, momento a partir do qual o vestígio passa a ter valor de prova",
    "a audiência de instrução",
    "a preservação do local de crime ou com procedimentos em que se detecte vestígio"
   ],
@@ -690,7 +690,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "o policial desejar fiscalizar",
    "a pessoa estiver em área pobre",
-   "houver denúncia sem outro elemento",
+   "houver denúncia sem outro elemento que anônima e vaga, sem qualquer diligência prévia para confirmar o que foi relatado pelo informante",
    "houver fundada suspeita de posse de arma proibida ou de objetos que constituam corpo de delito",
    "for período noturno"
   ],
@@ -743,7 +743,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "qualquer pessoa deve prender",
    "qualquer do povo pode e as autoridades policiais e seus agentes devem prender",
    "depende de ordem judicial",
-   "o policial tem mera faculdade"
+   "o policial tem mera faculdade de prender em flagrante, podendo deixar de fazê-lo por mera conveniência pessoal"
   ],
   "gabarito": "C",
   "comentario": "Gabarito: C.\nArt. 301 do CPP."
@@ -760,7 +760,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "48 horas",
    "5 dias",
    "10 dias",
-   "72 horas"
+   "72 horas, contadas do recebimento do auto"
   ],
   "gabarito": "A",
   "comentario": "Gabarito: A.\nArt. 310 do CPP."
@@ -824,7 +824,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "DPP-4 e DPP-5 Prova, sujeitos, prisão e liberdade provisória",
   "enunciado": "O juiz, no processo penal, é considerado suspeito quando:",
   "alternativas": [
-   "já tiver julgado caso semelhante",
+   "já tiver julgado caso semelhante envolvendo outras partes, ainda que sem relação com os fatos",
    "for da mesma cidade do réu",
    "indeferir pedido da defesa",
    "for amigo íntimo ou inimigo capital de qualquer das partes",

@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-ADM-001",
@@ -214,7 +214,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "5 anos do fim do mandato.",
    "3 anos do conhecimento do fato.",
-   "10 anos do fim do exercício.",
+   "10 anos do fim do exercício, contado do término do exercício financeiro em que se deu o ato de improbidade.",
    "8 anos, contados do fato ou, em infrações permanentes, do dia em que cessou a permanência.",
    "20 anos do fato."
   ],
@@ -450,7 +450,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "1.1.6 e 1.1.7 Serviços públicos e responsabilidade civil do Estado",
   "enunciado": "Sobre a concessão de serviço público (Lei 8.987/95), é correto afirmar que:",
   "alternativas": [
-   "transfere a titularidade do serviço.",
+   "transfere a titularidade do serviço, que deixa de pertencer ao poder público e passa integralmente ao patrimônio da concessionária.",
    "dispensa licitação.",
    "é feita a pessoa física.",
    "transfere a execução do serviço, por licitação, permanecendo o poder concedente como titular.",
@@ -486,7 +486,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "somente contra o agente.",
    "contra o agente e o Estado, obrigatoriamente.",
-   "contra quem escolher, inclusive só o agente.",
+   "contra quem escolher, inclusive só o agente, ou ambos em litisconsórcio, conforme a conveniência processual do lesado.",
    "contra o chefe imediato.",
    "contra o Estado ou a pessoa privada prestadora, sendo o agente parte ilegítima."
   ],

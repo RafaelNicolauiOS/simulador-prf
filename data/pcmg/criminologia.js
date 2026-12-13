@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-CRI-001",
@@ -10,7 +10,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "o delito, o delinquente, a vítima e o controle social.",
    "apenas a norma penal.",
-   "a pena e o processo civil.",
+   "a pena e o processo civil, como únicos focos de estudo da disciplina científica.",
    "somente o criminoso.",
    "o inquérito e a sentença."
   ],
@@ -44,7 +44,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "condenar o réu.",
    "informar a sociedade e os poderes públicos com conhecimento seguro sobre o crime para prevenção e intervenção.",
-   "redigir tipos penais com exclusividade.",
+   "redigir tipos penais com exclusividade, definindo quais condutas devem ser punidas, com que penas e por qual procedimento judicial.",
    "executar penas.",
    "substituir a investigação."
   ],
@@ -179,7 +179,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Na teoria de Merton, o desvio decorre da",
   "alternativas": [
    "anomalia craniana.",
-   "reação social ao primeiro delito.",
+   "reação social ao primeiro delito, que leva o indivíduo a assumir o rótulo de desviante e a construir uma carreira criminosa.",
    "desproporção entre metas culturais e os meios institucionalizados para alcançá-las.",
    "luta de classes exclusivamente.",
    "imitação hereditária."
@@ -199,7 +199,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "sempre patológico.",
    "fruto exclusivo da biologia.",
    "criação apenas do juiz.",
-   "inexistente nas sociedades modernas."
+   "inexistente nas sociedades modernas, nas quais a divisão do trabalho social eliminou por completo o desvio."
   ],
   "gabarito": "A",
   "comentario": "Gabarito: A.\nSó taxas excessivas indicam patologia."
@@ -265,7 +265,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "é característica inata.",
    "decorre apenas da pobreza.",
-   "independe da reação social.",
+   "independe da reação social, pois resulta de predisposições individuais anteriores a qualquer julgamento alheio.",
    "é uma qualidade atribuída pela reação social e pelas instâncias de controle.",
    "é doença mental."
   ],
@@ -297,7 +297,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "8.6 a 8.8 Labeling, criminologia crítica e cárcere",
   "enunciado": "A Criminologia crítica desloca o foco",
   "alternativas": [
-   "do controle social para o crânio do criminoso.",
+   "do controle social para o crânio do criminoso, retomando as medições antropométricas como critério para identificar o delinquente nato.",
    "da seletividade para o livre-arbítrio.",
    "da sociedade para a genética.",
    "da vítima para o tipo culposo.",
@@ -314,7 +314,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "8.6 a 8.8 Labeling, criminologia crítica e cárcere",
   "enunciado": "Segundo Baratta, o sistema penal tende a",
   "alternativas": [
-   "aplicar a lei de modo idêntico a todos.",
+   "aplicar a lei de modo idêntico a todos, sem distinguir classe, cor, renda ou território nas fases de criminalização e de execução penal.",
    "eliminar a marginalização.",
    "reproduzir as desigualdades sociais, atingindo seletivamente os grupos mais vulneráveis.",
    "proteger apenas os pobres.",
@@ -350,7 +350,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "prisão temporária e preventiva.",
    "júri e apelação.",
-   "habeas corpus e revisão criminal.",
+   "habeas corpus e revisão criminal, além da reabilitação criminal requerida ao juízo da condenação após o cumprimento da pena.",
    "arresto e sequestro.",
    "transação penal, suspensão condicional do processo e acordo de não persecução penal."
   ],
@@ -369,7 +369,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "a exclusão da vítima.",
    "o diálogo entre ofensor, vítima e comunidade para reparar o dano.",
    "o encarceramento máximo.",
-   "a punição sem participação."
+   "a punição sem participação, na qual o Estado decide sozinho as consequências do delito."
   ],
   "gabarito": "C",
   "comentario": "Gabarito: C.\nFoco na reparação e responsabilização."
@@ -416,7 +416,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "8.9 a 8.13 Justiça consensual, reconhecimento e imaginário punitivo",
   "enunciado": "A análise genealógica do imaginário punitivo moderno evidencia a tensão entre",
   "alternativas": [
-   "direito civil e comercial.",
+   "direito civil e comercial, especialmente quanto à disciplina dos contratos e da empresa.",
    "regulação (controle) e emancipação (liberdade e direitos).",
    "biologia e física.",
    "dolo e culpa.",
@@ -435,7 +435,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "a tolerância com pequenas desordens favorece crimes mais graves.",
    "só crimes graves importam.",
-   "a desordem não afeta o crime.",
+   "a desordem não afeta o crime, pois a criminalidade grave decorre de causas sem relação com o ambiente urbano.",
    "a pena deve ser abolida.",
    "o crime é hereditário."
   ],
@@ -454,7 +454,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "distanciamento da população.",
    "foco só em prisões.",
    "parceria entre polícia e comunidade na identificação e solução de problemas.",
-   "substituição da polícia por civis."
+   "substituição da polícia por civis, organizados em rondas voluntárias que assumem as funções ostensivas do Estado."
   ],
   "gabarito": "D",
   "comentario": "Gabarito: D.\nÉ proativo e preventivo."
@@ -470,7 +470,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "atavismo, pobreza e clima.",
    "ofensor motivado, alvo adequado e ausência de guardião capaz.",
    "dolo, tipo e pena.",
-   "rótulo, estigma e cárcere.",
+   "rótulo, estigma e cárcere, impostos ao indivíduo pelas instâncias formais de controle.",
    "juiz, promotor e defensor."
   ],
   "gabarito": "B",
@@ -487,7 +487,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "curando o criminoso.",
    "somente após a condenação.",
    "abolindo a polícia.",
-   "apenas por reformas econômicas.",
+   "apenas por reformas econômicas, voltadas à redistribuição de renda, à escolarização e ao pleno emprego no longo prazo.",
    "reduzindo oportunidades, com aumento do esforço e do risco para o infrator."
   ],
   "gabarito": "E",

@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-CON-001",
@@ -93,7 +93,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "2.3 e 2.4 Direitos e garantias individuais",
   "enunciado": "Um grupo pretende reunir-se pacificamente e sem armas em praça pública. A Constituição exige:",
   "alternativas": [
-   "autorização da prefeitura.",
+   "autorização da prefeitura, a ser requerida com antecedência mínima e deferida a critério do prefeito.",
    "prévio aviso à autoridade competente, sem necessidade de autorização.",
    "autorização judicial.",
    "licença policial.",
@@ -416,7 +416,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "2.8 Funções essenciais à Justiça",
   "enunciado": "Segundo a Constituição, o advogado:",
   "alternativas": [
-   "é dispensável em qualquer processo.",
+   "é dispensável em qualquer processo, por ter a parte capacidade postulatória plena perante qualquer juízo ou tribunal, inclusive para recorrer às instâncias superiores.",
    "é indispensável à administração da justiça, sendo inviolável por seus atos e manifestações no exercício da profissão, nos limites da lei.",
    "tem inviolabilidade absoluta.",
    "é servidor público.",
@@ -434,7 +434,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem:",
   "alternativas": [
    "as funções de polícia judiciária e a apuração de infrações penais, exceto as militares, ressalvada a competência da União.",
-   "o policiamento ostensivo e a preservação da ordem pública.",
+   "o policiamento ostensivo e a preservação da ordem pública, além do atendimento de ocorrências em andamento e do patrulhamento preventivo das ruas, em caráter ostensivo e fardado.",
    "o patrulhamento das rodovias federais.",
    "a apuração das infrações militares.",
    "a segurança dos estabelecimentos penais."
@@ -501,7 +501,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "2.9 Defesa do Estado e das instituições democráticas",
   "enunciado": "As Forças Armadas destinam-se:",
   "alternativas": [
-   "à moderação dos conflitos entre os Poderes.",
+   "à moderação dos conflitos entre os Poderes, atuando de ofício como árbitro sempre que houver impasse institucional entre o Executivo, o Legislativo e o Judiciário.",
    "ao exercício da polícia judiciária.",
    "à defesa da Pátria, à garantia dos poderes constitucionais e, por iniciativa de qualquer destes, da lei e da ordem.",
    "exclusivamente à guerra externa.",

@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-PP-001",
@@ -62,7 +62,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "presidir o inquérito policial.",
    "oferecer a denúncia.",
    "julgar a apelação.",
-   "produzir de ofício a prova da acusação.",
+   "produzir de ofício a prova da acusação, requisitando diligências e ouvindo testemunhas sempre que o Ministério Público permanecer inerte.",
    "controlar a legalidade da investigação criminal e salvaguardar direitos individuais."
   ],
   "gabarito": "E",
@@ -77,7 +77,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Sobre a estrutura do processo penal brasileiro prevista no art. 3º-A do CPP, ela é",
   "alternativas": [
    "inquisitória na fase judicial.",
-   "mista, com o juiz acumulando a acusação.",
+   "mista, com o juiz acumulando a acusação, pois o magistrado investiga, denuncia e julga o mesmo fato.",
    "acusatória, vedada a substituição da atuação probatória do órgão de acusação.",
    "acusatória apenas no Júri.",
    "inquisitória, com juiz investigador."
@@ -182,7 +182,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "ignorá-la sempre.",
    "verificar a procedência das informações antes de instaurar o inquérito.",
    "decretar a prisão do denunciado.",
-   "remeter ao juiz para instauração."
+   "remeter ao juiz para instauração, a quem caberá avaliar a veracidade do relato anônimo."
   ],
   "gabarito": "C",
   "comentario": "Gabarito: C.\nSTF e STJ exigem diligências preliminares (art. 5º, § 3º, do CPP)."
@@ -197,7 +197,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "alcança os elementos de prova já documentados que digam respeito ao direito de defesa.",
    "é vedado em razão do sigilo.",
-   "inclui diligências ainda em andamento.",
+   "inclui diligências ainda em andamento, mesmo não documentadas, ainda que o conhecimento prévio possa frustrar sua eficácia.",
    "depende de autorização do Ministério Público.",
    "só ocorre após a denúncia."
   ],
@@ -298,7 +298,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "É requisito do acordo de não persecução penal, entre outros,",
   "alternativas": [
    "pena máxima inferior a 2 anos.",
-   "crime com violência doméstica.",
+   "crime com violência doméstica, praticado contra a mulher, desde que a vítima concorde expressamente com a proposta.",
    "reincidência do investigado.",
    "dispensa de confissão em qualquer caso.",
    "infração sem violência ou grave ameaça, com pena mínima inferior a 4 anos e confissão formal."
@@ -368,7 +368,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "48 horas.",
    "5 dias.",
    "24 horas, entregando-se ao preso a nota de culpa no mesmo prazo.",
-   "10 dias.",
+   "10 dias, contados da audiência de custódia realizada com o preso.",
    "72 horas."
   ],
   "gabarito": "C",
@@ -451,7 +451,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A cadeia de custódia tem início com",
   "alternativas": [
    "o recebimento da denúncia.",
-   "a chegada do vestígio ao laboratório.",
+   "a chegada do vestígio ao laboratório, momento em que o perito responsável pelo exame registra formalmente a entrada do material.",
    "a assinatura do laudo.",
    "a preservação do local de crime ou com procedimentos em que se detecte a existência de vestígio.",
    "o descarte do vestígio."
@@ -485,7 +485,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "O juiz, na apreciação da prova,",
   "alternativas": [
    "segue tarifa legal de provas.",
-   "decide por íntima convicção sem motivar.",
+   "decide por íntima convicção sem motivar, podendo fundamentar a condenação em qualquer elemento, mesmo colhido sem contraditório e não constante dos autos.",
    "só pode usar a confissão.",
    "está vinculado ao laudo pericial.",
    "não pode fundamentar a decisão exclusivamente em elementos informativos da investigação, salvo provas cautelares, não repetíveis e antecipadas."

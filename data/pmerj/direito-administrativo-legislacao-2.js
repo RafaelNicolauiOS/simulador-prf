@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-ADM2-001",
@@ -264,7 +264,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Os membros das Polícias Militares são:",
   "alternativas": [
    "servidores civis",
-   "militares da União",
+   "militares da União, subordinados diretamente e em tempo de paz ao Ministério da Defesa",
    "empregados públicos",
    "militares dos Estados, organizados com base na hierarquia e disciplina",
    "agentes políticos"

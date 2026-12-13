@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-PEN2-001",
@@ -59,7 +59,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "3.7.2 Crimes contra o patrimônio",
   "enunciado": "Segundo o entendimento sumulado do STJ, consuma-se o crime de roubo com",
   "alternativas": [
-   "a posse mansa e pacífica.",
+   "a posse mansa e pacífica, do bem, exercida pelo agente fora da esfera de vigilância da vítima.",
    "a venda do bem.",
    "a saída da cidade.",
    "o registro da ocorrência.",
@@ -77,7 +77,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Ter conjunção carnal com menor de 14 anos",
   "alternativas": [
    "é atípico se houver namoro.",
-   "é crime apenas com violência.",
+   "é crime apenas com violência, ou grave ameaça efetivamente comprovadas.",
    "é estupro de vulnerável, ainda que haja consentimento.",
    "é importunação sexual.",
    "depende de representação."

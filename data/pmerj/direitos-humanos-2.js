@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "RJ-DH2-001",
@@ -163,7 +163,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "não pode trabalhar",
    "deve retornar em 90 dias",
-   "pode ser extraditado livremente",
+   "pode ser extraditado livremente para o país de origem, mesmo diante de risco comprovado de perseguição",
    "não pode ser devolvido a território onde sua vida ou liberdade estejam ameaçadas",
    "perde documentos de origem"
   ],
@@ -229,7 +229,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "9 Estatuto de Roma",
   "enunciado": "São crimes de competência do Tribunal Penal Internacional:",
   "alternativas": [
-   "terrorismo, tráfico e corrupção",
+   "terrorismo, tráfico e corrupção praticados contra o patrimônio público dos Estados-partes",
    "genocídio, crimes contra a humanidade, crimes de guerra e agressão",
    "homicídio comum e latrocínio",
    "crimes ambientais e fiscais",
@@ -284,7 +284,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "não coloque em risco a integridade física ou psíquica dos policiais",
    "o suspeito consinta",
    "o fato ocorra de dia",
-   "não exista arma de fogo disponível"
+   "não exista arma de fogo disponível no momento da ocorrência para ser empregada pelos agentes"
   ],
   "gabarito": "B",
   "comentario": "Gabarito: B.\nArt. 2º."
@@ -298,7 +298,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Não é legítimo o uso de arma de fogo contra pessoa em fuga que esteja desarmada:",
   "alternativas": [
    "salvo qualquer crime anterior",
-   "mesmo atirando contra terceiros",
+   "mesmo atirando contra terceiros na direção dos agentes que realizam a perseguição",
    "apenas em área rural",
    "somente se for menor",
    "ou que não represente risco imediato de morte ou lesão aos agentes ou a terceiros"
@@ -315,7 +315,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Contra veículo que desrespeite bloqueio policial, o disparo é ilegítimo, salvo quando:",
   "alternativas": [
    "o veículo estiver sem placa",
-   "o condutor não tiver habilitação",
+   "o condutor não tiver habilitação, hipótese em que se presume a intenção de agredir os policiais",
    "o ato represente risco de morte ou lesão aos agentes ou a terceiros",
    "houver multa pendente",
    "o bloqueio for noturno"
@@ -333,7 +333,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "conter, debilitar ou incapacitar temporariamente, com baixa probabilidade de morte ou lesões permanentes",
    "causar lesão grave controlada",
-   "substituir algemas apenas",
+   "substituir algemas apenas, devendo ser empregados pelo policial somente depois de efetuada a prisão do agressor",
    "eliminar ameaças definitivamente",
    "uso exclusivo das Forças Armadas"
   ],

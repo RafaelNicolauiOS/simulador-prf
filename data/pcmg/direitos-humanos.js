@@ -1,4 +1,4 @@
-/* Gerado por tools/montar.js — questões inéditas no estilo FGV. */
+/* Questões inéditas no estilo FGV. */
 window.QUESTOES = (window.QUESTOES || []).concat([
  {
   "id": "MG-DH-001",
@@ -45,7 +45,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "criar a ONU.",
    "limitar o poder do monarca em favor de determinados grupos.",
    "abolir a escravidão mundial.",
-   "instituir o voto universal.",
+   "instituir o voto universal, assegurando a todos os adultos o direito de escolher representantes.",
    "proclamar direitos sociais a todos."
   ],
   "gabarito": "B",
@@ -60,7 +60,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "A Declaração Universal dos Direitos Humanos foi adotada em",
   "alternativas": [
    "1919, pela Liga das Nações.",
-   "1945, pela Carta da ONU.",
+   "1945, pela Carta da ONU, assinada em São Francisco ao fim da guerra.",
    "1969, pela OEA.",
    "1789, pela França.",
    "1948, por resolução da Assembleia Geral da ONU."
@@ -76,7 +76,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6.1 e 6.2 Teoria geral e história dos Direitos Humanos",
   "enunciado": "A Declaração de Viena de 1993 afirmou que os direitos humanos são",
   "alternativas": [
-   "divisíveis e hierarquizados.",
+   "divisíveis e hierarquizados, cabendo a cada Estado fixar a ordem de prioridade entre eles.",
    "exclusivos dos Estados.",
    "universais, indivisíveis, interdependentes e inter-relacionados.",
    "renunciáveis.",
@@ -96,7 +96,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "o Pacto de San José e o Protocolo de San Salvador.",
    "o Pacto de Direitos Civis e Políticos e o Pacto de Direitos Econômicos, Sociais e Culturais.",
    "a Carta da OEA e a Declaração Americana.",
-   "o Estatuto de Roma e as Convenções de Genebra.",
+   "o Estatuto de Roma e as Convenções de Genebra, somados aos seus protocolos adicionais sobre proteção das vítimas de conflitos armados.",
    "a Magna Carta e o Bill of Rights."
   ],
   "gabarito": "B",
@@ -179,7 +179,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "Tratados de direitos humanos equivalem a emendas constitucionais quando aprovados",
   "alternativas": [
    "por maioria simples.",
-   "em turno único por maioria absoluta.",
+   "em turno único por maioria absoluta, em cada Casa, seguido de promulgação pelo Presidente da República.",
    "em cada Casa do Congresso, em dois turnos, por três quintos dos votos.",
    "apenas pelo Senado.",
    "por plebiscito."
@@ -248,7 +248,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "não reconhece cortes penais internacionais.",
    "só se submete mediante plebiscito.",
-   "submete-se apenas à CIJ em matéria penal.",
+   "submete-se apenas à CIJ em matéria penal, por não ter manifestado adesão à criação de tribunal internacional de natureza criminal.",
    "extradita brasileiros natos ao TPI sem restrição.",
    "se submete à jurisdição de Tribunal Penal Internacional a cuja criação tenha manifestado adesão."
   ],
@@ -263,7 +263,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6.5 e 6.7 a 6.9 Democracia, PNDH, educação e Agenda 2030",
   "enunciado": "A soberania popular é exercida, nos termos da lei, também mediante",
   "alternativas": [
-   "decreto e portaria.",
+   "decreto e portaria, editados pelo chefe do Poder Executivo.",
    "mandado de segurança.",
    "nomeação e exoneração.",
    "plebiscito, referendo e iniciativa popular.",
@@ -299,7 +299,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "alternativas": [
    "apenas o ensino superior.",
    "somente escolas militares.",
-   "exclusivamente o ensino infantil.",
+   "exclusivamente o ensino infantil, deixando as demais etapas e a formação profissional a cargo de programas próprios.",
    "apenas campanhas eleitorais.",
    "educação básica, superior, não formal, dos profissionais de justiça e segurança e mídia."
   ],
@@ -317,7 +317,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "8 Objetivos do Milênio.",
    "10 ODS.",
    "17 Objetivos de Desenvolvimento Sustentável.",
-   "30 artigos vinculantes.",
+   "30 artigos vinculantes, de cumprimento obrigatório por todos os Estados-membros.",
    "5 convenções penais."
   ],
   "gabarito": "C",
@@ -348,7 +348,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6.6 Minorias e grupos vulneráveis",
   "enunciado": "A Convenção sobre os Direitos das Pessoas com Deficiência foi incorporada ao Brasil",
   "alternativas": [
-   "como lei ordinária.",
+   "como lei ordinária, posicionada abaixo dos códigos e sem hierarquia especial.",
    "como decreto autônomo.",
    "sem força obrigatória.",
    "como lei complementar.",
@@ -419,7 +419,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "são atípicas.",
    "enquadram-se nos tipos da Lei 7.716/1989 até que o Congresso legisle.",
    "são meras infrações administrativas.",
-   "dependem de lei estadual.",
+   "dependem de lei estadual, que defina a conduta discriminatória e a sanção cabível em cada ente.",
    "são apenas ilícitos civis."
   ],
   "gabarito": "B",
@@ -451,7 +451,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "enunciado": "O uso de algemas é lícito",
   "alternativas": [
    "em toda prisão.",
-   "apenas em crimes hediondos.",
+   "apenas em crimes hediondos, ou equiparados, independentemente do comportamento do preso e de qualquer justificativa registrada pelo agente.",
    "somente com ordem judicial.",
    "em casos de resistência, fundado receio de fuga ou perigo à integridade, justificada a excepcionalidade por escrito.",
    "nunca."
@@ -467,7 +467,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "6.10 Segurança pública e Direitos Humanos",
   "enunciado": "A Lei 13.060/2014 considera não legítimo o uso de arma de fogo",
   "alternativas": [
-   "em legítima defesa contra agressor armado.",
+   "em legítima defesa contra agressor armado, mesmo quando houver risco atual de morte para o agente ou para terceiros no local.",
    "contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou lesão.",
    "para proteger refém em risco de morte.",
    "em qualquer situação.",
@@ -505,7 +505,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
    "dispensa da identificação criminal sempre.",
    "identificação dos responsáveis por sua prisão ou por seu interrogatório policial.",
    "prisão domiciliar automática.",
-   "recusa à audiência de custódia pelo juiz."
+   "recusa à audiência de custódia pelo juiz, sempre que a prisão decorrer de mandado previamente expedido por autoridade competente."
   ],
   "gabarito": "C",
   "comentario": "Gabarito: C.\nArt. 5º, LXIV."

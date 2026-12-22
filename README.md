@@ -2,7 +2,7 @@
 
 Simulador de questões no estilo **CEBRASPE** (julgamento de itens Certo/Errado) para o concurso da **PRF**.
 
-Concursos (cada um com menu, simulados, portfólio e evolução próprios): **PRF Policial**, **PRF Administrativo**, **PF Agente**, **ABIN Agente**, **PCMG Investigador**, **PCERJ Investigador**, **TRT** e **TRF** (Agente da Polícia Judicial).
+Concursos (cada um com menu, simulados, portfólio e evolução próprios): **PRF Policial**, **PRF Administrativo**, **PF Agente**, **ABIN Agente**, **PCMG Investigador**, **PCERJ Investigador**, **TRT-1 (RJ)** e **TRF-2 (RJ/ES)** (Agente da Polícia Judicial).
 
 - Estruturas: `tools/definir-concursos.js` gera `data/concursos/<id>-estrutura.json` (fontes dos editais dentro de cada arquivo).
 - Reaproveitamento: concursos do mesmo formato compartilham questões pelo campo `reuso` (ver `js/reuso.js`).

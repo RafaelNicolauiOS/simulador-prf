@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
   <header class="topbar">
@@ -18,7 +18,7 @@
         <span class="brand-text">Simulador <small id="brand-sub">Certo ou Errado · estilo CEBRASPE</small></span>
       </a>
       <nav class="concursos" aria-label="Concurso"><a href="index.html" data-c="prf">PRF</a><a href="prfadm.html" data-c="prfadm">PRF Adm</a><a href="pf.html" data-c="pf">PF</a><a href="abin.html" data-c="abin">ABIN</a><a href="pcmg.html" data-c="pcmg">PCMG</a><a href="pcerj.html" data-c="pcerj">PCERJ</a><a href="trt.html" data-c="trt">TRT RJ</a><a href="trf.html" data-c="trf">TRF RJ</a></nav>
-      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a></nav>
+      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a><a href="#" data-view="agenda">Agenda</a></nav>
     </div>
   </header>
 
@@ -204,6 +204,11 @@
       <div id="edital-conteudo"></div>
     </section>
 
+    <!-- AGENDA (js/agenda.js) -->
+    <section id="view-agenda" class="view" hidden>
+      <div id="agenda-conteudo"></div>
+    </section>
+
     <!-- EVOLUÇÃO -->
     <section id="view-evolucao" class="view" hidden>
       <div class="hero">
@@ -221,40 +226,41 @@
   <footer class="wrap footer" id="rodape">
     Itens elaborados no estilo CEBRASPE para estudo. Os marcados com o nome de uma prova foram adaptados (redação própria) de assuntos cobrados nela, e não reproduzem o texto oficial.
   </footer>
+  <script src="js/agenda.js?v=22"></script>
   <script>window.CONCURSO = {"id":"pf","sigla":"PF","nome":"Polícia Federal — Agente","store":"pf-simulador-v1","reuso":[{"de":"prf","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"prf","disciplina":"Direito Administrativo","para":"Direito Administrativo","topicos":"^(?!3\\.3)"},{"de":"prf","disciplina":"Direito Constitucional","para":"Direito Constitucional","topicos":"^(2|3\\.[12]|4\\.[23]|5)"},{"de":"prf","disciplina":"Direito Penal","para":"Direito Penal e Processual Penal","topicos":"^(1 |2|3\\.3|4|6\\.[1256])"},{"de":"prf","disciplina":"Direito Processual Penal","para":"Direito Penal e Processual Penal","topicos":"^(3|4\\.2|6)"},{"de":"prf","disciplina":"Direitos Humanos","para":"Direitos Humanos","topicos":"^1"},{"de":"prf","disciplina":"Legislação Especial","para":"Legislação Especial","topicos":"^(2|6|7|8|9) "},{"de":"prf","disciplina":"Informática","para":"Informática"},{"de":"prf","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico","topicos":"^(6|8) "}],"formato":{"tipo":"certo_errado","alternativas":["A","B","C","D","E"],"erroDesconta":true},"ordem":["Língua Portuguesa","Direito Administrativo","Direito Constitucional","Direito Penal e Processual Penal","Direitos Humanos","Legislação Especial","Estatística","Raciocínio Lógico","Informática","Contabilidade Geral"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital PF","prova":{"blocos":[{"bloco":"I","minimo":6,"itens":[["Língua Portuguesa",12],["Direito Administrativo",5],["Direito Constitucional",6],["Direito Penal e Processual Penal",7],["Direitos Humanos",6],["Legislação Especial",8],["Estatística",9],["Raciocínio Lógico",7]]},{"bloco":"II","minimo":3,"itens":[["Informática",36]]},{"bloco":"III","minimo":2,"itens":[["Contabilidade Geral",24]]}],"minimoTotal":48,"naoZerar":false,"lingua":false,"pesos":null,"tempo":"","criterios":"Mínimos: 6 pontos no Bloco I, 3 no Bloco II, 2 no Bloco III e 48 no total. Cada erro anula um acerto. A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","nota":"Distribuição por disciplina conforme a última prova (Cebraspe, 2025)."},"textos":{"titulo":"Simulador PF · Certo ou Errado","sub":"Certo ou Errado · estilo Cebraspe","heroTitulo":"Treine para Polícia Federal — Agente no formato da banca","heroTexto":"Julgue cada item como <b>Certo</b> ou <b>Errado</b>.","rodape":"Questões inéditas elaboradas no estilo da banca Cebraspe para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
   window.ESTRUTURA = {"id":"pf","sigla":"PF","nome":"Polícia Federal — Agente","banca":"Cebraspe","edital":"Edital nº 1 – PF Policial, de 20/05/2025","anoProva":2025,"formato":{"tipo":"certo_errado","erroDesconta":true},"totalQuestoes":120,"minimoTotal":48,"duracao":"","criterios":"Mínimos: 6 pontos no Bloco I, 3 no Bloco II, 2 no Bloco III e 48 no total. Cada erro anula um acerto. A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","blocos":[{"nome":"I","minimo":6,"disciplinas":[{"nome":"Língua Portuguesa","questoes":12,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita","Redação oficial"]},{"nome":"Direito Administrativo","questoes":5,"topicos":["Organização administrativa","Atos","Agentes públicos","Poderes","Licitação","Controle","Responsabilidade civil","Princípios"]},{"nome":"Direito Constitucional","questoes":6,"topicos":["Direitos e garantias fundamentais","Poder Executivo","Segurança pública","Ordem social"]},{"nome":"Direito Penal e Processual Penal","questoes":7,"topicos":["Aplicação da lei penal","Fato típico e ilicitude","Crimes contra a pessoa, o patrimônio, a fé pública e a Administração","Inquérito policial","Prova","Prisão em flagrante"]},{"nome":"Direitos Humanos","questoes":6,"topicos":["DH na Constituição","Genocídio","Refugiados","Discriminação racial e contra a mulher","Tortura","Desaparecimento forçado","Regras de Mandela","Uso da força"]},{"nome":"Legislação Especial","questoes":8,"topicos":["Segurança privada (Lei 14.967/2024)","Produtos químicos (Lei 10.357/2001)","Migração","Drogas","Tortura","ECA","Armas","Crimes ambientais","Repercussão interestadual (Lei 10.446/2002)","Identificação civil","Convenção sobre o Crime Cibernético"]},{"nome":"Estatística","questoes":9,"topicos":["Estatística descritiva","Probabilidade","Variáveis aleatórias e distribuições","Inferência","Regressão linear","Amostragem"]},{"nome":"Raciocínio Lógico","questoes":7,"topicos":["1 Estruturas lógicas","2 Lógica de argumentação","3 Lógica proposicional, equivalências e De Morgan","4 Lógica de primeira ordem","5 Contagem e probabilidade","6 Conjuntos","7 Problemas aritméticos, geométricos e matriciais"]}]},{"nome":"II","minimo":3,"disciplinas":[{"nome":"Informática","questoes":36,"topicos":["Internet e intranet","Windows e Linux","Office e LibreOffice","Redes, IPv4 e IPv6","Segurança","Nuvem","Teoria geral de sistemas","Sistemas de informação","Banco de dados","Mineração e big data","Python e R","Biometria","Inteligência artificial"]}]},{"nome":"III","minimo":2,"disciplinas":[{"nome":"Contabilidade Geral","questoes":24,"topicos":["Patrimônio","Fatos contábeis","Contas e plano de contas","Escrituração","Operações diversas","Balancete","Balanço patrimonial","DRE","Lei 6.404/1976 e CPC","NBC TSP Estrutura Conceitual"]}]}],"reuso":[{"de":"prf","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"prf","disciplina":"Direito Administrativo","para":"Direito Administrativo","topicos":"^(?!3\\.3)"},{"de":"prf","disciplina":"Direito Constitucional","para":"Direito Constitucional","topicos":"^(2|3\\.[12]|4\\.[23]|5)"},{"de":"prf","disciplina":"Direito Penal","para":"Direito Penal e Processual Penal","topicos":"^(1 |2|3\\.3|4|6\\.[1256])"},{"de":"prf","disciplina":"Direito Processual Penal","para":"Direito Penal e Processual Penal","topicos":"^(3|4\\.2|6)"},{"de":"prf","disciplina":"Direitos Humanos","para":"Direitos Humanos","topicos":"^1"},{"de":"prf","disciplina":"Legislação Especial","para":"Legislação Especial","topicos":"^(2|6|7|8|9) "},{"de":"prf","disciplina":"Informática","para":"Informática"},{"de":"prf","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico","topicos":"^(6|8) "}],"fontes":["https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/Ed_1_PF_25_Abertura.html"],"estilo":["Itens para julgar Certo ou Errado; cada erro anula um acerto.","Atenção a trocas de conceito, números alterados e palavras absolutas."]};</script>
-  <script src="data/informatica.js?v=mxyjjc2n"></script>
-  <script src="data/informatica-provas.js?v=mxyjjc2n"></script>
-  <script src="data/informatica-edital.js?v=mxyjjc2n"></script>
-  <script src="data/edital-lingua-portuguesa-a.js?v=mxyjjc2n"></script>
-  <script src="data/edital-lingua-portuguesa-b.js?v=mxyjjc2n"></script>
-  <script src="data/edital-raciocinio-logico.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-administrativo-a.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-administrativo-b.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-constitucional-a.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-constitucional-b.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-penal-a.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direito-penal-b.js?v=mxyjjc2n"></script>
-  <script src="data/edital-processo-penal.js?v=mxyjjc2n"></script>
-  <script src="data/edital-legislacao-especial.js?v=mxyjjc2n"></script>
-  <script src="data/edital-direitos-humanos.js?v=mxyjjc2n"></script>
-  <script src="data/reforco-portugues.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-linguas.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-exatas.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-informatica-etica-geo.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-transito-legislacao.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-administrativo.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-penal.js?v=mxyjjc2n"></script>
-  <script src="data/estudo-constitucional-dh.js?v=mxyjjc2n"></script>
-  <script src="data/pf/contabilidade.js?v=mxyjjc2n"></script>
-  <script src="data/pf/direitos-humanos.js?v=mxyjjc2n"></script>
-  <script src="data/pf/estatistica.js?v=mxyjjc2n"></script>
-  <script src="data/pf/legislacao-especial.js?v=mxyjjc2n"></script>
-  <script src="data/pf/raciocinio-logico.js?v=mxyjjc2n"></script>
-  <script src="data/pf/estudo-exatas.js?v=mxyjjc2n"></script>
-  <script src="data/pf/estudo-leis.js?v=mxyjjc2n"></script>
-  <script src="data/pf/simulados.js?v=mxyjjc2n"></script>
-  <script src="js/reuso.js?v=mxyjjc2n"></script>
-  <script src="js/app.js?v=21"></script>
+  <script src="data/informatica.js?v=mxykdw9g"></script>
+  <script src="data/informatica-provas.js?v=mxykdw9g"></script>
+  <script src="data/informatica-edital.js?v=mxykdw9g"></script>
+  <script src="data/edital-lingua-portuguesa-a.js?v=mxykdw9g"></script>
+  <script src="data/edital-lingua-portuguesa-b.js?v=mxykdw9g"></script>
+  <script src="data/edital-raciocinio-logico.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-administrativo-a.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-administrativo-b.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-constitucional-a.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-constitucional-b.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-penal-a.js?v=mxykdw9g"></script>
+  <script src="data/edital-direito-penal-b.js?v=mxykdw9g"></script>
+  <script src="data/edital-processo-penal.js?v=mxykdw9g"></script>
+  <script src="data/edital-legislacao-especial.js?v=mxykdw9g"></script>
+  <script src="data/edital-direitos-humanos.js?v=mxykdw9g"></script>
+  <script src="data/reforco-portugues.js?v=mxykdw9g"></script>
+  <script src="data/estudo-linguas.js?v=mxykdw9g"></script>
+  <script src="data/estudo-exatas.js?v=mxykdw9g"></script>
+  <script src="data/estudo-informatica-etica-geo.js?v=mxykdw9g"></script>
+  <script src="data/estudo-transito-legislacao.js?v=mxykdw9g"></script>
+  <script src="data/estudo-administrativo.js?v=mxykdw9g"></script>
+  <script src="data/estudo-penal.js?v=mxykdw9g"></script>
+  <script src="data/estudo-constitucional-dh.js?v=mxykdw9g"></script>
+  <script src="data/pf/contabilidade.js?v=mxykdw9g"></script>
+  <script src="data/pf/direitos-humanos.js?v=mxykdw9g"></script>
+  <script src="data/pf/estatistica.js?v=mxykdw9g"></script>
+  <script src="data/pf/legislacao-especial.js?v=mxykdw9g"></script>
+  <script src="data/pf/raciocinio-logico.js?v=mxykdw9g"></script>
+  <script src="data/pf/estudo-exatas.js?v=mxykdw9g"></script>
+  <script src="data/pf/estudo-leis.js?v=mxykdw9g"></script>
+  <script src="data/pf/simulados.js?v=mxykdw9g"></script>
+  <script src="js/reuso.js?v=mxykdw9g"></script>
+  <script src="js/app.js?v=22"></script>
 </body>
 </html>

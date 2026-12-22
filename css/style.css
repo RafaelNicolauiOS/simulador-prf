@@ -382,3 +382,23 @@ td.c { text-align: center; white-space: nowrap; }
 
 /* .container zera o espaço vertical do main */
 main[class] { padding-top: 28px; padding-bottom: 40px; }
+
+/* Agenda das próximas provas */
+.ag-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.ag { font-size: .92rem; min-width: 0; }
+.ag-atual { grid-column: 1 / -1; border-color: var(--accent); }
+.ag-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ag-topo h2 { margin: 0; font-size: 1.15rem; }
+.ag-cargo { margin: 2px 0 12px; }
+.ag dl { display: grid; grid-template-columns: 62px 1fr; gap: 6px 10px; margin: 0 0 12px; }
+.ag dt { color: var(--muted); }
+.ag dd { margin: 0; }
+.ag-prova { font-weight: 700; }
+.ag p { margin: 0 0 10px; }
+.ag-fontes { font-size: .8rem; }
+.ag a { color: var(--accent); }
+.ag .ag-ir { margin: 0; font-weight: 600; }
+.ag-st { flex: none; font-size: .76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.ag-st.preparo { background: var(--ok-soft); color: var(--ok); }
+.ag-st.vigente { background: var(--line); color: var(--text); }
+.ag-st.sem { background: var(--bad-soft); color: var(--bad); }

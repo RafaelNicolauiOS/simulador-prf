@@ -10,6 +10,7 @@ Concursos (cada um com menu, simulados, portfólio e evolução próprios): **PR
 Página estática: HTML, CSS e JavaScript puros, sem build.
 
 ## Recursos
+- **Agenda**: previsão da próxima prova de cada concurso, com fontes. Dados em `js/agenda.js`; ao atualizar, mude também a data em `atualizado`.
 - **Modo Treino**: gabarito e comentário logo após cada item.
 - **Comentários em formato de aula** em Língua Portuguesa e Física: conceito, resolução passo a passo, motivo do certo/errado e dica de prova. Cada `\n` no comentário vira um parágrafo; linhas iniciadas por `• ` viram tópicos.
 - **Modo Simulado**: cronômetro, folha de respostas, opção de deixar em branco e correção ao final.

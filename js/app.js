@@ -112,8 +112,8 @@
     return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
   }
   function mostrar(view) {
-    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
-    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital'].indexOf(view) < 0 && a.dataset.view === 'home')); });
+    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital', 'agenda'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital', 'agenda'].indexOf(view) < 0 && a.dataset.view === 'home')); });
     window.scrollTo(0, 0);
   }
 
@@ -823,6 +823,7 @@
       if (v === 'portfolio') abrirPortfolio();
       else if (v === 'evolucao') abrirEvolucao();
       else if (v === 'edital') { renderEdital(); mostrar('edital'); }
+      else if (v === 'agenda') { renderAgenda(); mostrar('agenda'); }
       else { montarStats(); aplicarModo(); mostrar('home'); }
     });
   });
@@ -888,6 +889,26 @@
         clearInterval(tick); S = null; fecharCiclos(); renderEdital(); mostrar('edital');
       });
     }
+  }
+  /* ---------- Agenda das próximas provas (js/agenda.js) ---------- */
+  function renderAgenda() {
+    var A = window.AGENDA;
+    if (!A) return;
+    var atual = CFG.id || 'prf';
+    var dias = Math.floor((Date.now() - new Date(A.atualizado + 'T12:00:00').getTime()) / 864e5);
+    var itens = A.itens.filter(function (x) { return x.id === atual; }).concat(A.itens.filter(function (x) { return x.id !== atual; }));
+    var cartao = function (x) {
+      var meu = x.id === atual;
+      return '<article class="card ag' + (meu ? ' ag-atual' : '') + '"><div class="ag-topo"><h2>' + esc(x.sigla) + '</h2><span class="ag-st ' + esc(x.situacao) + '">' + esc(x.rotulo) + '</span></div>' +
+        '<p class="muted ag-cargo">' + esc(x.cargo) + '</p>' +
+        '<dl><dt>Prova</dt><dd class="ag-prova">' + esc(x.prova) + '</dd><dt>Edital</dt><dd>' + esc(x.edital) + '</dd><dt>Vagas</dt><dd>' + esc(x.vagas) + '</dd><dt>Banca</dt><dd>' + esc(x.banca) + '</dd><dt>Falta</dt><dd>' + esc(x.falta) + '</dd></dl>' +
+        '<p>' + esc(x.resumo) + '</p>' +
+        '<p class="muted ag-fontes">Fontes: ' + x.fontes.map(function (f) { return '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>'; }).join(' · ') + '</p>' +
+        (meu ? '' : '<p class="ag-ir"><a href="' + (x.id === 'prf' ? 'index' : esc(x.id)) + '.html">Treinar para ' + esc(x.sigla) + ' →</a></p>') + '</article>';
+    };
+    $('#agenda-conteudo').innerHTML = '<div class="hero"><h1>Agenda das próximas provas</h1><p>Nenhum destes concursos tem edital publicado ou data de prova marcada. As datas de prova são estimativas nossas, feitas a partir das notícias citadas: confirme sempre no Diário Oficial e no site do órgão.</p>' +
+      '<p class="muted">Atualizado em ' + A.atualizado.split('-').reverse().join('/') + '.' + (dias > 60 ? ' <b class="txt-bad">Faz ' + dias + ' dias: as previsões podem ter mudado.</b>' : '') + '</p></div>' +
+      '<div class="ag-grade">' + itens.map(cartao).join('') + '</div>';
   }
   function renderEdital() {
     var E = window.ESTRUTURA;

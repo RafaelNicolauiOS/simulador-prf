@@ -458,7 +458,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "5 Lei 9.883/1999 e Sisbin",
   "gabarito": "E",
   "enunciado": "A execução da Política Nacional de Inteligência pela ABIN ocorre sem supervisão de qualquer instância de governo.",
-  "comentario": "Errado. A lei prevê supervisão pela câmara de relações exteriores e defesa nacional do Conselho de Governo."
+  "comentario": "Errado. A Lei 9.883/1999 prevê instância de governo sobre a execução: a Câmara de Relações Exteriores e Defesa Nacional do Conselho de Governo e, com a redação da MP 1.405/2026, também a direção do Ministro da Justiça."
  },
  {
   "id": "AB-INT-047",

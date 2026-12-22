@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
   <header class="topbar">
@@ -64,11 +64,6 @@
             <select id="disciplina"></select>
           </label>
 
-          <div class="field">
-            <span>Assuntos</span>
-            <div id="temas" class="chips"></div>
-          </div>
-
           <label class="field">
             <span>Origem</span>
             <select id="fonte"></select>
@@ -78,6 +73,12 @@
             <span>Tópico do edital PRF</span>
             <select id="topico"></select>
           </label>
+
+          <div class="field" id="temas-field">
+            <span>Assuntos</span>
+            <div id="temas" class="chips"></div>
+            <p id="temas-dica" class="muted extra-nota" hidden>São muitos assuntos: escolha um tópico para ver os dele.</p>
+          </div>
 
           <div class="row">
             <label class="field">
@@ -262,11 +263,11 @@
   <script src="data/estudo-linguas.js?v=1"></script>
   <script src="data/estudo-exatas.js?v=1"></script>
   <script src="data/estudo-informatica-etica-geo.js?v=1"></script>
-  <script src="data/estudo-transito-legislacao.js?v=9"></script>
+  <script src="data/estudo-transito-legislacao.js?v=10"></script>
   <script src="data/estudo-administrativo.js?v=1"></script>
   <script src="data/estudo-penal.js?v=1"></script>
   <script src="data/estudo-constitucional-dh.js?v=2"></script>
   <script src="js/agenda.js?v=22"></script>
-  <script src="js/app.js?v=23"></script>
+  <script src="js/app.js?v=24"></script>
 </body>
 </html>

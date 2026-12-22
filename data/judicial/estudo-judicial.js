@@ -48,7 +48,22 @@ window.ESTUDO = window.ESTUDO || {};
       ['Finalidade do SInSIPJ: subsidiar decisões com produção e salvaguarda de conhecimentos', 'CNJ é o órgão central e de coordenação', 'Compartimentação: acesso só com necessidade de conhecer', 'Tribunais devem ter unidades de inteligência (Res. 435)'],
       ['Inteligência produz; contrainteligência protege', 'Dado avaliado e analisado vira conhecimento'],
       ['Desconfie de pedidos urgentes de senha', 'Mesa limpa e tela bloqueada'],
-      ['Inteligência não substitui investigação criminal', 'Credencial não dá acesso irrestrito'])
+      ['Inteligência não substitui investigação criminal', 'Credencial não dá acesso irrestrito']),
+    '10 Equipamentos eletrônicos de segurança': e('Sensores detectam, a central de alarme avisa, o CFTV registra e o controle de acesso decide quem entra. Nenhum equipamento substitui a resposta humana.',
+      ['Sensores: IVP (calor em movimento), IVA (feixe interrompido), magnético (abertura), sísmico (vibração) e quebra de vidro', 'CFTV: PTZ se move; câmera fixa registra um ponto; DVR grava analógicas e NVR, câmeras IP', 'Biometria: falsa aceitação libera quem não devia; falsa rejeição barra quem podia', 'Raio X: orgânicos em laranja, metais em azul, misturas em verde'],
+      ['PTZ = pan, tilt, zoom', 'Antipassback evita crachá emprestado; eclusa evita carona'],
+      ['Dupla tecnologia reduz alarme falso', 'Em incêndio, fechadura da rota de fuga destrava'],
+      ['Pórtico acusa metal, não identifica o objeto', 'Câmera móvel pode estar voltada para outro lado']),
+    '11 Segurança da informação e documentos sigilosos': e('A informação deve ser confidencial, íntegra e disponível. A Lei 12.527/2011 define graus e prazos de sigilo; o Decreto 7.845/2012 disciplina o tratamento dos documentos classificados.',
+      ['Prazos máximos: ultrassecreta 25 anos, secreta 15, reservada 5, contados da produção', 'Acesso: necessidade de conhecer e credenciamento; TCMS em caso excepcional', 'Expedição em envelopes duplos, sem grau de sigilo no externo', 'Ameaças: phishing, ransomware, worm, cavalo de Troia, keylogger e engenharia social'],
+      ['25-15-5', 'CID: confidencialidade, integridade, disponibilidade'],
+      ['Informação pessoal tem regra própria: até 100 anos', 'Ultrassecreto não pode ser postado'],
+      ['"Confidencial" não é mais grau de sigilo', 'Vencido o prazo, o acesso público é automático']),
+    '12 Contingência, emergência e defesa pessoal': e('O plano de contingência prevê como manter ou retomar as atividades depois de um evento adverso. Na emergência, a vida vem primeiro. A defesa pessoal usa a menor força capaz de cessar a agressão.',
+      ['BIA identifica atividades críticas; RTO é tempo para voltar; RPO é perda máxima de dados', 'Emergência: detectar, alertar, responder e recuperar', 'Legítima defesa: agressão injusta, atual ou iminente, com meios necessários e moderados', 'Presença e verbalização são os níveis iniciais do uso da força'],
+      ['RTO = tempo; RPO = ponto dos dados', 'Agressor ativo: correr, esconder, lutar'],
+      ['Teste o plano com exercício de mesa e simulado', 'Registre sempre o uso da força'],
+      ['Continuar batendo após a rendição é excesso', 'Imobilizado de bruços corre risco de asfixia'])
   });
 
   bloco('Legislação da Polícia Judicial', {

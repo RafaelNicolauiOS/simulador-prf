@@ -171,11 +171,15 @@
     montarTemas();
   }
   function montarTemas() {
-    var temas = unicos(BANCO.filter(function (q) { return q.disciplina === selDisc.value; })
+    var topico = selTopico.value;
+    var temas = unicos(BANCO.filter(function (q) { return q.disciplina === selDisc.value && (!topico || (topico === COM_TOPICO ? q.topico : q.topico === topico)); })
       .map(function (q) { return q.tema; }));
     boxTemas.innerHTML = temas.map(function (t) {
       return '<label class="chip"><input type="checkbox" value="' + esc(t) + '" checked><span>' + esc(t) + '</span></label>';
     }).join('');
+    // Listas enormes não ajudam a filtrar: ficam ocultas (todas marcadas) até a escolha de um tópico
+    var demais = temas.length > 60 && !$('#topico-field').hidden && (!topico || topico === COM_TOPICO);
+    boxTemas.hidden = demais; $('#temas-dica').hidden = !demais;
     atualizarInfo();
   }
   function filtrarBanco() {
@@ -256,7 +260,7 @@
 
   selDisc.addEventListener('change', function () { montarFontes(); montarTopicos(); montarTemas(); });
   selFonte.addEventListener('change', atualizarInfo);
-  selTopico.addEventListener('change', atualizarInfo);
+  selTopico.addEventListener('change', montarTemas);
   boxTemas.addEventListener('change', atualizarInfo);
   $('#filtro').addEventListener('change', atualizarInfo);
 

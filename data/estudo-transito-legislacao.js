@@ -483,7 +483,7 @@ Object.assign(window.ESTUDO, {
     pontos: [
       'Tolerância (erro máximo admitido): 7 km/h até 100 km/h medidos; 7% da velocidade medida acima de 100 km/h.',
       'Velocidade considerada = medida − tolerância; o percentual de excesso é calculado sobre a velocidade máxima da via.',
-      'Exemplo: medida 110 km/h em via de 80 km/h → considerada 103 km/h → excesso de 28,75% → grave (art. 218, II).',
+      'Exemplo: medida 110 km/h em via de 80 km/h → considerada 102 km/h (desconto de 7%) → excesso de 27,5% → grave (art. 218, II).',
       'Exemplo: medida 70 km/h em via de 60 km/h → considerada 63 km/h → excesso de 5% → média (art. 218, I).',
       'O instrumento exige aprovação do modelo e verificação periódica em dia; verificação vencida invalida a autuação.',
       'Velocidade inferior à metade da máxima é infração média (art. 219); o limite do art. 61 só vale onde não houver sinalização.'
@@ -506,11 +506,11 @@ Object.assign(window.ESTUDO, {
   },
 
   'Legislação de Trânsito|3.4 Resoluções: transporte de cargas, pesos e dimensões': {
-    resumo: 'O CONTRAN fixa limites de peso e dimensões para circulação sem autorização especial. As dimensões máximas incluem largura de 2,60 m, altura de 4,40 m e comprimento de 14 m para veículo simples e 18,60 m para articulado. Na pesagem, admite-se tolerância de 5% sobre o PBT/PBTC e de 10% sobre o peso por eixo. Excesso de peso é infração média (art. 231, V) com acréscimo conforme o excesso, retenção e transbordo; excesso de dimensões é grave (art. 231, IV). Fora dos limites, exige-se AET, com prazo certo e válida para cada viagem.',
+    resumo: 'O CONTRAN fixa limites de peso e dimensões para circulação sem autorização especial. As dimensões máximas incluem largura de 2,60 m, altura de 4,40 m e comprimento de 14 m para veículo simples e 18,60 m para articulado. Na pesagem, admite-se tolerância de 5% sobre o PBT/PBTC e de 12,5% sobre o peso por eixo. Excesso de peso é infração média (art. 231, V) com acréscimo conforme o excesso, retenção e transbordo; excesso de dimensões é grave (art. 231, IV). Fora dos limites, exige-se AET, com prazo certo e válida para cada viagem.',
     pontos: [
       'Largura máxima: 2,60 m; altura máxima: 4,40 m.',
       'Comprimento: 14 m para veículo simples; 18,60 m para veículo articulado.',
-      'Tolerância na pesagem: 5% sobre PBT/PBTC e 10% sobre o peso por eixo.',
+      'Tolerância na pesagem: 5% sobre PBT/PBTC e 12,5% sobre o peso por eixo.',
       'Art. 231, V (excesso de peso): média, multa acrescida conforme a faixa de excesso, retenção e transbordo da carga excedente; não há suspensão.',
       'Art. 231, IV (excesso de dimensões ou carga com dimensões superiores sem AET): grave, retenção para regularização.',
       'Art. 235 (conduzir pessoas, animais ou carga nas partes externas): grave, retenção para transbordo; AET (art. 101): prazo certo e válida para cada viagem.'
@@ -521,7 +521,7 @@ Object.assign(window.ESTUDO, {
       'Tolerância "5 no total, 10 no eixo".'
     ],
     dicas: [
-      'O CEBRASPE inverte os percentuais de tolerância (10% total e 5% eixo) — errado.',
+      'O CEBRASPE inverte os percentuais de tolerância (12,5% total e 5% eixo) — errado.',
       'Excesso de peso NÃO gera suspensão do direito de dirigir.',
       'Peso → média; dimensão → grave.'
     ],
@@ -669,9 +669,9 @@ Object.assign(window.ESTUDO, {
   },
 
   'Legislação de Trânsito|3.10 Resoluções: película, iluminação, vidros e outros temas': {
-    resumo: 'A transmitância luminosa dos vidros é regulamentada pelo CONTRAN: o para-brisa incolor deve ter no mínimo 75%, e o para-brisa colorido e os demais vidros indispensáveis à dirigibilidade (como os laterais dianteiros), no mínimo 70%; nas áreas não indispensáveis à dirigibilidade, o mínimo é 28%. Película fora do padrão é infração grave com retenção (art. 230, XVI). Na iluminação, é vedado alterar o sistema sem autorização (art. 230, XIII, grave), circular com lâmpadas queimadas ou defeito de iluminação é média (art. 230, XXII), e o uso de luz alta segue o art. 40.',
+    resumo: 'A transmitância luminosa dos vidros é regulamentada pelo CONTRAN: o para-brisa e os demais vidros indispensáveis à dirigibilidade (como os laterais dianteiros) devem ter no mínimo 70%; nas áreas não indispensáveis, o índice pode ser menor se houver retrovisor externo dos dois lados. Película fora do padrão é infração grave com retenção (art. 230, XVI). Na iluminação, é vedado alterar o sistema sem autorização (art. 230, XIII, grave), circular com lâmpadas queimadas ou defeito de iluminação é média (art. 230, XXII), e o uso de luz alta segue o art. 40.',
     pontos: [
-      'Transmitância mínima: 75% no para-brisa incolor; 70% no para-brisa colorido e vidros indispensáveis à dirigibilidade; 28% nas demais áreas envidraçadas.',
+      'Transmitância mínima: 70% no para-brisa e nos vidros indispensáveis à dirigibilidade; nas demais áreas pode ser menor, com retrovisor externo dos dois lados.',
       'Art. 230, XVI c/c art. 111, III: vidros cobertos por películas, painéis ou pinturas fora do padrão — grave, retenção para regularização.',
       'Art. 111, II: é vedado o uso de cortinas ou persianas em veículos em movimento, salvo nos que tenham retrovisores dos dois lados.',
       'Art. 230, XIII: alterar o sistema de iluminação sem autorização — grave (art. 98 veda modificações não autorizadas).',
@@ -679,12 +679,12 @@ Object.assign(window.ESTUDO, {
       'Art. 223 (farol desregulado ou luz alta perturbando outro condutor): grave; art. 224 (uso indevido de luz alta e baixa intermitente): média; art. 40, II: luz alta em vias não iluminadas, exceto ao cruzar ou seguir outro veículo.'
     ],
     macetes: [
-      'Película "75 – 70 – 28": para-brisa incolor, vidros de dirigibilidade, resto.',
+      'Vidro que o motorista usa para dirigir: 70%. Vidro de trás: livre, se houver retrovisor dos dois lados.',
       'Película irregular = GRAVE + retenção.',
       'Lâmpada queimada = MÉDIA; mexeu na iluminação = GRAVE.'
     ],
     dicas: [
-      'O CEBRASPE aplica 28% aos vidros laterais dianteiros — errado (70%).',
+      'A banca pode usar os índices antigos (75% no para-brisa, 28% atrás) — errado: hoje o mínimo é 70% nas áreas de dirigibilidade.',
       'Itens podem proibir cortina em qualquer caso — há exceção para veículos com retrovisores dos dois lados.',
       'Em vias não iluminadas, a regra é luz ALTA, com exceções ao cruzar ou seguir.'
     ],

@@ -1,0 +1,195 @@
+{
+ "id": "prfadm",
+ "sigla": "PRF ADM",
+ "nome": "PRF — Agente Administrativo",
+ "banca": "FUNCAB",
+ "edital": "Edital nº 01/2014-PRF",
+ "anoProva": 2014,
+ "formato": {
+  "tipo": "multipla",
+  "alternativas": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "erroDesconta": false
+ },
+ "totalQuestoes": 60,
+ "minimoTotal": 27,
+ "duracao": "",
+ "criterios": "Pesos do edital: Português 2, Ética e Raciocínio Lógico 1, específicas 1,5 (máximo de 90 pontos). Mínimo de 30% (27 pontos). As questões usam a legislação atual (ex.: Lei 14.133/2021 no lugar da Lei 8.666/1993).",
+ "blocos": [
+  {
+   "nome": "Conhecimentos Básicos",
+   "disciplinas": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 12,
+     "topicos": [
+      "Interpretação de textos",
+      "Tipos e gêneros textuais",
+      "Ortografia",
+      "Coesão",
+      "Morfossintaxe",
+      "Pontuação",
+      "Concordância e regência",
+      "Crase",
+      "Colocação pronominal",
+      "Reescrita",
+      "Correspondência oficial"
+     ],
+     "peso": 2
+    },
+    {
+     "nome": "Ética e Conduta Pública",
+     "questoes": 6,
+     "topicos": [
+      "Ética e moral",
+      "Ética e cidadania",
+      "Ética e função pública",
+      "Decreto 1.171/1994 e Decreto 6.029/2007",
+      "Regime disciplinar (Lei 8.112/1990)",
+      "Improbidade administrativa (Lei 8.429/1992)"
+     ],
+     "peso": 1
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 6,
+     "topicos": [
+      "1 Estruturas lógicas",
+      "2 Lógica de argumentação",
+      "3 Lógica proposicional, equivalências e De Morgan",
+      "4 Lógica de primeira ordem",
+      "5 Contagem e probabilidade",
+      "6 Conjuntos",
+      "7 Problemas aritméticos, geométricos e matriciais"
+     ],
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nome": "Conhecimentos Específicos",
+   "disciplinas": [
+    {
+     "nome": "Noções de Direito Constitucional",
+     "questoes": 6,
+     "topicos": [
+      "Constituição e princípios",
+      "Direitos e garantias",
+      "Organização do Estado",
+      "Administração pública",
+      "Poderes",
+      "CNJ",
+      "Funções essenciais à justiça"
+     ],
+     "peso": 1.5
+    },
+    {
+     "nome": "Noções de Direito Administrativo",
+     "questoes": 6,
+     "topicos": [
+      "Atos",
+      "Controle",
+      "Agentes",
+      "Poderes",
+      "Princípios e responsabilidade",
+      "Serviços públicos",
+      "Organização",
+      "Lei 8.112/1990",
+      "Licitações e contratos",
+      "Lei 9.784/1999"
+     ],
+     "peso": 1.5
+    },
+    {
+     "nome": "Noções de Administração",
+     "questoes": 6,
+     "topicos": [
+      "Evolução da Administração Pública",
+      "Gestão pública e privada",
+      "Excelência",
+      "Gestão de pessoas",
+      "Estruturas organizacionais",
+      "Liderança e motivação",
+      "Recrutamento e seleção",
+      "Treinamento"
+     ],
+     "peso": 1.5
+    },
+    {
+     "nome": "Noções de Arquivologia",
+     "questoes": 6,
+     "topicos": [
+      "Princípios e conceitos",
+      "Gestão de documentos e protocolo",
+      "Classificação",
+      "Arquivamento",
+      "Tabela de temporalidade",
+      "Preservação e conservação"
+     ],
+     "peso": 1.5
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 6,
+     "topicos": [
+      "Editores, planilhas e apresentações",
+      "Internet e intranet",
+      "Correio eletrônico e busca",
+      "Segurança da informação"
+     ],
+     "peso": 1.5
+    },
+    {
+     "nome": "Legislação Relativa à PRF",
+     "questoes": 6,
+     "topicos": [
+      "Art. 144 da CF",
+      "Art. 20 do CTB",
+      "Decreto 1.655/1995",
+      "Estrutura do Ministério da Justiça"
+     ],
+     "peso": 1.5
+    }
+   ]
+  }
+ ],
+ "reuso": [
+  {
+   "de": "pcmg",
+   "disciplina": "Língua Portuguesa",
+   "para": "Língua Portuguesa"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Raciocínio Lógico-Matemático",
+   "para": "Raciocínio Lógico"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Direito Constitucional",
+   "para": "Noções de Direito Constitucional"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Direito Administrativo",
+   "para": "Noções de Direito Administrativo"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Informática Básica",
+   "para": "Noções de Informática"
+  }
+ ],
+ "fontes": [
+  "https://dhg1h5j42swfq.cloudfront.net/2023/05/04111039/edital-agente-adm-prf.pdf"
+ ],
+ "estilo": [
+  "Cinco alternativas, uma correta; erro não desconta.",
+  "Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."
+ ]
+}

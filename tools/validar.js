@@ -17,7 +17,7 @@ if (files[0] === '--todos') {
   const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
   files = [...html.matchAll(/<script src="(data\/[^"?]+)/g)].map(m => path.join(raiz, m[1]))
     .filter(f => !/(simulados|estudo-[^/]*|estrutura)\.js$/.test(f) && !/\/estudo-/.test(f));
-  for (const extra of ['pcmg.html', 'pmerj.html']) {
+  for (const extra of fs.readdirSync(path.join(raiz, 'data', 'concursos')).map(f => f.replace('-estrutura.json', '.html'))) {
     if (!fs.existsSync(path.join(raiz, extra))) continue;
     const h = fs.readFileSync(path.join(raiz, extra), 'utf8');
     for (const m of h.matchAll(/<script src="(data\/[^"?]+)/g)) {
@@ -70,12 +70,12 @@ for (const [k, v] of Object.entries(gabMC)) {
   if (tot >= 20 && max / tot > 0.4) { console.error('Gabaritos concentrados demais (>40% numa letra) em', k, v); erros++; }
 }
 for (const q of todas) if (q.topico && !q.alternativas) {
-  const k = q.disciplina + ' | ' + q.topico;
+  const k = (q.concurso || 'prf') + ' | ' + q.disciplina + ' | ' + q.topico;
   topicos[k] = topicos[k] || { C: 0, E: 0 };
   topicos[k][q.gabarito]++;
 }
 for (const [k, v] of Object.entries(topicos)) {
-  if (v.C !== 5 || v.E !== 5) { console.error('Tópico desequilibrado (esperado 5C/5E):', k, v); erros++; }
+  if (v.C !== v.E) { console.error('Tópico desequilibrado (esperado metade C, metade E):', k, v); erros++; }
 }
 for (const [f, qs] of Object.entries(porArquivo)) {
   const c = qs.filter(q => q.gabarito === 'C').length;

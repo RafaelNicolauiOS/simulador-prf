@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador TRF · Múltipla escolha</title>
+  <meta name="description" content="Simulador de questões Certo/Errado no estilo CEBRASPE para o concurso da PRF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" id="brand">
+        <span class="brand-mark" id="brand-mark">PRF</span>
+        <span class="brand-text">Simulador <small id="brand-sub">Certo ou Errado · estilo CEBRASPE</small></span>
+      </a>
+      <nav class="concursos" aria-label="Concurso"><a href="index.html" data-c="prf">PRF</a><a href="prfadm.html" data-c="prfadm">PRF Adm</a><a href="pf.html" data-c="pf">PF</a><a href="abin.html" data-c="abin">ABIN</a><a href="pcmg.html" data-c="pcmg">PCMG</a><a href="pcerj.html" data-c="pcerj">PCERJ</a><a href="trt.html" data-c="trt">TRT</a><a href="trf.html" data-c="trf">TRF</a></nav>
+      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- INÍCIO -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1 id="hero-titulo">Treine para a PRF no formato da banca</h1>
+        <p id="hero-texto">Julgue cada item como <b>Certo</b> ou <b>Errado</b>. Na correção CEBRASPE, cada erro anula um acerto — deixar em branco não pontua nem desconta.</p>
+      </div>
+
+      <div class="grid-2">
+        <form id="setup" class="card">
+          <h2>Montar sessão</h2>
+
+          <div class="field">
+            <span>Modo</span>
+            <div class="seg seg-3">
+              <label><input type="radio" name="modo" value="treino" checked><span><b>Treino</b><small>Gabarito e comentário a cada item</small></span></label>
+              <label><input type="radio" name="modo" value="simulado"><span><b>Simulado</b><small>Cronômetro e correção só no final</small></span></label>
+              <label><input type="radio" name="modo" value="prova"><span><b>Prova completa</b><small>120 itens em 3 blocos, como na PRF</small></span></label>
+            </div>
+          </div>
+
+          <div id="prova-opts" hidden>
+            <label class="field">
+              <span>Qual prova</span>
+              <select id="prova-qual"></select>
+            </label>
+            <label class="field">
+              <span>Língua estrangeira</span>
+              <select id="lingua">
+                <option value="Língua Inglesa">Inglês</option>
+                <option value="Língua Espanhola">Espanhol</option>
+              </select>
+            </label>
+            <div id="prova-resumo" class="prova-resumo"></div>
+          </div>
+
+          <div id="filtros">
+          <label class="field">
+            <span>Disciplina</span>
+            <select id="disciplina"></select>
+          </label>
+
+          <div class="field">
+            <span>Assuntos</span>
+            <div id="temas" class="chips"></div>
+          </div>
+
+          <label class="field">
+            <span>Origem</span>
+            <select id="fonte"></select>
+          </label>
+
+          <label class="field" id="topico-field">
+            <span>Tópico do edital PRF</span>
+            <select id="topico"></select>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Quantidade</span>
+              <select id="quantidade">
+                <option value="10">10 itens</option>
+                <option value="20" selected>20 itens</option>
+                <option value="30">30 itens</option>
+                <option value="0">Todos</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Filtrar</span>
+              <select id="filtro">
+                <option value="pendentes" selected>Não respondidas (sem repetir)</option>
+                <option value="todas">Todas (pode repetir)</option>
+                <option value="erradas">Que errei</option>
+              </select>
+            </label>
+          </div>
+          </div>
+
+          <div id="rodada" class="rodada"></div>
+          <p id="setup-info" class="muted"></p>
+          <button type="button" class="link-btn" id="liberar" hidden>Liberar de novo os itens deste filtro</button>
+          <button type="submit" class="btn btn-primary btn-block">Começar</button>
+        </form>
+
+        <aside class="card">
+          <h2>Seu desempenho</h2>
+          <div id="stats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUESTÃO -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-head">
+        <button class="btn btn-ghost" id="sair" type="button">← Sair</button>
+        <div class="quiz-meta">
+          <span id="contador"></span>
+          <span id="timer" class="timer" hidden></span>
+        </div>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <article class="card question">
+        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <p id="q-texto" class="q-text"></p>
+
+        <div class="answers" id="answers">
+          <button class="btn-answer certo" data-resp="C" type="button"><kbd>C</kbd> Certo</button>
+          <button class="btn-answer errado" data-resp="E" type="button"><kbd>E</kbd> Errado</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden></div>
+      </article>
+
+      <div class="quiz-nav">
+        <button class="btn" id="anterior" type="button">Anterior</button>
+        <button class="btn btn-ghost" id="branco" type="button" hidden>Deixar em branco</button>
+        <button class="btn btn-primary" id="proxima" type="button">Próxima</button>
+      </div>
+
+      <div id="mapa-wrap" class="card mapa-wrap" hidden>
+        <div class="mapa-head">
+          <h3>Folha de respostas</h3>
+          <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
+        </div>
+        <div id="mapa" class="mapa"></div>
+      </div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="view-result" class="view" hidden>
+      <div class="card result">
+        <h2>Resultado</h2>
+        <div class="score">
+          <div class="score-main"><span id="r-liquida"></span><small>nota líquida</small></div>
+          <div class="score-items">
+            <div><b id="r-certas"></b><small>acertos</small></div>
+            <div><b id="r-erradas"></b><small>erros</small></div>
+            <div><b id="r-brancos"></b><small>em branco</small></div>
+            <div><b id="r-tempo"></b><small>tempo</small></div>
+          </div>
+        </div>
+        <p id="r-msg" class="muted"></p>
+        <p id="r-port" class="aviso-port" hidden></p>
+        <div id="r-blocos" hidden></div>
+        <div id="r-temas" class="temas-bars"></div>
+        <div class="result-actions">
+          <button class="btn" id="refazer-erradas" type="button">Refazer erradas</button>
+          <button class="btn btn-primary" id="nova" type="button">Nova sessão</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Revisão dos itens</h3>
+      <div id="revisao" class="revisao"></div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="view-portfolio" class="view" hidden>
+      <div class="hero">
+        <h1>Portfólio de erros</h1>
+        <p>Toda questão que você erra ou deixa em branco em um simulado ou prova completa vem para cá, agrupada por tópico do edital e com material de estudo: resumo, pontos-chave, macetes, dicas e pegadinhas. Quando você acertar a questão depois (no treino ou em outra prova), ela passa a contar como recuperada.</p>
+      </div>
+      <div id="port-stats" class="stat-grid stat-grid-4"></div>
+      <div class="card port-ctrl">
+        <label class="field"><span>Disciplina</span><select id="port-disc"></select></label>
+        <label class="field"><span>Mostrar</span>
+          <select id="port-status">
+            <option value="pendentes">Pendentes</option>
+            <option value="recuperadas">Recuperadas</option>
+            <option value="todas">Todas</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" id="port-treinar">Treinar pendentes</button>
+      </div>
+      <div id="port-lista"></div>
+    </section>
+
+    <!-- EDITAL (concursos com estrutura em window.ESTRUTURA) -->
+    <section id="view-edital" class="view doc" hidden>
+      <div id="edital-conteudo"></div>
+    </section>
+
+    <!-- EVOLUÇÃO -->
+    <section id="view-evolucao" class="view" hidden>
+      <div class="hero">
+        <h1>Painel de evolução</h1>
+        <p>Acompanhe quanto dos seus erros você já recuperou e como o seu aproveitamento evolui de prova em prova.</p>
+      </div>
+      <div id="evo-stats" class="stat-grid stat-grid-4"></div>
+      <div class="card evo-card"><h2>Aproveitamento por simulado ou prova</h2><p class="muted sub">Nota líquida (acertos − erros) ÷ número de itens, em ordem cronológica.</p><div id="evo-chart1"></div></div>
+      <div class="card evo-card"><h2>Erros separados × recuperados</h2><p class="muted sub">Total acumulado por dia. Quanto mais a linha de recuperadas se aproxima da de separadas, melhor.</p><div id="evo-chart2"></div></div>
+      <div class="card evo-card"><h2>Evolução por disciplina</h2><div id="evo-tabela"></div></div>
+      <div class="card evo-card"><h2>Tópicos que mais precisam de revisão</h2><div id="evo-criticos"></div></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer" id="rodape">
+    Itens elaborados no estilo CEBRASPE para estudo. Os marcados com o nome de uma prova foram adaptados (redação própria) de assuntos cobrados nela, e não reproduzem o texto oficial.
+  </footer>
+  <script>window.CONCURSO = {"id":"trf","sigla":"TRF","nome":"TRF — Agente da Polícia Judicial","store":"trf-simulador-v1","reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico e Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Constitucional"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Direitos Humanos"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação da Polícia Judicial"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Sustentabilidade"}],"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"ordem":["Língua Portuguesa","Raciocínio Lógico e Matemático","Noções de Sustentabilidade","Noções de Direito Administrativo","Noções de Direito Constitucional","Segurança Institucional","Legislação da Polícia Judicial","Direitos Humanos"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital TRF","prova":{"blocos":[{"bloco":"Conhecimentos Gerais","minimo":12,"itens":[["Língua Portuguesa",15],["Raciocínio Lógico e Matemático",5],["Noções de Sustentabilidade",5],["Noções de Direito Administrativo",8],["Noções de Direito Constitucional",7]]},{"bloco":"Conhecimentos Específicos","minimo":20,"itens":[["Segurança Institucional",22],["Legislação da Polícia Judicial",12],["Direitos Humanos",6]]}],"minimoTotal":40,"naoZerar":false,"lingua":false,"pesos":null,"tempo":"","criterios":"Referência: TRF da 1ª Região, 2024. Cada TRF faz seu próprio concurso; confira o edital do tribunal desejado. Mínimos: 12 acertos em Gerais, 20 em Específicos e 40 no total. A divisão dentro dos Específicos é aproximada.","nota":"Distribuição por disciplina conforme a última prova (FGV, 2024)."},"textos":{"titulo":"Simulador TRF · Múltipla escolha","sub":"Múltipla escolha · estilo FGV","heroTitulo":"Treine para TRF — Agente da Polícia Judicial no formato da banca","heroTexto":"Escolha a alternativa correta (atalhos: teclas A, B, C, D, E). Na correção, o erro <b>não desconta</b>: nunca deixe questão em branco.","rodape":"Questões inéditas elaboradas no estilo da banca FGV para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
+  window.ESTRUTURA = {"id":"trf","sigla":"TRF","nome":"TRF — Agente da Polícia Judicial","banca":"FGV","edital":"TRF da 1ª Região, Edital nº 1, de 12/06/2024","anoProva":2024,"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"totalQuestoes":80,"minimoTotal":40,"duracao":"","criterios":"Referência: TRF da 1ª Região, 2024. Cada TRF faz seu próprio concurso; confira o edital do tribunal desejado. Mínimos: 12 acertos em Gerais, 20 em Específicos e 40 no total. A divisão dentro dos Específicos é aproximada.","blocos":[{"nome":"Conhecimentos Gerais","minimo":12,"disciplinas":[{"nome":"Língua Portuguesa","questoes":15,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita"]},{"nome":"Raciocínio Lógico e Matemático","questoes":5,"topicos":["Lógica","Conjuntos","Números","Proporcionalidade","Contagem e probabilidade","Geometria"]},{"nome":"Noções de Sustentabilidade","questoes":5,"topicos":["Art. 225 da CF","Desenvolvimento sustentável","A3P","Resolução CNJ 400/2021","Lei 12.187/2009","Lei 12.305/2010"]},{"nome":"Noções de Direito Administrativo","questoes":8,"topicos":["Princípios","Organização","Atos","Poderes","Agentes públicos","Licitações","Controle","Responsabilidade"]},{"nome":"Noções de Direito Constitucional","questoes":7,"topicos":["Princípios","Direitos e garantias","Organização do Estado","Poderes","Poder Judiciário"]}]},{"nome":"Conhecimentos Específicos","minimo":20,"disciplinas":[{"nome":"Segurança Institucional","questoes":22,"topicos":["Segurança de dignitários","Análise de riscos","Gestão de conflitos e crises","Segurança orgânica","Incêndios","Primeiros socorros","Inteligência"]},{"nome":"Legislação da Polícia Judicial","questoes":12,"topicos":["Crimes contra a Administração","Juizados especiais","Abuso de autoridade","Racismo","Pessoa idosa e com deficiência","Resoluções CNJ 344/2020, 383/2021 e 435/2021"]},{"nome":"Direitos Humanos","questoes":6,"topicos":["Conceito e evolução","Sistema de proteção","DUDH","Convenção Americana"]}]}],"reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico e Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Constitucional"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Direitos Humanos"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação da Polícia Judicial"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Sustentabilidade"}],"fontes":["https://conhecimento.fgv.br/concursos/trf1servidor24","https://conhecimento.fgv.br/sites/default/files/concursos/edital-1_2024-abertura-8o-concurso-1.pdf"],"estilo":["Cinco alternativas, uma correta; erro não desconta.","Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."]};</script>
+  <script src="data/pcmg/direito-administrativo-3.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direito-administrativo-4.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direito-administrativo.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direito-constitucional-3.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direito-constitucional-4.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direito-constitucional.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direitos-humanos-3.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direitos-humanos-4.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/direitos-humanos.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/estudo-a.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/estudo-b.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/lingua-portuguesa-4.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/lingua-portuguesa.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/raciocinio-logico-3.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/raciocinio-logico-4.js?v=mxyiay1v"></script>
+  <script src="data/pcmg/raciocinio-logico.js?v=mxyiay1v"></script>
+  <script src="data/judicial/estudo-judicial.js?v=mxyiay1v"></script>
+  <script src="data/judicial/legislacao.js?v=mxyiay1v"></script>
+  <script src="data/judicial/seguranca.js?v=mxyiay1v"></script>
+  <script src="data/judicial/sustentabilidade.js?v=mxyiay1v"></script>
+  <script src="data/trf/simulados.js?v=mxyiay1v"></script>
+  <script src="js/reuso.js?v=mxyiay1v"></script>
+  <script src="js/app.js?v=20"></script>
+</body>
+</html>

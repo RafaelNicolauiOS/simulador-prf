@@ -2,7 +2,11 @@
 
 Simulador de questões no estilo **CEBRASPE** (julgamento de itens Certo/Errado) para o concurso da **PRF**.
 
-Cobre **todas as 15 disciplinas** do Edital PRF nº 1/2021: **2.401 itens**, com 10 itens (5 C / 5 E) para cada um dos 215 subtópicos do edital, além de itens adaptados de provas recentes da banca.
+Concursos (cada um com menu, simulados, portfólio e evolução próprios): **PRF Policial**, **PRF Administrativo**, **PF Agente**, **ABIN Agente**, **PCMG Investigador**, **PCERJ Investigador**, **TRT** e **TRF** (Agente da Polícia Judicial).
+
+- Estruturas: `tools/definir-concursos.js` gera `data/concursos/<id>-estrutura.json` (fontes dos editais dentro de cada arquivo).
+- Reaproveitamento: concursos do mesmo formato compartilham questões pelo campo `reuso` (ver `js/reuso.js`).
+- Páginas e simulados: `node tools/gerar-pagina-concurso.js <id>` e `node tools/gerar-simulados.js 20 --concurso <id>` (gere a página de novo depois dos simulados).
 Página estática: HTML, CSS e JavaScript puros, sem build.
 
 ## Recursos

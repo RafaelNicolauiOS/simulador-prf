@@ -571,7 +571,16 @@
       return '<div class="bloco ' + (ok ? 'ok' : 'bad') + '"><span><b>' + esc(rotBloco(b.bloco)) + '</b> · ' + c + ' acertos, ' + e + ' erros, ' +
         (n - c - e) + ' em branco</span><span><b>' + nota + '</b> / ' + (temMin ? 'mín. ' + b.minimo : n) + '</span><span class="st">' + (temMin ? (ok ? 'OK' : 'ABAIXO') : Math.round(c / Math.max(n, 1) * 100) + '%') + '</span></div>';
     }).join('');
-    if (MINIMO_TOTAL != null && liq < MINIMO_TOTAL) reprovado.push('total abaixo de ' + MINIMO_TOTAL + ' acertos');
+    var PESOS = CFG.prova.pesos, total = TOTAL_PROVA;
+    if (PESOS) {                       // pontuação com pesos por disciplina
+      liq = 0; total = 0;
+      S.lista.forEach(function (q) {
+        var pq = PESOS[q.disciplina] || 1, r = S.resp[q.id];
+        total += pq;
+        if (r === q.gabarito) liq += pq; else if (r && CFG.formato.erroDesconta) liq -= pq;
+      });
+    }
+    if (MINIMO_TOTAL != null && liq < MINIMO_TOTAL) reprovado.push('total de ' + liq + ' abaixo de ' + MINIMO_TOTAL + ' pontos');
     if (CFG.prova.naoZerar) {
       var zeradas = unicos(S.lista.map(function (q) { return q.disciplina; })).filter(function (d) {
         return !S.lista.some(function (q) { return q.disciplina === d && S.resp[q.id] === q.gabarito; });
@@ -582,7 +591,7 @@
     html += '<div class="veredito ' + (reprovado.length ? 'bad' : 'ok') + '">' + (reprovado.length
       ? 'Pelos critérios do edital, você seria eliminado na prova objetiva: ' + reprovado.join('; ') + '.'
       : (MINIMO_TOTAL != null || PROVA.some(function (b) { return b.minimo != null; })
-        ? 'Pelos critérios do edital, você passaria na prova objetiva (nota total ' + liq + ' de ' + TOTAL_PROVA + ').'
+        ? 'Pelos critérios do edital, você passaria na prova objetiva (nota total ' + liq + ' de ' + total + (PESOS ? ', com os pesos do edital' : '') + ').'
         : 'Nota total: ' + liq + ' de ' + TOTAL_PROVA + ' (' + Math.round(liq / TOTAL_PROVA * 100) + '%). ' + esc(CFG.prova.criterios || ''))) + '</div>';
     box.innerHTML = '<div class="blocos">' + html + '</div>';
     box.hidden = false;

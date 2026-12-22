@@ -1,0 +1,158 @@
+{
+ "id": "trt",
+ "sigla": "TRT",
+ "nome": "TRT — Agente da Polícia Judicial",
+ "banca": "FGV",
+ "edital": "TRT da 24ª Região, Edital nº 01/2024",
+ "anoProva": 2025,
+ "formato": {
+  "tipo": "multipla",
+  "alternativas": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "erroDesconta": false
+ },
+ "totalQuestoes": 60,
+ "minimoTotal": 36,
+ "duracao": "",
+ "criterios": "Referência: TRT da 24ª Região (MS), prova de 2025. Cada TRT faz seu próprio concurso; confira o edital do tribunal desejado. Mínimo de nota 6,0 em 10 (36 acertos) na ampla concorrência.",
+ "blocos": [
+  {
+   "nome": "Módulo I",
+   "disciplinas": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "topicos": [
+      "Interpretação de textos",
+      "Tipos e gêneros textuais",
+      "Ortografia",
+      "Coesão",
+      "Morfossintaxe",
+      "Pontuação",
+      "Concordância e regência",
+      "Crase",
+      "Colocação pronominal",
+      "Reescrita"
+     ]
+    },
+    {
+     "nome": "Raciocínio Lógico-Matemático",
+     "questoes": 10,
+     "topicos": [
+      "Lógica",
+      "Conjuntos",
+      "Números, porcentagem e juros",
+      "Proporcionalidade",
+      "Medidas",
+      "Contagem e probabilidade",
+      "Geometria",
+      "Estatística"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Módulo II",
+   "disciplinas": [
+    {
+     "nome": "Legislação Institucional",
+     "questoes": 10,
+     "topicos": [
+      "Estrutura da Justiça do Trabalho",
+      "Lei 8.112/1990",
+      "Direitos e vantagens",
+      "Ética e conduta",
+      "Sindicância e PAD",
+      "Capacitação",
+      "Gestão pública"
+     ]
+    },
+    {
+     "nome": "Noções de Direito",
+     "questoes": 10,
+     "topicos": [
+      "Direito Constitucional",
+      "Direito Administrativo",
+      "Direito do Trabalho",
+      "Direito Processual do Trabalho"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Módulo III",
+   "disciplinas": [
+    {
+     "nome": "Segurança Institucional e Polícia Judicial",
+     "questoes": 20,
+     "topicos": [
+      "Segurança institucional",
+      "Planejamento e análise de risco",
+      "Policiamento ostensivo",
+      "Incêndios",
+      "Primeiros socorros",
+      "Condução de veículos e escolta",
+      "Inteligência e contrainteligência",
+      "Segurança patrimonial",
+      "Legislação e crimes contra a Administração"
+     ]
+    }
+   ]
+  }
+ ],
+ "reuso": [
+  {
+   "de": "pcmg",
+   "disciplina": "Língua Portuguesa",
+   "para": "Língua Portuguesa"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Raciocínio Lógico-Matemático",
+   "para": "Raciocínio Lógico-Matemático"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Direito Constitucional",
+   "para": "Noções de Direito"
+  },
+  {
+   "de": "pcmg",
+   "disciplina": "Direito Administrativo",
+   "para": "Noções de Direito"
+  },
+  {
+   "de": "judicial",
+   "disciplina": "Direito do Trabalho e Processo do Trabalho",
+   "para": "Noções de Direito"
+  },
+  {
+   "de": "judicial",
+   "disciplina": "Regime Jurídico e Ética",
+   "para": "Legislação Institucional"
+  },
+  {
+   "de": "judicial",
+   "disciplina": "Segurança Institucional",
+   "para": "Segurança Institucional e Polícia Judicial"
+  },
+  {
+   "de": "judicial",
+   "disciplina": "Legislação da Polícia Judicial",
+   "para": "Segurança Institucional e Polícia Judicial"
+  }
+ ],
+ "fontes": [
+  "https://conhecimento.fgv.br/concursos/trt24",
+  "https://conhecimento.fgv.br/sites/default/files/concursos/edital-trt-24-em-31.10.pdf"
+ ],
+ "estilo": [
+  "Cinco alternativas, uma correta; erro não desconta.",
+  "Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."
+ ]
+}

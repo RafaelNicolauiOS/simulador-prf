@@ -1,8 +1,7 @@
-# Guia para os agentes de criação de questões (PCMG e PMERJ — banca FGV)
+# Guia para os agentes de criação de questões (PCMG — banca FGV)
 
 Leia este guia inteiro antes de escrever. Leia também a análise do seu concurso:
 - PCMG Investigador: `docs/analise-pcmg-investigador.md` e `data/concursos/pcmg-estrutura.json`
-- PMERJ Soldado: `docs/analise-pmerj.md` e `data/concursos/pmerj-estrutura.json`
 
 ## 1. Formato da questão (múltipla escolha, 5 alternativas A–E, uma correta)
 
@@ -27,7 +26,6 @@ Regras obrigatórias:
 - IDs únicos com o prefixo indicado na sua tarefa, numerados em sequência (001, 002, ...).
 
 ## 2. Estilo FGV (seguir a análise do concurso)
-- Matérias jurídicas: quase sempre **caso curto** com personagens (João, Maria, Lucas, Tício, Mévio...) e lugares (cidades mineiras reais para a PCMG; Município/Estado Alfa, comunidade Beta para a PMERJ), frequentemente com o policial em serviço. Fechamento típico: "Nesse cenário, considerando as disposições de ..., é correto afirmar que".
 - Variar os comandos: "assinale a afirmativa correta", "assinale a afirmativa incorreta" (use com moderação e destaque *incorreta*), itens I/II/III ("está correto o que se afirma em"), sequência V/F, associação de colunas, "à exceção de uma, todas as alternativas...".
 - Distratores típicos da FGV: crime vizinho, prazo/autoridade trocados, "pode" × "deve", exceção inventada, palavras absolutas (sempre, exclusivamente, automaticamente).
 - Português: questões avulsas com frases curtas (cartazes, aforismos, trechos de notícia escritos por você). Foco em semântica, coesão, tipologia, reescrita e norma-padrão.

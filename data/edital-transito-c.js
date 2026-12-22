@@ -66,8 +66,8 @@
     // ===== 3.3 =====
     q(T33, R, 'C', 'Conforme a regulamentação do CONTRAN, para velocidades medidas de até 100 km/h, desconta-se 7 km/h; para velocidades medidas superiores a 100 km/h, desconta-se 7% do valor medido, obtendo-se a velocidade considerada para fins de autuação.',
       'Correto. É a tolerância (erro máximo admitido) aplicada aos medidores de velocidade.'),
-    q(T33, R, 'C', 'Em trecho de rodovia com velocidade máxima de 80 km/h, veículo flagrado por medidor a 110 km/h terá velocidade considerada de 103 km/h, o que caracteriza infração grave.',
-      'Correto. 110 − 7 = 103 km/h, excesso de 28,75% sobre 80 km/h: mais de 20% até 50%, infração grave (art. 218, II, do CTB).'),
+    q(T33, R, 'C', 'Em trecho de rodovia com velocidade máxima de 80 km/h, veículo flagrado por medidor a 110 km/h terá velocidade considerada de 102 km/h, o que caracteriza infração grave.',
+      'Correto. Acima de 100 km/h desconta-se 7%: 110 × 0,93 ≈ 102 km/h, excesso de 27,5% sobre 80 km/h: mais de 20% até 50%, infração grave (art. 218, II, do CTB).'),
     q(T33, R, 'C', 'Em trecho com velocidade máxima de 100 km/h, veículo medido a 170 km/h comete infração gravíssima com suspensão do direito de dirigir, mesmo após o desconto da tolerância.',
       'Correto. 170 − 7% (11,9) = 158,1 km/h, excesso superior a 50%: art. 218, III, do CTB.'),
     q(T33, R, 'C', 'Os medidores de velocidade utilizados na fiscalização devem ter modelo aprovado pelo Inmetro e ser submetidos a verificação metrológica periódica.',
@@ -86,7 +86,7 @@
       'Errado. A velocidade máxima é a indicada por sinalização; os limites do art. 61, § 1º, aplicam-se onde não existir sinalização regulamentadora.'),
 
     // ===== 3.4 =====
-    q(T34, R, 'C', 'Na fiscalização de peso por balança, a regulamentação do CONTRAN admite tolerância de 5% sobre os limites de peso bruto total ou peso bruto total combinado e de 10% sobre os limites de peso por eixo.',
+    q(T34, R, 'C', 'Na fiscalização de peso por balança, a regulamentação do CONTRAN admite tolerância de 5% sobre os limites de peso bruto total ou peso bruto total combinado e de 12,5% sobre os limites de peso por eixo.',
       'Correto. São as tolerâncias admitidas na pesagem, conforme a regulamentação do CONTRAN (art. 231, V, do CTB).'),
     q(T34, R, 'C', 'Segundo a regulamentação do CONTRAN, a largura máxima permitida para veículos que transitam sem autorização especial é de 2,60 m.',
       'Correto. Limite de largura fixado pelo CONTRAN para circulação sem AET.'),
@@ -97,7 +97,7 @@
     q(T34, R, 'C', 'Conduzir pessoas, animais ou carga nas partes externas do veículo, salvo nos casos devidamente autorizados, é infração grave.',
       'Correto. Art. 235 do CTB, com retenção do veículo para transbordo.'),
     q(T34, R, 'E', 'A tolerância admitida na pesagem sobre o peso bruto total é de 10%, aplicando-se 5% ao peso por eixo.',
-      'Errado. Os percentuais estão invertidos: 5% sobre o PBT/PBTC e 10% sobre o peso por eixo.'),
+      'Errado. Os percentuais estão invertidos: 5% sobre o PBT/PBTC e 12,5% sobre o peso por eixo.'),
     q(T34, R, 'E', 'O comprimento máximo de um veículo simples, não articulado, é de 18,60 m.',
       'Errado. O comprimento máximo do veículo simples é de 14 m; 18,60 m é o limite para veículos articulados.'),
     q(T34, R, 'E', 'O trânsito com excesso de peso constitui infração gravíssima, com suspensão do direito de dirigir do condutor.',
@@ -218,10 +218,10 @@
       'Errado. Um silvo longo significa diminua a marcha; a ordem de parada corresponde a dois silvos breves (Anexo II do CTB).'),
 
     // ===== 3.10 =====
-    q(T310, R, 'C', 'Segundo a regulamentação do CONTRAN, a transmitância luminosa do para-brisa incolor, considerado o conjunto vidro e película, não pode ser inferior a 75%.',
-      'Correto. Limite mínimo para para-brisas incolores; para para-brisas coloridos e demais vidros indispensáveis à dirigibilidade, o mínimo é 70%.'),
-    q(T310, R, 'C', 'Nos vidros que não interferem nas áreas envolvidas na dirigibilidade do veículo, como o vidro traseiro e os laterais traseiros, a regulamentação do CONTRAN admite transmitância luminosa mínima de 28%.',
-      'Correto. Limite mínimo para as áreas envidraçadas não indispensáveis à dirigibilidade.'),
+    q(T310, R, 'C', 'Segundo a regulamentação do CONTRAN, a transmitância luminosa do para-brisa, considerado o conjunto vidro e película, não pode ser inferior a 70%.',
+      'Correto. O mínimo de 70% vale para o para-brisa e as demais áreas envidraçadas indispensáveis à dirigibilidade (antes, o para-brisa incolor exigia 75%).'),
+    q(T310, R, 'C', 'Nos vidros que não interferem nas áreas envolvidas na dirigibilidade do veículo, como o vidro traseiro e os laterais traseiros, a regulamentação do CONTRAN admite transmitância luminosa inferior a 70%, desde que o veículo tenha espelhos retrovisores externos em ambos os lados.',
+      'Correto. Desde o fim de 2022 não há mais o antigo limite de 28% para essas áreas; exige-se apenas o retrovisor externo dos dois lados.'),
     q(T310, R, 'C', 'Conduzir veículo com vidros total ou parcialmente cobertos por películas, painéis decorativos ou pinturas em desacordo com a regulamentação é infração grave, com retenção para regularização.',
       'Correto. Art. 230, XVI, do CTB c/c art. 111, III.'),
     q(T310, R, 'C', 'Fazer uso do facho de luz alta dos faróis em vias providas de iluminação pública é infração leve.',

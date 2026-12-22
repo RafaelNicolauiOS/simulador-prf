@@ -27,6 +27,8 @@ for (const m of html.matchAll(/<script src="(data\/[^"?]+)/g)) {
   if (/simulados\.js$|\/estudo/.test(m[1])) continue;
   vm.runInContext(fs.readFileSync(path.join(raiz, m[1]), 'utf8'), ctx);
 }
+if (CONC && ctx.window.CONCURSO.reuso.length) vm.runInContext(fs.readFileSync(path.join(raiz, 'js', 'reuso.js'), 'utf8'), ctx);
+const EHMC = CONC && ctx.window.CONCURSO.formato.tipo === 'multipla';
 const BANCO = ctx.window.QUESTOES.filter(q => (q.concurso || 'prf') === (CONC || 'prf'));
 
 // Distribuição (análise da prova objetiva PRF 2021) — total 120
@@ -87,7 +89,7 @@ for (let s = 1; s <= N; s++) {
       for (const disc of discs) {
         const usados = new Set();
         let ids;
-        if (CONC) ids = embaralhar(tirar(disc, 'MC', n, usados), r);
+        if (EHMC) ids = embaralhar(tirar(disc, 'MC', n, usados), r);
         else {
           const nC = Math.floor(n / 2) + ((n % 2) && (s % 2) ? 1 : 0);
           ids = embaralhar(tirar(disc, 'C', nC, usados).concat(tirar(disc, 'E', n - nC, usados)), r);
@@ -122,4 +124,4 @@ const out = '/* Gerado por tools/gerar-simulados.js — ' + N + ' simulados fixo
   'window.SIMULADOS = ' + JSON.stringify(compacto, null, 1) + ';\n';
 const destino = CONC ? path.join(raiz, 'data', CONC, 'simulados.js') : path.join(raiz, 'data', 'simulados.js');
 fs.writeFileSync(destino, out);
-console.log('\nGerado data/simulados.js com', N, 'simulados.');
+console.log('\nGerado ' + path.relative(raiz, destino) + ' com', N, 'simulados.');

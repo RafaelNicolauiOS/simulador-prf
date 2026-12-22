@@ -23,7 +23,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 let scripts;
 if (conc) {
-  scripts = fs.readdirSync(path.join(raiz, 'data', conc)).filter(f => f.endsWith('.js') && f !== 'simulados.js').map(f => 'data/' + conc + '/' + f);
+  scripts = fs.readdirSync(path.join(raiz, 'data', conc)) /* só arquivos próprios do concurso */.filter(f => f.endsWith('.js') && f !== 'simulados.js').map(f => 'data/' + conc + '/' + f);
 } else {
   const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
   scripts = [...html.matchAll(/<script src="(data\/[^"?]+)/g)].map(m => m[1]).filter(s => !s.includes('/', 5));

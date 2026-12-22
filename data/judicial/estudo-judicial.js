@@ -114,7 +114,7 @@ window.ESTUDO = window.ESTUDO || {};
 
   bloco('Direito do Trabalho e Processo do Trabalho', {
     '1 Direitos do art. 7º da CF': e('O art. 7º garante direitos mínimos a trabalhadores urbanos e rurais, como jornada, férias, licenças e proteção contra discriminação.',
-      ['Jornada de 8h diárias e 44h semanais', 'Hora extra de no mínimo 50%', 'Turnos ininterruptos: 6h, salvo negociação', 'Prescrição de 5 anos até 2 após a extinção'],
+      ['Jornada de 8h diárias e 40h semanais (EC 141/2026; transição: 42h a partir de dezembro de 2026 e 40h um ano depois)', 'Repouso semanal de 2 dias, um preferencialmente aos domingos', 'Hora extra de no mínimo 50%', 'Turnos ininterruptos: 6h, salvo negociação', 'Prescrição de 5 anos até 2 após a extinção'],
       ['16 para trabalhar; 14 aprendiz; 18 noturno e perigoso', 'Prescrição 5 e 2'],
       ['Observe quando cabe negociação coletiva', 'Férias: salário + 1/3'],
       ['Irredutibilidade admite negociação coletiva', 'Os prazos 5 e 2 não são alternativos']),
@@ -137,7 +137,27 @@ window.ESTUDO = window.ESTUDO || {};
       ['RO e agravos: 8 dias; embargos de declaração: 5', 'Agravo de petição é da execução', 'Agravo de instrumento destranca recurso', 'Prescrição intercorrente: 2 anos'],
       ['Petição = execução; instrumento = destrancar', '48h para pagar, 5 dias para embargar'],
       ['Recurso de revista vai a Turma do TST', 'Sócios: incidente de desconsideração'],
-      ['No trabalho o agravo de instrumento não ataca toda interlocutória', 'Embargos à execução exigem garantia do juízo'])
+      ['No trabalho o agravo de instrumento não ataca toda interlocutória', 'Embargos à execução exigem garantia do juízo']),
+    '6 Relação de emprego, terceirização e teletrabalho': e('Há emprego quando a pessoa física trabalha com pessoalidade, habitualidade, onerosidade e subordinação. A terceirização é lícita em qualquer atividade, e o teletrabalho deve constar do contrato.',
+      ['Grupo econômico: responsabilidade solidária; mera identidade de sócios não basta', 'Terceirização: tomadora responde de forma subsidiária', 'Temporário: 180 dias + 90; nova contratação só após 90 dias', 'Sócio retirante: subsidiário, em ações até 2 anos após a averbação'],
+      ['Demitido só volta como terceirizado após 18 meses', 'Teletrabalho: mútuo acordo para ir; 15 dias de transição para voltar'],
+      ['Separe solidária de subsidiária em cada hipótese', 'Teletrabalho por jornada tem controle; por produção ou tarefa, não'],
+      ['Exclusividade não é requisito do emprego', 'Na Administração, a parte autora deve provar a conduta negligente (Tema 1.118)']),
+    '7 Férias, saúde, segurança e proteção ao trabalho': e('As férias variam conforme as faltas injustificadas. A CLT ainda disciplina os adicionais, a CIPA, a proteção da gestante e a aprendizagem.',
+      ['Férias: até 5 faltas, 30 dias; 6 a 14, 24; 15 a 23, 18; 24 a 32, 12', 'Insalubridade de 10%, 20% ou 40%; periculosidade de 30%', 'CIPA: mandato de 1 ano, uma reeleição', 'Aprendiz: 14 a 24 anos, até 2 anos de contrato'],
+      ['A escala de férias cai de 6 em 6 dias', 'Aviso de férias: 30 dias; pagamento: 2 dias antes'],
+      ['Na concessão em atraso, o pagamento é em dobro; no pagamento em atraso, não (ADPF 501)', 'Insalubridade e periculosidade não se somam: o empregado opta'],
+      ['Faltas não são descontadas dos dias de férias', 'A gestante é afastada de atividade insalubre em qualquer grau, sem atestado']),
+    '8 Direito coletivo do trabalho e greve': e('A Constituição garante a liberdade sindical com unicidade por base territorial. As normas coletivas podem prevalecer sobre a lei, e a greve é regulada pela Lei 7.783/1989.',
+      ['Convenção: sindicato com sindicato; acordo: sindicato com empresa', 'Acordo coletivo prevalece sobre a convenção', 'Vigência máxima de 2 anos, sem ultratividade', 'Aviso de greve: 48h; em atividade essencial, 72h'],
+      ['5 sindicatos formam federação; 3 federações, confederação', 'Lockout é a greve do patrão, e é proibido'],
+      ['Decore exemplos dos arts. 611-A (pode) e 611-B (não pode)', 'Contribuição assistencial alcança não filiado, com direito de oposição'],
+      ['Contribuição sindical exige autorização prévia e expressa', 'Dissídio coletivo econômico exige comum acordo']),
+    '9 Provas, nulidades, sentença e procedimentos especiais': e('O ônus da prova segue o art. 818 da CLT. Só há nulidade com prejuízo, e os procedimentos especiais têm prazos e requisitos próprios.',
+      ['Autor prova o fato constitutivo; réu, o impeditivo, modificativo ou extintivo', 'Sumaríssimo: 2 testemunhas, sem citação por edital, sem relatório', 'Ação rescisória: depósito de 20% do valor da causa', 'Acordo extrajudicial: petição conjunta e advogados distintos'],
+      ['Sem prejuízo não há nulidade', 'Tutela antes da sentença: mandado de segurança; na sentença: recurso ordinário'],
+      ['Leia as Súmulas 74, 259, 357, 414 e 418 do TST', 'A nulidade relativa é arguida na primeira oportunidade'],
+      ['Litigar contra o mesmo empregador não torna a testemunha suspeita', 'O acordo homologado só cai por ação rescisória'])
   });
 
   bloco('Noções de Sustentabilidade', {

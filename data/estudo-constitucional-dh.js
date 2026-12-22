@@ -844,7 +844,7 @@ Object.assign(window.ESTUDO, {
     resumo: 'Os direitos sociais (arts. 6º a 11) exigem atuação positiva do Estado para reduzir desigualdades. O art. 6º lista os direitos sociais em geral, e a EC 114/2021 incluiu a renda básica familiar. O art. 7º elenca direitos dos trabalhadores urbanos e rurais, como salário mínimo, décimo terceiro, férias com um terço, FGTS e limite de jornada. Os arts. 8º e 9º tratam da liberdade sindical e do direito de greve. São protegidos pelo princípio da vedação ao retrocesso social e limitados, na prática, pela reserva do possível.',
     pontos: [
       'Salário mínimo fixado em lei, nacionalmente unificado, vedada sua vinculação para qualquer fim (art. 7º, IV).',
-      'Jornada de até 8 horas diárias e 44 semanais; turnos ininterruptos de revezamento de 6 horas, salvo negociação coletiva (art. 7º, XIII e XIV).',
+      'Jornada de até 8 horas diárias e 40 semanais (EC 141/2026, com transição por 42 horas) e 2 dias de repouso semanal; turnos ininterruptos de revezamento de 6 horas, salvo negociação coletiva (art. 7º, XIII e XIV).',
       'Férias anuais remuneradas com pelo menos 1/3 a mais; licença-gestante de 120 dias; licença-paternidade nos termos da lei (5 dias pelo ADCT).',
       'Aviso prévio proporcional ao tempo de serviço, no mínimo de 30 dias (XXI).',
       'Proibição de trabalho noturno, perigoso ou insalubre a menores de 18 e de qualquer trabalho a menores de 16, salvo aprendiz a partir de 14 (XXXIII).',

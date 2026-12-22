@@ -195,14 +195,14 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "2.5 e 2.6 Direitos coletivos e sociais",
   "enunciado": "A Constituição limita a duração normal do trabalho a",
   "alternativas": [
-   "oito horas diárias e quarenta e quatro semanais.",
-   "seis horas diárias e trinta semanais.",
    "oito horas diárias e quarenta semanais.",
+   "seis horas diárias e trinta semanais.",
+   "oito horas diárias e quarenta e quatro semanais.",
    "dez horas diárias e cinquenta semanais.",
    "sete horas diárias e quarenta e oito semanais."
   ],
   "gabarito": "A",
-  "comentario": "Gabarito: A.\nArt. 7º, XIII, facultada a compensação."
+  "comentario": "Gabarito: A.\nArt. 7º, XIII, com a redação da Emenda Constitucional 141/2026 (antes, 44 horas). A redução é progressiva: 42 horas a partir de dois meses da publicação e 40 horas um ano depois. É facultada a compensação."
  },
  {
   "id": "MG-CON4-013",

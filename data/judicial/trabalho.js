@@ -8,14 +8,14 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "topico": "1 Direitos do art. 7º da CF",
   "enunciado": "Uma empresa exige, sem acordo ou convenção, dez horas diárias como jornada normal. A Constituição fixa a duração normal do trabalho em até:",
   "alternativas": [
-   "8 horas diárias e 44 semanais",
+   "8 horas diárias e 40 semanais",
    "6 horas diárias e 36 semanais, para todos",
-   "8 horas diárias e 40 semanais, sem compensação",
+   "8 horas diárias e 48 semanais, sem compensação",
    "10 horas diárias e 44 semanais, a critério do empregador",
    "9 horas diárias e 48 semanais"
   ],
   "gabarito": "A",
-  "comentario": "Gabarito: A.\nArt. 7º, XIII."
+  "comentario": "Gabarito: A.\nArt. 7º, XIII, com a redação da Emenda Constitucional 141/2026 (antes, 44 horas). A redução é progressiva: 42 horas a partir de dois meses da publicação e 40 horas um ano depois."
  },
  {
   "id": "JUD-TRB-002",

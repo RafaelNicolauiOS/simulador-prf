@@ -28,6 +28,11 @@
   function rotResp(v) { return MC ? v : (v === 'C' ? 'Certo' : 'Errado'); }
 
   var BANCO = (window.QUESTOES || []).filter(function (q) { return (q.concurso || 'prf') === CFG.id; });
+  // Matérias extras (fora do edital do cargo): só treino avulso, não entram nos totais nem na prova completa
+  var EXTRAS = {};
+  (CFG.extras || []).forEach(function (x) { EXTRAS[x.nome] = x.nota || ''; });
+  function ehExtra(d) { return Object.prototype.hasOwnProperty.call(EXTRAS, d); }
+  var DO_EDITAL = BANCO.filter(function (q) { return !ehExtra(q.disciplina); });
   var STORE = CFG.store;
   var $ = function (s) { return document.querySelector(s); };
 
@@ -127,6 +132,7 @@
       return a.localeCompare(b, 'pt-BR', { numeric: true });
     });
     $('#topico-field').hidden = !ts.length;
+    $('#topico-field span').textContent = ehExtra(selDisc.value) ? 'Tópico da matéria' : 'Tópico do ' + (CFG.rotuloEdital || 'edital').replace(/^E/, 'e');
     var opts = '<option value="">Todos (sem filtro)</option>';
     if (ts.length) opts += '<option value="' + COM_TOPICO + '">Só itens por tópico do edital (' + daDisc.length + ')</option>';
     ts.forEach(function (t) {
@@ -156,7 +162,9 @@
     var pos = function (d) { var i = ORDEM.indexOf(d); return i < 0 ? 99 : i; };
     var ds = unicos(BANCO.map(function (q) { return q.disciplina; })).sort(function (a, b) { return pos(a) - pos(b); });
     var cont = function (d) { return BANCO.filter(function (q) { return q.disciplina === d; }).length; };
-    selDisc.innerHTML = ds.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + ' (' + cont(d) + ')</option>'; }).join('');
+    var opcoes = function (l) { return l.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + ' (' + cont(d) + ')</option>'; }).join(''); };
+    var ex = ds.filter(ehExtra);
+    selDisc.innerHTML = ex.length ? '<optgroup label="Do edital">' + opcoes(ds.filter(function (d) { return !ehExtra(d); })) + '</optgroup><optgroup label="Extra, fora do edital">' + opcoes(ex) + '</optgroup>' : opcoes(ds);
     if (CFG.padrao && ds.indexOf(CFG.padrao) >= 0) selDisc.value = CFG.padrao;
     montarFontes();
     montarTopicos();
@@ -188,7 +196,8 @@
     var feitos = tot - falta, pct = tot ? Math.round(feitos / tot * 100) : 0;
     $('#rodada').innerHTML = '<div class="rodada-head"><span><b>Rodada ' + c.rodada + '</b> · ' + esc(d) + '</span>' +
       '<span><b>' + falta + '</b> de ' + tot + ' para responder</span></div>' +
-      '<div class="tbar-track"><div class="tbar-fill" style="width:' + pct + '%"></div></div>';
+      '<div class="tbar-track"><div class="tbar-fill" style="width:' + pct + '%"></div></div>' +
+      (ehExtra(d) ? '<p class="muted extra-nota"><b>Matéria extra, fora do edital.</b> ' + esc(EXTRAS[d]) + ' Serve só para treino: não entra na prova completa nem nos simulados prontos.</p>' : '');
     var info;
     if ($('#filtro').value === 'pendentes') {
       info = n + (n === 1 ? ' item ainda não respondido' : ' itens ainda não respondidos') + ' com esses filtros.';
@@ -210,18 +219,21 @@
   }
 
   function montarStats() {
-    var ids = Object.keys(db.q), t = 0, c = 0;
+    var extraId = {};
+    BANCO.forEach(function (q) { if (ehExtra(q.disciplina)) extraId[q.id] = 1; });
+    var todosIds = Object.keys(db.q), ids = todosIds.filter(function (id) { return !extraId[id]; }), t = 0, c = 0;
     ids.forEach(function (id) { t += db.q[id].t; c += db.q[id].c; });
     var pct = t ? Math.round((c / t) * 100) : 0;
-    var faltaTotal = Object.keys(TOTAL_DISC).reduce(function (s, d) { return s + restantes(d); }, 0);
+    var faltaTotal = Object.keys(TOTAL_DISC).reduce(function (s, d) { return ehExtra(d) ? s : s + restantes(d); }, 0);
     var html = (avisosRodada.length ? '<div class="aviso-rodada">🎉 ' + avisosRodada.map(esc).join('<br>') +
       '. Os itens dessa disciplina voltaram a ficar disponíveis.</div>' : '') +
       '<div class="stat-grid">' +
-        '<div class="stat"><b>' + ids.length + '<span class="muted" style="font-size:.9rem;font-weight:500"> / ' + BANCO.length + '</span></b><small>itens já resolvidos</small></div>' +
+        '<div class="stat"><b>' + ids.length + '<span class="muted" style="font-size:.9rem;font-weight:500"> / ' + DO_EDITAL.length + '</span></b><small>itens já resolvidos</small></div>' +
         '<div class="stat"><b>' + (t ? pct + '%' : '—') + '</b><small>taxa de acerto</small></div>' +
-        '<div class="stat stat-wide"><b>' + faltaTotal + '<span class="muted" style="font-size:.9rem;font-weight:500"> / ' + BANCO.length +
-        '</span></b><small>itens ainda não respondidos na rodada atual (todas as disciplinas)</small></div>' +
-      '</div>';
+        '<div class="stat stat-wide"><b>' + faltaTotal + '<span class="muted" style="font-size:.9rem;font-weight:500"> / ' + DO_EDITAL.length +
+        '</span></b><small>itens ainda não respondidos na rodada atual (todas as disciplinas' + (DO_EDITAL.length < BANCO.length ? ' do edital' : '') + ')</small></div>' +
+      '</div>' +
+      (DO_EDITAL.length < BANCO.length ? '<p class="muted extra-nota">Matéria extra, à parte: ' + (todosIds.length - ids.length) + ' de ' + (BANCO.length - DO_EDITAL.length) + ' itens resolvidos.</p>' : '');
     if (db.hist.length) {
       html += '<h3>Últimas sessões</h3><ul class="hist">' + db.hist.slice(-5).reverse().map(function (h) {
         var d = new Date(h.d);
@@ -377,7 +389,7 @@
     $('#progress-bar').style.width = ((S.i + 1) / n * 100) + '%';
     $('#q-tema').textContent = S.modo === 'prova' ? q.disciplina : q.tema;
     $('#q-id').textContent = '#' + q.id;
-    $('#q-fonte').textContent = q.fonte ? q.fonte + (q.ref ? ' · ' + q.ref : '') : (q.topico ? (CFG.rotuloEdital || 'Edital') + ' · item ' + q.topico.split(' ')[0] : '');
+    $('#q-fonte').textContent = q.fonte ? q.fonte + (q.ref ? ' · ' + q.ref : '') : (q.topico ? (ehExtra(q.disciplina) ? 'Matéria extra' : CFG.rotuloEdital || 'Edital') + ' · item ' + q.topico.split(' ')[0] : '');
     $('#q-fonte').hidden = !q.fonte && !q.topico;
     $('#q-texto').textContent = q.enunciado;
 
@@ -933,6 +945,9 @@
       (E.formato && E.formato.erroDesconta ? ', erro desconta' : ', erro não desconta') + '.</p>' +
       (E.criterios ? '<p class="muted">' + esc(E.criterios) + '</p>' : '') +
       '<h2>Distribuição das questões</h2><div class="table-wrap"><table><thead><tr><th>Bloco</th><th>Disciplina</th><th>Na prova</th><th>No simulador</th></tr></thead><tbody>' + linhas.join('') + '</tbody></table></div>' +
+      (E.extras && E.extras.length ? '<h2>Matéria extra, fora do edital</h2><ul>' + E.extras.map(function (x) {
+        return '<li><b>' + esc(x.nome) + '</b> (' + (TOTAL_DISC[x.nome] || 0) + ' questões). ' + esc(x.nota || '') + '</li>';
+      }).join('') + '</ul>' : '') +
       (E.estilo && E.estilo.length ? '<h2>Como a banca cobra</h2><ul>' + E.estilo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Conteúdo programático</h2>' + topicos +
       (E.fontes && E.fontes.length ? '<h2>Fontes</h2><ul class="fontes">' + E.fontes.map(function (f) { return '<li><a href="' + esc(f) + '" target="_blank" rel="noopener">' + esc(f) + '</a></li>'; }).join('') + '</ul>' : '');

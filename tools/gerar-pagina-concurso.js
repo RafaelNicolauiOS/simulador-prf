@@ -30,7 +30,8 @@ for (const id of ids) {
     id, sigla, nome: E.nome, store: id + '-simulador-v1',
     reuso: E.reuso || [],
     formato: { tipo: mc ? 'multipla' : 'certo_errado', alternativas: (E.formato && E.formato.alternativas) || ['A', 'B', 'C', 'D', 'E'], erroDesconta: !!(E.formato && E.formato.erroDesconta) },
-    ordem: disciplinas, padrao: disciplinas[0], rotuloEdital: 'Edital ' + sigla,
+    extras: E.extras || [],
+    ordem: disciplinas.concat((E.extras || []).map(x => x.nome)), padrao: disciplinas[0], rotuloEdital: 'Edital ' + sigla,
     prova: {
       blocos: (E.blocos || []).map(b => ({
         bloco: String(b.nome).replace(/[,:]/g, ' ').trim(),

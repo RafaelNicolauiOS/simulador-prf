@@ -584,7 +584,7 @@ window.QUESTOES = (window.QUESTOES || []).concat([
   "disciplina": "Direito do Trabalho e Processo do Trabalho",
   "tema": "CIPA",
   "topico": "7 Férias, saúde, segurança e proteção ao trabalho",
-  "enunciado": "O presidente da CIPA é",
+  "enunciado": "Segundo a CLT, o presidente da comissão interna de prevenção (CIPA) é",
   "alternativas": [
    "eleito pelos empregados",
    "indicado pelo sindicato da categoria",

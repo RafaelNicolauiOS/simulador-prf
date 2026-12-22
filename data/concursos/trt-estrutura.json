@@ -198,6 +198,17 @@
    "disciplina": "Direito Penal",
    "para": "Legislação Aplicada",
    "topicos": "^3\\.7\\.[12] "
+  },
+  {
+   "de": "judicial",
+   "disciplina": "Direito do Trabalho e Processo do Trabalho",
+   "para": "Direito do Trabalho e Processo do Trabalho"
+  }
+ ],
+ "extras": [
+  {
+   "nome": "Direito do Trabalho e Processo do Trabalho",
+   "nota": "Não cai para Agente da Polícia Judicial. No edital de 2025 do TRT-1, a matéria é cobrada em outros cargos."
   }
  ],
  "fontes": [

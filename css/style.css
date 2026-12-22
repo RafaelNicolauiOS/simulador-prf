@@ -402,3 +402,8 @@ main[class] { padding-top: 28px; padding-bottom: 40px; }
 .ag-st.preparo { background: var(--ok-soft); color: var(--ok); }
 .ag-st.vigente { background: var(--line); color: var(--text); }
 .ag-st.sem { background: var(--bad-soft); color: var(--bad); }
+
+/* Matéria extra (fora do edital) */
+.extra-nota { margin: .6rem 0 0; font-size: .9rem; }
+/* Muitos assuntos: rola dentro da caixa, para o botão de começar não ir parar longe */
+#temas { max-height: 17rem; overflow-y: auto; overscroll-behavior: contain; }

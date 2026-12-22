@@ -18,7 +18,7 @@ Cada questão é um objeto JavaScript:
 ```
 
 Regras obrigatórias:
-- `concurso`: `'pcmg'` ou `'pmerj'`. `disciplina`: o nome EXATO da disciplina no JSON de estrutura.
+- `concurso`: o id do concurso (ex.: `'pcmg'`). `disciplina`: o nome EXATO da disciplina no JSON de estrutura.
 - `alternativas`: exatamente 5 textos, sem a letra na frente, sem repetição. Todas plausíveis e de tamanho parecido (a correta não pode ser sempre a mais longa).
 - `gabarito`: letra de 'A' a 'E'. **Distribua os gabaritos de forma equilibrada** (cada letra entre 15% e 25% em cada disciplina) e sem padrão previsível.
 - `comentario`: começa EXATAMENTE com `Gabarito: X.` (X = letra). Depois, em linhas separadas por `\n`: por que a correta está certa e, para cada alternativa errada, uma linha iniciada por `• ` dizendo por que está errada; termine com `Dica de prova: ...`. Cite o dispositivo legal quando houver.
@@ -60,4 +60,4 @@ Object.assign(window.ESTUDO, {
 ## 5. Validação obrigatória
 - Questões: `node tools/validar.js data/<concurso>/<arquivo>.js` até "OK" (verifica 5 alternativas, gabarito, comentário iniciando por "Gabarito: X.", campo concurso, IDs únicos e distribuição de gabaritos).
 - Material de estudo: `node tools/validar-estudo.js --concurso <concurso> "<Disciplina 1>" "<Disciplina 2>"` até "OK" (exige uma entrada para cada `topico` usado nas suas questões).
-- Não edite index.html, pcmg.html, pmerj.html, js/ ou css/. Não faça commit.
+- Não edite index.html, as páginas dos concursos, js/ ou css/. Não faça commit.

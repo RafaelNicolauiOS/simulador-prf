@@ -90,6 +90,7 @@ for (const id of ids) {
   let html = modelo
     .replace(/^\s*<script src="data\/[^"]+"><\/script>\n/gm, '')
     .replace(/(\s*<script src="js\/app\.js)/, '\n' + scripts.replace(/\n$/, '') + '$1')
+    .replace('120 itens em 3 blocos, como na PRF', () => { const b = cfg.prova.blocos, n = b.reduce((s, x) => s + x.itens.reduce((t, i) => t + i[1], 0), 0); return n + (mc ? ' questões' : ' itens') + (b.length > 1 ? ' em ' + b.length + ' blocos' : '') + ', como na última prova'; })
     .replace(/<title>[^<]*<\/title>/, '<title>' + cfg.textos.titulo + '</title>');
   fs.writeFileSync(path.join(raiz, id + '.html'), html);
   console.log(id + '.html gerado:', disciplinas.length, 'disciplinas,', arquivos.length, 'arquivos de dados.');

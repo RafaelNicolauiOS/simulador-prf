@@ -378,4 +378,7 @@ td.c { text-align: center; white-space: nowrap; }
 /* Menu com vários concursos */
 .concursos { flex-wrap: wrap; }
 @media (min-width: 561px) { .topbar-inner { height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; } }
-@media (max-width: 560px) { .concursos { width: 100%; justify-content: space-between; } .concursos a { padding: 5px 6px; } }
+@media (max-width: 560px) { .concursos { width: 100%; justify-content: flex-start; } .concursos a { padding: 5px 6px; } }
+
+/* .container zera o espaço vertical do main */
+main[class] { padding-top: 28px; padding-bottom: 40px; }

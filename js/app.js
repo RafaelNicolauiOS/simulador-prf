@@ -895,14 +895,14 @@
     var linhas = [];
     (E.blocos || []).forEach(function (b) {
       (b.disciplinas || []).forEach(function (d) {
-        var n = BANCO.filter(function (q) { return q.disciplina === d.nome; }).length;
-        linhas.push('<tr><td>' + esc(b.nome) + '</td><td><b>' + esc(d.nome) + '</b></td><td class="c">' + (d.questoes || '—') + '</td><td class="c">' + n + '</td></tr>');
+        var lg = d.nome === 'LINGUA', n = BANCO.filter(function (q) { return lg ? /^Língua (Inglesa|Espanhola)$/.test(q.disciplina) : q.disciplina === d.nome; }).length;
+        linhas.push('<tr><td>' + esc(b.nome) + '</td><td><b>' + esc(lg ? 'Língua Inglesa ou Espanhola' : d.nome) + '</b></td><td class="c">' + (d.questoes || '—') + '</td><td class="c">' + n + '</td></tr>');
       });
     });
     var topicos = '';
     (E.blocos || []).forEach(function (b) {
       (b.disciplinas || []).forEach(function (d) {
-        topicos += '<details class="port-det"><summary>' + esc(d.nome) + ' (' + (d.topicos || []).length + ' tópicos)</summary><ul class="edital-top">' +
+        topicos += '<details class="port-det"><summary>' + esc(d.nome === 'LINGUA' ? 'Língua Inglesa ou Espanhola' : d.nome) + ' (' + (d.topicos || []).length + ' tópicos)</summary><ul class="edital-top">' +
           (d.topicos || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
       });
     });

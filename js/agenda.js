@@ -3,8 +3,12 @@
  * situacao: preparo | previsto | vigente | sem. "prova" é estimativa nossa enquanto não houver edital.
  * A ordem da lista é a da tela: do concurso mais próximo ao mais distante. */
 window.AGENDA = {
-  atualizado: '2026-12-22',
+  atualizado: '2026-12-23',
   itens: [
+    { id: 'anpd', sigla: 'ANPD', cargo: 'Especialista em Regulação (Dados e Regulação)', situacao: 'preparo', rotulo: 'Edital aberto',
+      edital: 'Publicado em 21/12/2026 (Edital nº 1/2026)', prova: '18/04/2027 (tarde, 5h, nas 27 capitais)', vagas: '10 em Dados e Regulação (50 no total + CR até 286)', banca: 'Cebraspe (Certo/Errado + discursiva)',
+      resumo: 'Primeiro concurso público da história da ANPD, com remuneração inicial de R$ 17.726,42 e lotação em Brasília/DF. Inscrições de 28/12/2026 a 25/01/2027 (R$ 160,00).', falta: 'Inscrever-se até 25/01/2027 e focar em LGPD, ECA Digital, Economia, Regulação, Estatística e ML/IA.',
+      fontes: [['gov.br/anpd, 21/12/2026', 'https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-edital-do-1o-concurso-publico-de-sua-historia-com-50-vagas-para-especialistas']] },
     { id: 'pcmg', sigla: 'PCMG', cargo: 'Investigador de Polícia', situacao: 'preparo', rotulo: 'Em preparação',
       edital: 'Até março de 2027 (planejamento, não oficial)', prova: 'Meados de 2027, se o edital sair até março', vagas: '3.000 anunciadas; divisão por cargo não oficial', banca: 'A definir (FGV organizou o último)',
       resumo: 'O governo anunciou o concurso em outubro de 2026, e a PCMG elabora o estudo técnico que antecede a contratação da banca.', falta: 'Contratar a banca e publicar o edital.',

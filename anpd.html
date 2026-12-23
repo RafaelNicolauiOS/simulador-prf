@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador ANPD · Certo ou Errado</title>
+  <meta name="description" content="Simulador de questões Certo/Errado no estilo CEBRASPE para o concurso da PRF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" id="brand">
+        <span class="brand-mark" id="brand-mark">PRF</span>
+        <span class="brand-text">Simulador <small id="brand-sub">Certo ou Errado · estilo CEBRASPE</small></span>
+      </a>
+      <nav class="concursos" aria-label="Concurso"><a href="index.html" data-c="prf">PRF</a><a href="prfadm.html" data-c="prfadm">PRF Adm</a><a href="pf.html" data-c="pf">PF</a><a href="abin.html" data-c="abin">ABIN</a><a href="anpd.html" data-c="anpd">ANPD</a><a href="pcmg.html" data-c="pcmg">PCMG</a><a href="pcerj.html" data-c="pcerj">PCERJ</a><a href="trt.html" data-c="trt">TRT RJ</a><a href="trf.html" data-c="trf">TRF RJ</a></nav>
+      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a><a href="#" data-view="agenda">Agenda</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- INÍCIO -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1 id="hero-titulo">Treine para a PRF no formato da banca</h1>
+        <p id="hero-texto">Julgue cada item como <b>Certo</b> ou <b>Errado</b>. Na correção CEBRASPE, cada erro anula um acerto — deixar em branco não pontua nem desconta.</p>
+      </div>
+
+      <div class="grid-2">
+        <form id="setup" class="card">
+          <h2>Montar sessão</h2>
+
+          <div class="field">
+            <span>Modo</span>
+            <div class="seg seg-3">
+              <label><input type="radio" name="modo" value="treino" checked><span><b>Treino</b><small>Gabarito e comentário a cada item</small></span></label>
+              <label><input type="radio" name="modo" value="simulado"><span><b>Simulado</b><small>Cronômetro e correção só no final</small></span></label>
+              <label><input type="radio" name="modo" value="prova"><span><b>Prova completa</b><small>120 itens em 2 blocos, como na última prova</small></span></label>
+            </div>
+          </div>
+
+          <div id="prova-opts" hidden>
+            <label class="field">
+              <span>Qual prova</span>
+              <select id="prova-qual"></select>
+            </label>
+            <label class="field">
+              <span>Língua estrangeira</span>
+              <select id="lingua">
+                <option value="Língua Inglesa">Inglês</option>
+                <option value="Língua Espanhola">Espanhol</option>
+              </select>
+            </label>
+            <div id="prova-resumo" class="prova-resumo"></div>
+          </div>
+
+          <div id="filtros">
+          <label class="field">
+            <span>Disciplina</span>
+            <select id="disciplina"></select>
+          </label>
+
+          <label class="field">
+            <span>Origem</span>
+            <select id="fonte"></select>
+          </label>
+
+          <label class="field" id="topico-field">
+            <span>Tópico do edital PRF</span>
+            <select id="topico"></select>
+          </label>
+
+          <div class="field" id="temas-field">
+            <span>Assuntos</span>
+            <div id="temas" class="chips"></div>
+            <p id="temas-dica" class="muted extra-nota" hidden>São muitos assuntos: escolha um tópico para ver os dele.</p>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Quantidade</span>
+              <select id="quantidade">
+                <option value="10">10 itens</option>
+                <option value="20" selected>20 itens</option>
+                <option value="30">30 itens</option>
+                <option value="0">Todos</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Filtrar</span>
+              <select id="filtro">
+                <option value="pendentes" selected>Não respondidas (sem repetir)</option>
+                <option value="todas">Todas (pode repetir)</option>
+                <option value="erradas">Que errei</option>
+              </select>
+            </label>
+          </div>
+          </div>
+
+          <div id="rodada" class="rodada"></div>
+          <p id="setup-info" class="muted"></p>
+          <button type="button" class="link-btn" id="liberar" hidden>Liberar de novo os itens deste filtro</button>
+          <button type="submit" class="btn btn-primary btn-block">Começar</button>
+        </form>
+
+        <aside class="card">
+          <h2>Seu desempenho</h2>
+          <div id="stats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUESTÃO -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-head">
+        <button class="btn btn-ghost" id="sair" type="button">← Sair</button>
+        <div class="quiz-meta">
+          <span id="contador"></span>
+          <span id="timer" class="timer" hidden></span>
+        </div>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <article class="card question">
+        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <p id="q-texto" class="q-text"></p>
+
+        <div class="answers" id="answers">
+          <button class="btn-answer certo" data-resp="C" type="button"><kbd>C</kbd> Certo</button>
+          <button class="btn-answer errado" data-resp="E" type="button"><kbd>E</kbd> Errado</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden></div>
+      </article>
+
+      <div class="quiz-nav">
+        <button class="btn" id="anterior" type="button">Anterior</button>
+        <button class="btn btn-ghost" id="branco" type="button" hidden>Deixar em branco</button>
+        <button class="btn btn-primary" id="proxima" type="button">Próxima</button>
+      </div>
+
+      <div id="mapa-wrap" class="card mapa-wrap" hidden>
+        <div class="mapa-head">
+          <h3>Folha de respostas</h3>
+          <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
+        </div>
+        <div id="mapa" class="mapa"></div>
+      </div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="view-result" class="view" hidden>
+      <div class="card result">
+        <h2>Resultado</h2>
+        <div class="score">
+          <div class="score-main"><span id="r-liquida"></span><small>nota líquida</small></div>
+          <div class="score-items">
+            <div><b id="r-certas"></b><small>acertos</small></div>
+            <div><b id="r-erradas"></b><small>erros</small></div>
+            <div><b id="r-brancos"></b><small>em branco</small></div>
+            <div><b id="r-tempo"></b><small>tempo</small></div>
+          </div>
+        </div>
+        <p id="r-msg" class="muted"></p>
+        <p id="r-port" class="aviso-port" hidden></p>
+        <div id="r-blocos" hidden></div>
+        <div id="r-temas" class="temas-bars"></div>
+        <div class="result-actions">
+          <button class="btn" id="refazer-erradas" type="button">Refazer erradas</button>
+          <button class="btn btn-primary" id="nova" type="button">Nova sessão</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Revisão dos itens</h3>
+      <div id="revisao" class="revisao"></div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="view-portfolio" class="view" hidden>
+      <div class="hero">
+        <h1>Portfólio de erros</h1>
+        <p>Toda questão que você erra ou deixa em branco em um simulado ou prova completa vem para cá, agrupada por tópico do edital e com material de estudo: resumo, pontos-chave, macetes, dicas e pegadinhas. Quando você acertar a questão depois (no treino ou em outra prova), ela passa a contar como recuperada.</p>
+      </div>
+      <div id="port-stats" class="stat-grid stat-grid-4"></div>
+      <div class="card port-ctrl">
+        <label class="field"><span>Disciplina</span><select id="port-disc"></select></label>
+        <label class="field"><span>Mostrar</span>
+          <select id="port-status">
+            <option value="pendentes">Pendentes</option>
+            <option value="recuperadas">Recuperadas</option>
+            <option value="todas">Todas</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" id="port-treinar">Treinar pendentes</button>
+      </div>
+      <div id="port-lista"></div>
+    </section>
+
+    <!-- EDITAL (concursos com estrutura em window.ESTRUTURA) -->
+    <section id="view-edital" class="view doc" hidden>
+      <div id="edital-conteudo"></div>
+    </section>
+
+    <!-- AGENDA (js/agenda.js) -->
+    <section id="view-agenda" class="view" hidden>
+      <div id="agenda-conteudo"></div>
+    </section>
+
+    <!-- EVOLUÇÃO -->
+    <section id="view-evolucao" class="view" hidden>
+      <div class="hero">
+        <h1>Painel de evolução</h1>
+        <p>Acompanhe quanto dos seus erros você já recuperou e como o seu aproveitamento evolui de prova em prova.</p>
+      </div>
+      <div id="evo-stats" class="stat-grid stat-grid-4"></div>
+      <div class="card evo-card"><h2>Aproveitamento por simulado ou prova</h2><p class="muted sub">Nota líquida (acertos − erros) ÷ número de itens, em ordem cronológica.</p><div id="evo-chart1"></div></div>
+      <div class="card evo-card"><h2>Erros separados × recuperados</h2><p class="muted sub">Total acumulado por dia. Quanto mais a linha de recuperadas se aproxima da de separadas, melhor.</p><div id="evo-chart2"></div></div>
+      <div class="card evo-card"><h2>Evolução por disciplina</h2><div id="evo-tabela"></div></div>
+      <div class="card evo-card"><h2>Tópicos que mais precisam de revisão</h2><div id="evo-criticos"></div></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer" id="rodape">
+    Itens elaborados no estilo CEBRASPE para estudo. Os marcados com o nome de uma prova foram adaptados (redação própria) de assuntos cobrados nela, e não reproduzem o texto oficial.
+  </footer>
+  <script src="js/agenda.js?v=22"></script>
+  <script>window.CONCURSO = {"id":"anpd","sigla":"ANPD","nome":"ANPD — Especialista (Dados e Regulação)","store":"anpd-simulador-v1","reuso":[{"de":"prf","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"prf","disciplina":"Ética e Cidadania","para":"Ética Pública"},{"de":"prf","disciplina":"Direito Administrativo","para":"Direito Administrativo"},{"de":"pf","disciplina":"Estatística","para":"Estatística"},{"de":"prf","disciplina":"Informática","para":"Informática e Dados"}],"formato":{"tipo":"certo_errado","alternativas":["A","B","C","D","E"],"erroDesconta":true},"extras":[],"ordem":["Língua Portuguesa","Ética Pública","Direito Administrativo","Regulação e Agências Reguladoras","Proteção de Dados e Plataformas","Estatística","Ciência de Dados, ML e IA","Economia","Informática e Dados"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital ANPD","prova":{"blocos":[{"bloco":"I","minimo":10,"itens":[["Língua Portuguesa",12],["Ética Pública",8],["Direito Administrativo",8],["Regulação e Agências Reguladoras",8],["Proteção de Dados e Plataformas",14]]},{"bloco":"II","minimo":21,"itens":[["Estatística",20],["Ciência de Dados, ML e IA",20],["Economia",16],["Informática e Dados",14]]}],"minimoTotal":36,"naoZerar":false,"lingua":false,"pesos":null,"tempo":"5 horas, incluindo a discursiva","criterios":"Mínimos: 10 pontos em Conhecimentos Básicos (P1), 21 em Específicos (P2) e 36 no total. Cada erro anula um acerto. Discursiva: 2 textos de até 20 linhas (40 pts; mín. 20). A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","nota":"Distribuição por disciplina conforme a última prova (Cebraspe, 2027)."},"textos":{"titulo":"Simulador ANPD · Certo ou Errado","sub":"Certo ou Errado · estilo Cebraspe","heroTitulo":"Treine para ANPD — Especialista (Dados e Regulação) no formato da banca","heroTexto":"Julgue cada item como <b>Certo</b> ou <b>Errado</b>.","rodape":"Questões inéditas elaboradas no estilo da banca Cebraspe para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
+  window.ESTRUTURA = {"id":"anpd","sigla":"ANPD","nome":"ANPD — Especialista (Dados e Regulação)","banca":"Cebraspe","edital":"Edital nº 1 – ANPD, de 18/12/2026","anoProva":2027,"formato":{"tipo":"certo_errado","erroDesconta":true},"totalQuestoes":120,"minimoTotal":36,"duracao":"5 horas, incluindo a discursiva","criterios":"Mínimos: 10 pontos em Conhecimentos Básicos (P1), 21 em Específicos (P2) e 36 no total. Cada erro anula um acerto. Discursiva: 2 textos de até 20 linhas (40 pts; mín. 20). A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","blocos":[{"nome":"I","minimo":10,"disciplinas":[{"nome":"Língua Portuguesa","questoes":12,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita","Redação oficial"]},{"nome":"Ética Pública","questoes":8,"topicos":["Decreto 1.171/1994","Decreto 6.029/2007","Lei 8.112/1990","Improbidade","Conflito de interesses"]},{"nome":"Direito Administrativo","questoes":8,"topicos":["Princípios","Organização","Atos","Poderes","Processo (Lei 9.784/1999)","Controle","Responsabilidade","LAI"]},{"nome":"Regulação e Agências Reguladoras","questoes":8,"topicos":["Lei 13.848/2019","Autonomia e mandato","Agenda Regulatória","Consulta pública","AIR (Dec. 10.411/2020)","ARR","Regulação responsiva"]},{"nome":"Proteção de Dados e Plataformas","questoes":14,"topicos":["LGPD (Lei 13.709/2018)","ECA Digital e proteção infantojuvenil","Marco Civil da Internet (Lei 12.965/2014)"]}]},{"nome":"II","minimo":21,"disciplinas":[{"nome":"Estatística","questoes":20,"topicos":["Descritiva","Probabilidade","Inferência","Testes de hipóteses","Regressão","ANOVA","Causalidade vs. correlação","DiD, RDD e IV"]},{"nome":"Ciência de Dados, ML e IA","questoes":20,"topicos":["Supervisionado e não supervisionado","Métricas (F1, ROC/PR-AUC)","Overfitting","Regularização","RAG/LLMs","Explicabilidade (SHAP/LIME)","SQL","CRISP-DM","DW/Lake","Python 3/Pandas"]},{"nome":"Economia","questoes":16,"topicos":["Microeconomia","Estruturas e falhas de mercado","Economia da regulação","Price-cap","Captura","Mercados de dois lados","Efeitos de rede","Multi-homing"]},{"nome":"Informática e Dados","questoes":14,"topicos":["Segurança da informação","Nuvem","Bancos de dados","Mineração e Big Data","Governança de dados"]}]}],"reuso":[{"de":"prf","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"prf","disciplina":"Ética e Cidadania","para":"Ética Pública"},{"de":"prf","disciplina":"Direito Administrativo","para":"Direito Administrativo"},{"de":"pf","disciplina":"Estatística","para":"Estatística"},{"de":"prf","disciplina":"Informática","para":"Informática e Dados"}],"fontes":["https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-edital-do-1o-concurso-publico-de-sua-historia-com-50-vagas-para-especialistas"],"estilo":["Itens para julgar Certo ou Errado; cada erro anula um acerto.","Atenção a trocas de conceito, números alterados e palavras absolutas."]};</script>
+  <script src="data/informatica.js?v=my002mnl"></script>
+  <script src="data/informatica-provas.js?v=my002mnl"></script>
+  <script src="data/informatica-edital.js?v=my002mnl"></script>
+  <script src="data/edital-lingua-portuguesa-a.js?v=my002mnl"></script>
+  <script src="data/edital-lingua-portuguesa-b.js?v=my002mnl"></script>
+  <script src="data/edital-etica.js?v=my002mnl"></script>
+  <script src="data/edital-direito-administrativo-a.js?v=my002mnl"></script>
+  <script src="data/edital-direito-administrativo-b.js?v=my002mnl"></script>
+  <script src="data/reforco-portugues.js?v=my002mnl"></script>
+  <script src="data/estudo-linguas.js?v=my002mnl"></script>
+  <script src="data/estudo-informatica-etica-geo.js?v=my002mnl"></script>
+  <script src="data/estudo-administrativo.js?v=my002mnl"></script>
+  <script src="data/pf/estatistica-calculo.js?v=my002mnl"></script>
+  <script src="data/pf/estatistica.js?v=my002mnl"></script>
+  <script src="data/pf/estudo-exatas.js?v=my002mnl"></script>
+  <script src="data/anpd/economia.js?v=my002mnl"></script>
+  <script src="data/anpd/ml-ia-dados.js?v=my002mnl"></script>
+  <script src="data/anpd/protecao-dados.js?v=my002mnl"></script>
+  <script src="data/anpd/regulacao.js?v=my002mnl"></script>
+  <script src="data/anpd/estudo-anpd.js?v=my002mnl"></script>
+  <script src="data/anpd/simulados.js?v=my002mnl"></script>
+  <script src="js/reuso.js?v=my002mnl"></script>
+  <script src="js/app.js?v=24"></script>
+</body>
+</html>

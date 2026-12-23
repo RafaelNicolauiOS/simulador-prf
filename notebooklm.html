@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM Local — Simulador PRF &amp; Multi-Concursos</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --border: #dfe5f0;
+    --text: #1c2434;
+    --muted: #5a657a;
+    --accent: #1d5fd6;
+    --accent-soft: #e8f0fe;
+    --accent-hover: #154bb0;
+    --ok: #157a46;
+    --ok-soft: #e7f6ed;
+    --warn: #a05a00;
+    --warn-soft: #fff4e0;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(20, 35, 65, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Header */
+  .topbar {
+    height: 58px; flex: 0 0 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #1d5fd6, #4b8bff); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: -0.5px;
+    flex: 0 0 auto;
+  }
+  .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand small { display: block; font-size: 11.5px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* 3-Column Workspace */
+  .workspace {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; grid-template-columns: 280px minmax(0, 1fr) 330px; gap: 14px;
+    padding: 14px;
+  }
+  .pane {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .pane-head {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .pane-head h2 { margin: 0; font-size: 13.5px; font-weight: 700; }
+  .pane-body { flex: 1 1 auto; overflow-y: auto; padding: 12px; min-height: 0; }
+
+  /* Sources Pane */
+  .src-summary { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+  .src-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 8px; background: var(--surface); transition: border-color .15s, background .15s;
+  }
+  .src-item:hover { border-color: #b7c8e8; background: var(--surface-2); }
+  .src-item input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
+  .src-meta { flex: 1 1 auto; min-width: 0; cursor: pointer; }
+  .src-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; margin-bottom: 2px; word-break: break-word; }
+  .src-file { font-size: 11px; color: var(--muted); }
+  .upload-box {
+    margin-top: 8px; border: 1.5px dashed var(--border); border-radius: 10px; padding: 10px;
+    text-align: center; background: var(--bg); font-size: 12px; color: var(--muted);
+  }
+  .upload-box input { display: none; }
+
+  /* Center Chat Pane */
+  .chat-scroll { flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .welcome {
+    background: linear-gradient(135deg, #f0f5ff, #f8fafd); border: 1px solid #d5e2fa;
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .welcome h3 { margin: 0 0 6px; font-size: 18px; }
+  .welcome p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .kpi b { display: block; font-size: 17px; color: var(--accent); }
+  .kpi small { font-size: 11px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .chip {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; cursor: pointer; font-weight: 500;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .msg { max-width: 92%; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; line-height: 1.55; }
+  .msg-user { align-self: flex-end; background: var(--accent); color: #fff; }
+  .msg-ai { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+  .msg-ai h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+  .msg-ai p { margin: 6px 0; }
+  .msg-ai ul { margin: 6px 0; padding-left: 18px; }
+  .msg-ai li { margin: 3px 0; }
+  .msg-ai code { background: #e3e9f4; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .cite-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .cite {
+    font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid #c9dbfc; border-radius: 999px; padding: 2px 8px; cursor: pointer;
+  }
+  .cite:hover { background: #d6e4fd; }
+
+  .chat-form {
+    flex: 0 0 auto; border-top: 1px solid var(--border); padding: 10px 14px;
+    display: flex; gap: 8px; align-items: center; background: var(--surface);
+  }
+  .chat-form input {
+    flex: 1 1 auto; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    font-size: 13.5px; outline: none; background: var(--bg); color: var(--text);
+  }
+  .chat-form input:focus { border-color: var(--accent); background: var(--surface); }
+
+  /* Studio Pane */
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .tab {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+  }
+  .tab.active { background: var(--surface); color: var(--accent); border-color: var(--border); }
+  .studio-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+    margin-bottom: 10px; background: var(--bg);
+  }
+  .studio-card h4 { margin: 0 0 6px; font-size: 12.5px; }
+  .studio-card p, .studio-card li { font-size: 12.5px; line-height: 1.45; color: var(--text); margin: 4px 0; }
+  .studio-card ul { margin: 4px 0; padding-left: 16px; }
+  .audio-box { background: linear-gradient(135deg, #1d5fd6, #3575ea); color: #fff; border-radius: 11px; padding: 13px; margin-bottom: 12px; }
+  .audio-box h4 { margin: 0 0 4px; font-size: 13px; }
+  .audio-box p { margin: 0 0 10px; font-size: 11.5px; opacity: 0.9; line-height: 1.4; }
+  .audio-controls { display: flex; gap: 7px; align-items: center; }
+  .audio-btn { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .audio-btn:hover { background: rgba(255,255,255,.28); }
+  .audio-status { font-size: 11px; opacity: 0.9; margin-left: auto; }
+
+  .flashcard {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    background: var(--surface); cursor: pointer; min-height: 92px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flashcard .fc-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  .flashcard .fc-txt { font-size: 13px; line-height: 1.45; }
+  .fc-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+  .faq-item { border: 1px solid var(--border); border-radius: 9px; margin-bottom: 8px; background: var(--surface); }
+  .faq-item summary { padding: 9px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .faq-item div { padding: 0 11px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  textarea.notes {
+    width: 100%; height: 260px; resize: vertical; border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px; font-family: inherit; font-size: 12.5px; line-height: 1.5; background: var(--surface); color: var(--text);
+  }
+  .diag {
+    display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 8px 0;
+  }
+  .dnode {
+    width: 100%; border: 1px solid #c9dbfc; background: var(--accent-soft); color: var(--text);
+    border-radius: 8px; padding: 7px 10px; text-align: center; font-size: 11.5px; font-weight: 600;
+  }
+  .darrow { color: var(--muted); font-size: 13px; line-height: 1; }
+
+  /* Modal Reader */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 25, 45, 0.45);
+    display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-bg[hidden] { display: none; }
+  .modal {
+    width: min(820px, 100%); max-height: 86vh; background: var(--surface);
+    border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(10, 20, 40, 0.25);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .modal-head h3 { margin: 0; font-size: 15px; }
+  .modal-body { padding: 18px 22px; overflow-y: auto; font-size: 13.5px; line-height: 1.6; }
+  .modal-body h1, .modal-body h2, .modal-body h3 { margin-top: 1.1em; margin-bottom: .4em; color: #16305f; }
+  .modal-body pre { background: #f2f5fb; border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+  .modal-body code { background: #eef2fa; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .modal-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  .modal-body th, .modal-body td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  .modal-body th { background: var(--surface-2); }
+  .modal-body blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--bg); }
+  .highlight-chunk { background: #fff7cf; border-radius: 6px; padding: 2px 4px; }
+
+  @media (max-width: 1060px) {
+    body { overflow: auto; }
+    .workspace { grid-template-columns: 1fr; height: auto; }
+    .pane { max-height: 560px; }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">NL</div>
+      <div>
+        <h1>NotebookLM Local — Simulador PRF &amp; Multi-Concursos</h1>
+        <small>Análise profunda fundamentada nas fontes locais · Zero-build · 100% offline</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge">● Local &amp; Privado</span>
+      <a class="btn btn-sm" href="index.html">← Abrir Simulador PRF</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Sources -->
+    <section class="pane">
+      <div class="pane-head">
+        <h2>Fontes</h2>
+        <button class="btn btn-sm" id="toggle-all" type="button">Todas</button>
+      </div>
+      <div class="pane-body">
+        <div class="src-summary" id="src-summary">6 fontes selecionadas</div>
+        <div id="src-list"></div>
+        <div class="upload-box">
+          <label for="file-upload" style="cursor:pointer; display:block;">
+            <b>+ Adicionar fonte local</b><br>
+            Arquivos <code>.md</code> ou <code>.txt</code> (salvos neste navegador)
+          </label>
+          <input id="file-upload" type="file" accept=".md,.txt,.json" multiple>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center: Grounded Chat -->
+    <section class="pane">
+      <div class="pane-head">
+        <h2>Conversa fundamentada nas fontes</h2>
+        <button class="btn btn-sm" id="clear-chat" type="button">Limpar conversa</button>
+      </div>
+      <div class="chat-scroll" id="chat-scroll"></div>
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" type="text" placeholder="Pergunte sobre arquitetura, concursos, algoritmos, tools ou riscos..." autocomplete="off">
+        <button class="btn btn-primary" type="submit">Perguntar</button>
+      </form>
+    </section>
+
+    <!-- Right: Studio -->
+    <section class="pane">
+      <div class="pane-head">
+        <h2>Estúdio</h2>
+      </div>
+      <div class="tabs" id="studio-tabs">
+        <button class="tab active" data-tab="resumo" type="button">Resumo</button>
+        <button class="tab" data-tab="faq" type="button">FAQ</button>
+        <button class="tab" data-tab="cards" type="button">Flashcards</button>
+        <button class="tab" data-tab="mapa" type="button">Mapa</button>
+        <button class="tab" data-tab="notas" type="button">Notas</button>
+      </div>
+      <div class="pane-body" id="studio-body"></div>
+    </section>
+  </main>
+
+  <!-- Source Reader Modal -->
+  <div class="modal-bg" id="reader-bg" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="reader-title">Fonte</h3>
+        <button class="btn btn-sm" id="reader-close" type="button">Fechar</button>
+      </div>
+      <div class="modal-body" id="reader-body"></div>
+    </div>
+  </div>
+
+  <script src="docs/notebooklm/fontes.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var STORE_CHAT = 'prf-notebooklm-chat-v1';
+    var STORE_NOTES = 'prf-notebooklm-notes-v1';
+    var STORE_EXTRA = 'prf-notebooklm-extra-sources-v1';
+
+    var baseFontes = window.NOTEBOOKLM_FONTES || [];
+    var extraFontes = carregarJson(STORE_EXTRA, []);
+    var fontes = baseFontes.concat(extraFontes);
+    var selecionadas = {};
+    fontes.forEach(function (f) { selecionadas[f.id] = true; });
+
+    var chat = carregarJson(STORE_CHAT, []);
+    var studioTab = 'resumo';
+    var cardIdx = 0;
+    var cardFlip = false;
+
+    function carregarJson(k, def) {
+      try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; }
+    }
+    function salvarJson(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    /* ---------- Markdown Renderer (leve e seguro) ---------- */
+    function renderMd(md, highlightText) {
+      var lines = String(md).split('\n');
+      var html = '', inCode = false, inUl = false, inTable = false, tableHeadDone = false;
+      function closeLists() {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inTable) { html += '</tbody></table>'; inTable = false; tableHeadDone = false; }
+      }
+      function inline(t) {
+        var h = esc(t)
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return h;
+      }
+      for (var i = 0; i < lines.length; i++) {
+        var l = lines[i];
+        if (/^```/.test(l)) {
+          closeLists();
+          html += inCode ? '</pre>' : '<pre>';
+          inCode = !inCode;
+          continue;
+        }
+        if (inCode) { html += esc(l) + '\n'; continue; }
+        if (/^\s*\|.*\|\s*$/.test(l)) {
+          var cells = l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); });
+          if (cells.every(function (c) { return /^:?-+:?$/.test(c); })) { tableHeadDone = true; continue; }
+          if (!inTable) { closeLists(); html += '<table><thead><tr>' + cells.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>'; inTable = true; continue; }
+          html += '<tr>' + cells.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>';
+          continue;
+        } else if (inTable) { closeLists(); }
+        if (/^###\s+/.test(l)) { closeLists(); html += '<h3>' + inline(l.replace(/^###\s+/, '')) + '</h3>'; }
+        else if (/^##\s+/.test(l)) { closeLists(); html += '<h2>' + inline(l.replace(/^##\s+/, '')) + '</h2>'; }
+        else if (/^#\s+/.test(l)) { closeLists(); html += '<h1>' + inline(l.replace(/^#\s+/, '')) + '</h1>'; }
+        else if (/^[-*]\s+/.test(l)) {
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>';
+        } else if (/^\d+\.\s+/.test(l)) {
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += '<li>' + inline(l.replace(/^\d+\.\s+/, '')) + '</li>';
+        } else if (/^>\s+/.test(l)) {
+          closeLists(); html += '<blockquote>' + inline(l.replace(/^>\s+/, '')) + '</blockquote>';
+        } else if (!l.trim()) {
+          closeLists();
+        } else {
+          closeLists();
+          html += '<p>' + inline(l) + '</p>';
+        }
+      }
+      closeLists();
+      if (inCode) html += '</pre>';
+      if (highlightText) {
+        var safeH = esc(highlightText.slice(0, 60));
+        if (safeH.length > 8) html = html.replace(safeH, '<mark class="highlight-chunk">' + safeH + '</mark>');
+      }
+      return html;
+    }
+
+    /* ---------- Chunking & Busca Local Fundamentada (BM25 simplificado) ---------- */
+    function norm(s) {
+      return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    var STOP = {};
+    'a o e de da do das dos em no na nos nas para por com sem uma um uns umas que se os as ao aos pelo pela como mais sobre qual quais essa esse isso este esta sao foi ser tem ter muito'.split(' ').forEach(function (w) { STOP[w] = 1; });
+
+    function tokenize(s) {
+      return (norm(s).match(/[a-z0-9_]{2,}/g) || []).filter(function (w) { return !STOP[w]; });
+    }
+    function buildChunks() {
+      var chunks = [];
+      fontes.forEach(function (f) {
+        if (!selecionadas[f.id]) return;
+        var secs = f.conteudo.split(/(?=^##\s+)/m);
+        secs.forEach(function (sec, idx) {
+          var s = sec.trim();
+          if (s.length < 30) return;
+          var head = (s.match(/^##?\s+(.+)$/m) || [, f.titulo])[1].trim();
+          chunks.push({ fonteId: f.id, arquivo: f.arquivo, secao: head, idx: idx, texto: s, tokens: tokenize(s) });
+        });
+      });
+      return chunks;
+    }
+    function responderPergunta(pergunta) {
+      var chunks = buildChunks();
+      if (!chunks.length) {
+        return { texto: 'Nenhuma fonte está marcada no painel esquerdo. Selecione ao menos uma fonte para obter respostas fundamentadas.', cites: [] };
+      }
+      var qToks = tokenize(pergunta);
+      if (!qToks.length) return { texto: 'Tente perguntar com termos mais específicos (ex.: arquitetura, reuso, simulados, PF, PCMG, validar.js, riscos).', cites: [] };
+      var df = {};
+      chunks.forEach(function (c) {
+        var seen = {};
+        c.tokens.forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } });
+      });
+      var N = chunks.length;
+      var scored = chunks.map(function (c) {
+        var tf = {}, score = 0;
+        c.tokens.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; });
+        var headNorm = norm(c.secao);
+        qToks.forEach(function (qt) {
+          var freq = tf[qt] || 0;
+          if (freq) {
+            var idf = Math.log(1 + (N - (df[qt] || 0) + 0.5) / ((df[qt] || 0) + 0.5));
+            score += idf * ((freq * 2.2) / (freq + 1.2 * (0.25 + 0.75 * c.tokens.length / 180)));
+          }
+          if (headNorm.indexOf(qt) >= 0) score += 2.0;
+        });
+        return { c: c, score: score };
+      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+
+      if (!scored.length) {
+        return {
+          texto: 'Não encontrei menção direta a "' + pergunta + '" nas fontes selecionadas. Experimente marcar todas as fontes ou reformular com termos presentes nos documentos.',
+          cites: []
+        };
+      }
+      var top = scored.slice(0, 3);
+      var partes = top.map(function (x, i) {
+        var body = x.c.texto.replace(/^##?\s+.+\n?/, '').trim();
+        var trecho = body.split('\n').filter(function (l) { return l.trim(); }).slice(0, 6).join('\n');
+        return '<h4>[' + (i + 1) + '] ' + esc(x.c.secao) + '</h4>' + renderMd(trecho);
+      }).join('');
+      var cites = top.map(function (x, i) {
+        return { num: i + 1, fonteId: x.c.fonteId, label: '[' + (i + 1) + '] ' + x.c.arquivo + ' · ' + x.c.secao.slice(0, 28), secao: x.c.secao };
+      });
+      return { html: partes, cites: cites };
+    }
+
+    /* ---------- Render Sources ---------- */
+    function renderSources() {
+      var list = document.getElementById('src-list');
+      var selCount = fontes.filter(function (f) { return selecionadas[f.id]; }).length;
+      document.getElementById('src-summary').textContent = selCount + ' de ' + fontes.length + ' fontes ativas';
+      list.innerHTML = fontes.map(function (f) {
+        var kb = (f.bytes / 1024).toFixed(1).replace('.', ',') + ' KB';
+        return '<div class="src-item">' +
+          '<input type="checkbox" data-id="' + esc(f.id) + '" ' + (selecionadas[f.id] ? 'checked' : '') + '>' +
+          '<div class="src-meta" data-open="' + esc(f.id) + '">' +
+            '<div class="src-title">' + esc(f.titulo) + '</div>' +
+            '<div class="src-file">' + esc(f.arquivo) + ' · ' + kb + '</div>' +
+          '</div></div>';
+      }).join('');
+      list.querySelectorAll('input[type=checkbox]').forEach(function (chk) {
+        chk.onchange = function () { selecionadas[chk.dataset.id] = chk.checked; renderSources(); };
+      });
+      list.querySelectorAll('[data-open]').forEach(function (el) {
+        el.onclick = function () { abrirFonte(el.dataset.open); };
+      });
+    }
+
+    function abrirFonte(id, secaoDestaque) {
+      var f = fontes.filter(function (x) { return x.id === id; })[0];
+      if (!f) return;
+      document.getElementById('reader-title').textContent = f.titulo;
+      document.getElementById('reader-body').innerHTML = renderMd(f.conteudo, secaoDestaque || '');
+      document.getElementById('reader-bg').hidden = false;
+    }
+    document.getElementById('reader-close').onclick = function () { document.getElementById('reader-bg').hidden = true; };
+    document.getElementById('reader-bg').onclick = function (e) { if (e.target.id === 'reader-bg') e.target.hidden = true; };
+
+    document.getElementById('toggle-all').onclick = function () {
+      var todas = fontes.every(function (f) { return selecionadas[f.id]; });
+      fontes.forEach(function (f) { selecionadas[f.id] = !todas; });
+      renderSources();
+    };
+
+    document.getElementById('file-upload').onchange = function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      files.forEach(function (file) {
+        var r = new FileReader();
+        r.onload = function () {
+          var id = 'extra-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          var txt = String(r.result || '');
+          var f = { id: id, arquivo: file.name, titulo: file.name.replace(/\.(md|txt)$/i, ''), bytes: txt.length, conteudo: txt };
+          extraFontes.push(f);
+          fontes.push(f);
+          selecionadas[id] = true;
+          salvarJson(STORE_EXTRA, extraFontes);
+          renderSources();
+        };
+        r.readAsText(file, 'utf-8');
+      });
+      e.target.value = '';
+    };
+
+    /* ---------- Render Chat ---------- */
+    var SUGESTOES = [
+      'ANPD Dados e Regulação: quais as matérias?',
+      'Explique LGPD e ECA Digital na ANPD',
+      'O que cai em Economia e Regulação na ANPD?',
+      'Explique a arquitetura zero-build',
+      'Compare os 8 concursos e bancas',
+      'Como funciona o reuso.js?'
+    ];
+    function renderChat() {
+      var box = document.getElementById('chat-scroll');
+      var welcome = '<div class="welcome">' +
+        '<h3>Simulador PRF &amp; Multi-Concursos</h3>' +
+        '<p>Este <b>NotebookLM Local</b> indexa os 6 documentos locais (análise profunda do projeto + guia completo do concurso <b>ANPD 2026 — Dados e Regulação</b>). Faça perguntas livres e clique nas citações para abrir o trecho exato da fonte.</p>' +
+        '<div class="kpi-row">' +
+          '<div class="kpi"><b>7.763</b><small>questões únicas</small></div>' +
+          '<div class="kpi"><b>8</b><small>concursos ativos</small></div>' +
+          '<div class="kpi"><b>464</b><small>tópicos de estudo</small></div>' +
+          '<div class="kpi"><b>160</b><small>simulados fixos</small></div>' +
+        '</div>' +
+        '<div class="chips">' + SUGESTOES.map(function (s) {
+          return '<button type="button" class="chip" data-q="' + esc(s) + '">' + esc(s) + '</button>';
+        }).join('') + '</div></div>';
+      var msgs = chat.map(function (m) {
+        if (m.role === 'user') return '<div class="msg msg-user">' + esc(m.texto) + '</div>';
+        var cites = (m.cites || []).map(function (c) {
+          return '<button type="button" class="cite" data-fid="' + esc(c.fonteId) + '" data-sec="' + esc(c.secao) + '">' + esc(c.label) + '</button>';
+        }).join('');
+        return '<div class="msg msg-ai">' + (m.html || '<p>' + esc(m.texto) + '</p>') + (cites ? '<div class="cite-row">' + cites + '</div>' : '') + '</div>';
+      }).join('');
+      box.innerHTML = welcome + msgs;
+      box.querySelectorAll('.chip').forEach(function (b) {
+        b.onclick = function () { enviar(b.dataset.q); };
+      });
+      box.querySelectorAll('.cite').forEach(function (b) {
+        b.onclick = function () { abrirFonte(b.dataset.fid, b.dataset.sec); };
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+    function enviar(texto) {
+      var q = String(texto || '').trim();
+      if (!q) return;
+      chat.push({ role: 'user', texto: q });
+      var resp = responderPergunta(q);
+      chat.push({ role: 'ai', html: resp.html, texto: resp.texto, cites: resp.cites });
+      if (chat.length > 40) chat = chat.slice(-40);
+      salvarJson(STORE_CHAT, chat);
+      renderChat();
+    }
+    document.getElementById('chat-form').onsubmit = function (e) {
+      e.preventDefault();
+      var inp = document.getElementById('chat-input');
+      enviar(inp.value);
+      inp.value = '';
+    };
+    document.getElementById('clear-chat').onclick = function () {
+      chat = [];
+      salvarJson(STORE_CHAT, chat);
+      renderChat();
+    };
+
+    /* ---------- Studio Panel ---------- */
+    var FAQS = [
+      ['Por que o projeto usa scripts JS em vez de JSON com fetch()?', 'Para funcionar de forma 100% estática e zero-build (inclusive via file:// ou servidor simples), cada arquivo de data/ anexa diretamente em window.QUESTOES e window.ESTUDO, evitando bloqueios de CORS.'],
+      ['O progresso de um concurso mistura com outro?', 'Não. Cada página HTML define uma chave isolada no localStorage (ex.: prf-simulador-v1, pcmg-simulador-v1), mantendo rodadas, simulados e portfólio de erros totalmente separados.'],
+      ['Como evitar repetir questões nos simulados?', 'tools/gerar-simulados.js usa o PRNG determinístico Mulberry32 e uma fila em rodízio por disciplina e gabarito, garantindo equilíbrio 50% C / 50% E na CEBRASPE e cobertura completa antes de repetir qualquer item.'],
+      ['Qual ferramenta evita que a alternativa correta seja sempre a mais longa?', 'tools/checar.js bloqueia arquivos onde a correta é a mais longa (ou curta) em mais de 30% das questões, e tools/vies.js permite medir e corrigir esse viés em lotes.'],
+      ['Quais concursos ainda dependem 100% de reaproveitamento?', 'TRT-1 RJ (1.909 questões) e TRF-2 RJ/ES (1.642 questões) hoje têm 0 questões nativas próprias, reutilizando os pools pcmg, pcerj, prfadm, judicial e rio.']
+    ];
+    var CARDS = [
+      ['Quantas questões únicas nativas existem no projeto?', '7.763 questões únicas (4.479 Certo/Errado + 3.284 Múltipla Escolha) em 111 arquivos.'],
+      ['Qual o papel do arquivo js/reuso.js?', 'Clonar em runtime questões e entradas de estudo de outros concursos do mesmo formato, prefixando o ID com <CONCURSO>_ para evitar colisões.'],
+      ['O que acontece ao finalizar um Simulado ou Prova completa?', 'Toda questão errada ou deixada em branco é adicionada ao Portfólio de Erros (db.port), agrupada por Disciplina → Tópico com material de estudo embutido.'],
+      ['Qual métrica tools/checar.js usa contra duplicatas?', 'Similaridade de Jaccard sobre tokens de ≥ 4 caracteres (enunciado + alternativa correta). Pares acima de 0,7 são bloqueados.'],
+      ['Quantas entradas únicas de estudo existem em window.ESTUDO?', '464 entradas distribuídas em 16 arquivos, cada uma com resumo, pontos-chave, macetes, dicas e pegadinhas.']
+    ];
+
+    var AUDIO_SCRIPT = 'Resumo executivo do projeto Simulador PRF e Multi-Concursos. ' +
+      'A plataforma começou como um simulador Certo ou Errado da PRF no estilo CEBRASPE e evoluiu para um ecossistema zero-build com oito concursos ativos: PRF, PF, ABIN, PRF Administrativo, PCMG, PCERJ, TRT 1 e TRF 2. ' +
+      'No total, o repositório reúne 7.763 questões únicas nativas, 464 tópicos de estudo estruturados e 160 simulados fixos gerados de forma determinística com o algoritmo Mulberry 32. ' +
+      'O grande destaque de engenharia é o reaproveitamento inteligente em js/reuso.js, que compartilha questões do mesmo formato sem duplicar arquivos e mantém o progresso isolado por concurso no localStorage. ' +
+      'Entre os próximos passos recomendados estão backup em JSON do localStorage, questões nativas para FCC e Instituto AOCP, testes automatizados de interface e suporte offline como PWA.';
+
+    function renderStudio() {
+      var body = document.getElementById('studio-body');
+      document.querySelectorAll('#studio-tabs .tab').forEach(function (t) {
+        t.classList.toggle('active', t.dataset.tab === studioTab);
+      });
+      if (studioTab === 'resumo') {
+        body.innerHTML =
+          '<div class="audio-box">' +
+            '<h4>🎙️ Resumo em Áudio (TTS local)</h4>' +
+            '<p>Ouça um panorama completo do projeto gerado localmente pela síntese de voz do navegador (pt-BR).</p>' +
+            '<div class="audio-controls">' +
+              '<button class="audio-btn" id="aud-play" type="button">▶ Ouvir</button>' +
+              '<button class="audio-btn" id="aud-stop" type="button">■ Parar</button>' +
+              '<span class="audio-status" id="aud-status">Pronto</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="studio-card"><h4>Visão Geral</h4><p>Aplicação web estática <b>zero-build</b> (HTML, CSS e JS puros) com <b>8 concursos</b>, <b>7.763 questões únicas</b>, <b>464 entradas de estudo</b> e <b>160 simulados fixos</b>.</p></div>' +
+          '<div class="studio-card"><h4>Pontos Fortes</h4><ul><li>Validação automatizada de banco, estudo, viés e duplicatas (Jaccard).</li><li>Reaproveitamento entre concursos sem misturar progresso.</li><li>Portfólio automático de erros + gráficos SVG nativos.</li></ul></div>' +
+          '<div class="studio-card"><h4>Principais Riscos</h4><ul><li>Progresso apenas em <code>localStorage</code> (sem exportação JSON).</li><li><code>trt</code> e <code>trf</code> sem questões nativas FCC/AOCP.</li><li><code>index.html</code> acumulado como página e template.</li></ul></div>';
+        var st = document.getElementById('aud-status');
+        document.getElementById('aud-play').onclick = function () {
+          if (!('speechSynthesis' in window)) { st.textContent = 'Indisponível'; return; }
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(AUDIO_SCRIPT);
+          u.lang = 'pt-BR'; u.rate = 1.05;
+          u.onstart = function () { st.textContent = 'Reproduzindo...'; };
+          u.onend = function () { st.textContent = 'Concluído'; };
+          u.onerror = function () { st.textContent = 'Erro de áudio'; };
+          window.speechSynthesis.speak(u);
+        };
+        document.getElementById('aud-stop').onclick = function () {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          st.textContent = 'Parado';
+        };
+      } else if (studioTab === 'faq') {
+        body.innerHTML = FAQS.map(function (f) {
+          return '<details class="faq-item"><summary>' + esc(f[0]) + '</summary><div>' + esc(f[1]) + '</div></details>';
+        }).join('');
+      } else if (studioTab === 'cards') {
+        var c = CARDS[cardIdx];
+        body.innerHTML = '<div class="flashcard" id="fc">' +
+          '<div class="fc-lbl">' + (cardFlip ? 'Resposta (clique para voltar)' : 'Pergunta (clique para virar)') + '</div>' +
+          '<div class="fc-txt">' + esc(cardFlip ? c[1] : c[0]) + '</div></div>' +
+          '<div class="fc-nav"><button class="btn btn-sm" id="fc-prev" type="button">← Anterior</button>' +
+          '<span>' + (cardIdx + 1) + ' / ' + CARDS.length + '</span>' +
+          '<button class="btn btn-sm" id="fc-next" type="button">Próximo →</button></div>';
+        document.getElementById('fc').onclick = function () { cardFlip = !cardFlip; renderStudio(); };
+        document.getElementById('fc-prev').onclick = function () { cardIdx = (cardIdx - 1 + CARDS.length) % CARDS.length; cardFlip = false; renderStudio(); };
+        document.getElementById('fc-next').onclick = function () { cardIdx = (cardIdx + 1) % CARDS.length; cardFlip = false; renderStudio(); };
+      } else if (studioTab === 'mapa') {
+        body.innerHTML = '<div class="studio-card"><h4>Fluxo Arquitetural</h4><div class="diag">' +
+          '<div class="dnode">tools/definir-concursos.js</div><div class="darrow">↓</div>' +
+          '<div class="dnode">data/concursos/&lt;id&gt;-estrutura.json</div><div class="darrow">↓</div>' +
+          '<div class="dnode">tools/gerar-pagina-concurso.js + index.html</div><div class="darrow">↓</div>' +
+          '<div class="dnode">8 páginas HTML (&lt;id&gt;.html)</div><div class="darrow">↓</div>' +
+          '<div class="dnode">data/**/*.js (7.763 questões + 464 estudos)</div><div class="darrow">↓</div>' +
+          '<div class="dnode">js/reuso.js (clona por formato)</div><div class="darrow">↓</div>' +
+          '<div class="dnode">js/app.js (SPA · 7 views · localStorage isolado)</div>' +
+          '</div></div>';
+      } else if (studioTab === 'notas') {
+        var salvo = localStorage.getItem(STORE_NOTES) || '';
+        body.innerHTML = '<p class="src-summary">Anote insights, tarefas e ideias de evolução (salvo automaticamente neste navegador).</p>' +
+          '<textarea class="notes" id="notes-ta" placeholder="Escreva suas notas aqui...">' + esc(salvo) + '</textarea>';
+        document.getElementById('notes-ta').oninput = function (e) {
+          try { localStorage.setItem(STORE_NOTES, e.target.value); } catch (err) {}
+        };
+      }
+    }
+    document.querySelectorAll('#studio-tabs .tab').forEach(function (t) {
+      t.onclick = function () { studioTab = t.dataset.tab; renderStudio(); };
+    });
+
+    renderSources();
+    renderChat();
+    renderStudio();
+  })();
+  </script>
+</body>
+</html>

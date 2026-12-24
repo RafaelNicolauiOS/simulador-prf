@@ -234,7 +234,7 @@
         <button class="btn btn-sm" id="toggle-all" type="button">Todas</button>
       </div>
       <div class="pane-body">
-        <div class="src-summary" id="src-summary">6 fontes selecionadas</div>
+        <div class="src-summary" id="src-summary">7 fontes selecionadas</div>
         <div id="src-list"></div>
         <div class="upload-box">
           <label for="file-upload" style="cursor:pointer; display:block;">
@@ -504,18 +504,18 @@
 
     /* ---------- Render Chat ---------- */
     var SUGESTOES = [
+      'GCM Angra: quais as matérias e pesos?',
+      'GCM Angra: o que mudou nas retificações?',
       'ANPD Dados e Regulação: quais as matérias?',
       'Explique LGPD e ECA Digital na ANPD',
-      'O que cai em Economia e Regulação na ANPD?',
       'Explique a arquitetura zero-build',
-      'Compare os 8 concursos e bancas',
-      'Como funciona o reuso.js?'
+      'Compare os concursos e bancas'
     ];
     function renderChat() {
       var box = document.getElementById('chat-scroll');
       var welcome = '<div class="welcome">' +
         '<h3>Simulador PRF &amp; Multi-Concursos</h3>' +
-        '<p>Este <b>NotebookLM Local</b> indexa os 6 documentos locais (análise profunda do projeto + guia completo do concurso <b>ANPD 2026 — Dados e Regulação</b>). Faça perguntas livres e clique nas citações para abrir o trecho exato da fonte.</p>' +
+        '<p>Este <b>NotebookLM Local</b> indexa os 7 documentos locais (análise profunda do projeto + <b>ANPD 2026 — Dados e Regulação</b> + <b>GCM Angra dos Reis 2026</b>). Faça perguntas livres e clique nas citações para abrir o trecho exato da fonte.</p>' +
         '<div class="kpi-row">' +
           '<div class="kpi"><b>7.763</b><small>questões únicas</small></div>' +
           '<div class="kpi"><b>8</b><small>concursos ativos</small></div>' +

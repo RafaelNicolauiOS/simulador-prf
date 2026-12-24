@@ -3,8 +3,12 @@
  * situacao: preparo | previsto | vigente | sem. "prova" é estimativa nossa enquanto não houver edital.
  * A ordem da lista é a da tela: do concurso mais próximo ao mais distante. */
 window.AGENDA = {
-  atualizado: '2026-12-23',
+  atualizado: '2026-12-24',
   itens: [
+    { id: 'gcmangra', sigla: 'GCM Angra', cargo: 'Guarda Civil Municipal de Angra dos Reis (RJ)', situacao: 'preparo', rotulo: 'Edital aberto',
+      edital: 'Edital nº 01/2026 + Retificações nº 01 e nº 02', prova: '31/01/2027 (tarde, 13h–18h, 5h, Angra dos Reis/RJ)', vagas: '200 imediatas + 250 CR (nível médio + CNH AB)', banca: 'IDIB (múltipla escolha A–E + redação)',
+      resumo: 'Inscrições prorrogadas até 05/01/2027 (boleto até 06/01/2027, R$ 133,00). Jornada retificada para 35h/semana. Inicial R$ 3.872,27 + 30% periculosidade. Local de prova sai em 22/01/2027.', falta: 'Pagar boleto até o vencimento (05/01/2027) e focar em Conhecimentos Específicos (50% da nota) + Adm/Const (25%).',
+      fontes: [['IDIB', 'https://www.idib.org.br/'], ['Prefeitura de Angra dos Reis', 'https://www.angra.rj.gov.br/']] },
     { id: 'anpd', sigla: 'ANPD', cargo: 'Especialista em Regulação (Dados e Regulação)', situacao: 'preparo', rotulo: 'Edital aberto',
       edital: 'Publicado em 21/12/2026 (Edital nº 1/2026)', prova: '18/04/2027 (tarde, 5h, nas 27 capitais)', vagas: '10 em Dados e Regulação (50 no total + CR até 286)', banca: 'Cebraspe (Certo/Errado + discursiva)',
       resumo: 'Primeiro concurso público da história da ANPD, com remuneração inicial de R$ 17.726,42 e lotação em Brasília/DF. Inscrições de 28/12/2026 a 25/01/2027 (R$ 160,00).', falta: 'Inscrever-se até 25/01/2027 e focar em LGPD, ECA Digital, Economia, Regulação, Estatística e ML/IA.',

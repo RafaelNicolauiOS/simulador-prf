@@ -889,6 +889,8 @@
   /* ---------- Identidade do concurso ---------- */
   function aplicarIdentidade() {
     document.querySelectorAll('.concursos a').forEach(function (a) { a.classList.toggle('ativo', a.dataset.c === CFG.id); });
+    var nt = $('#nav-taf');
+    if (nt && (window.TAF || (window.ESTRUTURA && window.ESTRUTURA.taf))) nt.hidden = false;
     var T = CFG.textos;
     if (!T) return;
     document.title = T.titulo || document.title;
@@ -906,8 +908,6 @@
         clearInterval(tick); S = null; fecharCiclos(); renderEdital(); mostrar('edital');
       });
     }
-    var nt = $('#nav-taf');
-    if (nt && (window.TAF || (window.ESTRUTURA && window.ESTRUTURA.taf))) nt.hidden = false;
   }
   /* ---------- TAF e Checklist (window.TAF ou window.ESTRUTURA.taf) ---------- */
   function renderTaf() {

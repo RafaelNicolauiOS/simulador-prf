@@ -178,6 +178,79 @@
    "para": "Informática Básica"
   }
  ],
+ "taf": {
+  "titulo": "TAF — PCERJ (Investigador Policial)",
+  "resumo": "Caráter eliminatório (Apto ou Inapto), com apenas uma tentativa oficial por exercício e sem compensação entre testes (Edital PCERJ nº 2/2021 — FGV). Não exige barra fixa nem natação.",
+  "regras": [
+   "Apenas 1 tentativa oficial por exercício — treine margem de segurança acima do índice mínimo.",
+   "É necessário atingir o mínimo em TODOS os 4 testes (sem compensação).",
+   "Não exige barra fixa nem natação para o cargo de Investigador."
+  ],
+  "exercicios": [
+   {
+    "id": "flexao",
+    "nome": "Flexão de braços no solo (1 min)",
+    "tipoM": "Apoio 4 pontos",
+    "tipoF": "Apoio 6 pontos (joelhos)",
+    "indiceM": "Mín. 30 repetições",
+    "indiceF": "Mín. 20 repetições",
+    "placeholderM": "Ex.: 34 reps",
+    "placeholderF": "Ex.: 24 reps",
+    "regras": "Execução contínua em até 1 minuto. Homens em 4 apoios; mulheres em 6 apoios (joelhos no solo)."
+   },
+   {
+    "id": "abdominal",
+    "nome": "Flexão abdominal (1 min)",
+    "tipoM": "Resistência local",
+    "tipoF": "Resistência local",
+    "indiceM": "Mín. 30 repetições",
+    "indiceF": "Mín. 25 repetições",
+    "placeholderM": "Ex.: 35 reps",
+    "placeholderF": "Ex.: 28 reps",
+    "regras": "Executar o maior número de repetições válidas em até 1 minuto."
+   },
+   {
+    "id": "c100",
+    "nome": "Corrida de velocidade — 100 m",
+    "tipoM": "Velocidade",
+    "tipoF": "Velocidade",
+    "indiceM": "Máx. 20 segundos",
+    "indiceF": "Máx. 22 segundos",
+    "placeholderM": "Ex.: 17,5 s",
+    "placeholderF": "Ex.: 19,8 s",
+    "regras": "Percorrer 100 m em pista demarcada dentro do tempo máximo."
+   },
+   {
+    "id": "c12",
+    "nome": "Corrida de resistência — 12 min",
+    "tipoM": "Resistência aeróbica",
+    "tipoF": "Resistência aeróbica",
+    "indiceM": "Mín. 2.400 metros",
+    "indiceF": "Mín. 2.000 metros",
+    "placeholderM": "Ex.: 2.500 m",
+    "placeholderF": "Ex.: 2.100 m",
+    "regras": "Percorrer a distância mínima no tempo limite de 12 minutos."
+   }
+  ],
+  "checklist": [
+   {
+    "id": "atestado",
+    "texto": "Atestado médico específico de aptidão física conforme edital de convocação."
+   },
+   {
+    "id": "doc",
+    "texto": "Documento oficial de identidade original com foto."
+   },
+   {
+    "id": "roupa",
+    "texto": "Roupa esportiva leve e tênis de corrida em bom estado."
+   },
+   {
+    "id": "chegada",
+    "texto": "Chegar com antecedência ao local e horário convocados (sem atrasos)."
+   }
+  ]
+ },
  "fontes": [
   "https://conhecimento.fgv.br/sites/default/files/concursos/edital_2_investigador_policial.pdf",
   "https://conhecimento.fgv.br/concursos/pcrj21/02"

@@ -231,6 +231,84 @@
    "topicos": "^(6|8) "
   }
  ],
+ "taf": {
+  "titulo": "TAF — Polícia Federal (Agente)",
+  "resumo": "Caráter eliminatório, com intervalo mínimo de 5 minutos entre os testes (Edital nº 1/2025 — Cebraspe). É obrigatório atingir o índice mínimo em TODOS os quatro testes, sem compensação.",
+  "regras": [
+   "Sem compensação entre provas: reprovar em qualquer um dos 4 testes elimina o candidato.",
+   "Atestado médico específico emitido no máximo 15 dias antes da data do TAF.",
+   "Barra, impulsão e natação admitem até 2 tentativas (vale a melhor); corrida de 12 min é tentativa única.",
+   "Natação exige sunga (masc.) ou maiô de peça única (fem.)."
+  ],
+  "exercicios": [
+   {
+    "id": "barra",
+    "nome": "Barra fixa",
+    "tipoM": "Dinâmico (até 2 tent.)",
+    "tipoF": "Suspensão (até 2 tent.)",
+    "indiceM": "Mín. 5 flexões completas",
+    "indiceF": "Mín. 15 segundos",
+    "placeholderM": "Ex.: 5 reps",
+    "placeholderF": "Ex.: 18 s",
+    "regras": "Pegada livre. Masc.: cotovelos estendidos no início e queixo acima da barra, sem balanço/kipping. Fem.: manter sustentação com o queixo acima/na linha da barra."
+   },
+   {
+    "id": "impulsao",
+    "nome": "Impulsão horizontal",
+    "tipoM": "Salto parado (até 2 tent.)",
+    "tipoF": "Salto parado (até 2 tent.)",
+    "indiceM": "Mín. 2,05 metros",
+    "indiceF": "Mín. 1,56 metro",
+    "placeholderM": "Ex.: 2,12 m",
+    "placeholderF": "Ex.: 1,62 m",
+    "regras": "Salto à frente com os dois pés simultaneamente, partindo de posição estática sem pisar na linha."
+   },
+   {
+    "id": "natacao",
+    "nome": "Natação — 50 metros",
+    "tipoM": "Livre (até 2 tent.)",
+    "tipoF": "Livre (até 2 tent.)",
+    "indiceM": "Máx. 56 segundos",
+    "indiceF": "Máx. 64 segundos (1:04)",
+    "placeholderM": "Ex.: 52 s",
+    "placeholderF": "Ex.: 1:00",
+    "regras": "Nado livre com saída da borda. Pode tocar a parede e virar; proibido parar, apoiar na raia ou no fundo."
+   },
+   {
+    "id": "c12",
+    "nome": "Corrida de 12 minutos",
+    "tipoM": "Resistência (tent. única)",
+    "tipoF": "Resistência (tent. única)",
+    "indiceM": "Mín. 2.300 metros",
+    "indiceF": "Mín. 1.800 metros",
+    "placeholderM": "Ex.: 2.400 m",
+    "placeholderF": "Ex.: 1.950 m",
+    "regras": "Pode correr, caminhar ou alternar ritmos, permanecendo sempre dentro da pista demarcada."
+   }
+  ],
+  "checklist": [
+   {
+    "id": "atestado",
+    "texto": "Atestado médico específico emitido há no máximo 15 dias antes do TAF."
+   },
+   {
+    "id": "doc",
+    "texto": "Documento oficial de identidade original com foto."
+   },
+   {
+    "id": "traje",
+    "texto": "Traje obrigatório de natação (sunga masc. / maiô peça única fem.), touca e chinelo."
+   },
+   {
+    "id": "roupa",
+    "texto": "Roupa esportiva e tênis adequados para barra, impulsão e corrida."
+   },
+   {
+    "id": "descanso",
+    "texto": "Planejar aquecimento e hidratação; lembrar dos 5 min de intervalo entre testes."
+   }
+  ]
+ },
  "fontes": [
   "https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/Ed_1_PF_25_Abertura.html"
  ],

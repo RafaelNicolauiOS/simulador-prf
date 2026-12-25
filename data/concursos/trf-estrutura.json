@@ -272,6 +272,67 @@
    "topicos": "^[24] "
   }
  ],
+ "taf": {
+  "titulo": "TAF — TRF-2 RJ/ES (Agente da Polícia Judicial)",
+  "resumo": "Caráter eliminatório (Apto ou Inapto), composto por 3 testes obrigatórios (Edital nº 1/2024 — Instituto AOCP).",
+  "regras": [
+   "É necessário atingir aptidão em todos os 3 exercícios.",
+   "Conferir no edital de convocação a quantidade mínima de repetições/tempo da barra fixa vigente."
+  ],
+  "exercicios": [
+   {
+    "id": "barra",
+    "nome": "Barra fixa",
+    "tipoM": "Dinâmico",
+    "tipoF": "Estático",
+    "indiceM": "Flexão dinâmica na barra fixa",
+    "indiceF": "Sustentação estática na barra",
+    "placeholderM": "Ex.: 5 reps",
+    "placeholderF": "Ex.: 15 s",
+    "regras": "Execução conforme parâmetros técnicos do Edital nº 1/2024 do Instituto AOCP."
+   },
+   {
+    "id": "abdominal",
+    "nome": "Teste abdominal",
+    "tipoM": "Resistência local",
+    "tipoF": "Resistência local",
+    "indiceM": "Mín. 38 repetições",
+    "indiceF": "Mín. 29 repetições",
+    "placeholderM": "Ex.: 40 reps",
+    "placeholderF": "Ex.: 31 reps",
+    "regras": "Executar o número mínimo de repetições válidas dentro do tempo previsto no edital."
+   },
+   {
+    "id": "c12",
+    "nome": "Corrida de 12 minutos",
+    "tipoM": "Resistência aeróbica",
+    "tipoF": "Resistência aeróbica",
+    "indiceM": "Mín. 2.400 metros",
+    "indiceF": "Mín. 2.000 metros",
+    "placeholderM": "Ex.: 2.480 m",
+    "placeholderF": "Ex.: 2.080 m",
+    "regras": "Percorrer a distância mínima dentro do tempo limite de 12 minutos na pista demarcada."
+   }
+  ],
+  "checklist": [
+   {
+    "id": "atestado",
+    "texto": "Atestado médico específico de aptidão física dentro da validade do edital."
+   },
+   {
+    "id": "doc",
+    "texto": "Documento oficial de identidade original com foto."
+   },
+   {
+    "id": "roupa",
+    "texto": "Roupa esportiva e tênis adequados para barra, abdominal e corrida."
+   },
+   {
+    "id": "convocacao",
+    "texto": "Conferir local, horário e índice exato da barra fixa no edital de convocação."
+   }
+  ]
+ },
  "fontes": [
   "https://www.trf2.jus.br/trf2/consultas-e-servicos/concurso-de-servidores-2024",
   "https://static.trf2.jus.br/nas-internet/documento/transparencia/gestao-de-pessoas/concursos-e-estagios/concurso-2024/edital-de-concurso-publico-n-1-2024.pdf",

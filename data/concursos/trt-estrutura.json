@@ -211,6 +211,68 @@
    "nota": "Não cai para Agente da Polícia Judicial. No edital de 2025 do TRT-1, a matéria é cobrada em outros cargos."
   }
  ],
+ "taf": {
+  "titulo": "TAF — TRT-1 RJ (Agente da Polícia Judicial)",
+  "resumo": "Caráter eliminatório (Apto ou Inapto), com índices variáveis conforme sexo e faixa etária (Edital nº 01/2025 — FCC). Não exige barra fixa nem natação.",
+  "regras": [
+   "Os índices do abdominal e da corrida de 12 min variam conforme a faixa etária na data da prova.",
+   "A banca FCC adota flexão de braços em apoio no solo no lugar da barra fixa.",
+   "Confira sempre a tabela exata da sua faixa etária no Anexo do Edital nº 01/2025 do TRT-1."
+  ],
+  "exercicios": [
+   {
+    "id": "flexao",
+    "nome": "Flexão de braços (apoio no solo)",
+    "tipoM": "Apoio estendido",
+    "tipoF": "Apoio com joelhos",
+    "indiceM": "Conforme faixa etária (apoio no solo)",
+    "indiceF": "Conforme faixa etária (apoio c/ joelhos)",
+    "placeholderM": "Ex.: 22 reps",
+    "placeholderF": "Ex.: 16 reps",
+    "regras": "Executar conforme padrão técnico do Anexo do edital da FCC, respeitando sua faixa etária."
+   },
+   {
+    "id": "abdominal",
+    "nome": "Teste abdominal (1 min)",
+    "tipoM": "Por faixa etária",
+    "tipoF": "Por faixa etária",
+    "indiceM": "20–29a: 20 · 30–39a: 16 · 40–49a: 13",
+    "indiceF": "20–29a: 15 · 30–39a: 12 · 40–49a: 9",
+    "placeholderM": "Ex.: 22 reps",
+    "placeholderF": "Ex.: 16 reps",
+    "regras": "Demais faixas: 18–19a (23 M / 19 F); 50–59a (11 M / 3 F); 60+ (7 M / 2 F)."
+   },
+   {
+    "id": "c12",
+    "nome": "Corrida de 12 minutos",
+    "tipoM": "Por faixa etária",
+    "tipoF": "Por faixa etária",
+    "indiceM": "Metragem mínima conforme faixa etária",
+    "indiceF": "Metragem mínima conforme faixa etária",
+    "placeholderM": "Ex.: 2.200 m",
+    "placeholderF": "Ex.: 1.850 m",
+    "regras": "Pode correr ou caminhar durante os 12 minutos dentro da pista demarcada. Confirme a tabela da sua idade no edital."
+   }
+  ],
+  "checklist": [
+   {
+    "id": "atestado",
+    "texto": "Atestado médico específico de aptidão física dentro do prazo do edital."
+   },
+   {
+    "id": "doc",
+    "texto": "Documento oficial de identidade original com foto."
+   },
+   {
+    "id": "tabela",
+    "texto": "Confirmar índices exatos da minha faixa etária no Anexo do Edital nº 01/2025."
+   },
+   {
+    "id": "roupa",
+    "texto": "Roupa esportiva e tênis adequados para execução dos 3 testes."
+   }
+  ]
+ },
  "fontes": [
   "https://www.concursosfcc.com.br/concursos/trt1r124/index.html",
   "https://www.concursosfcc.com.br/concursos/trt1r124/trt1r124_edital_de_abertura_2025_final.pdf",

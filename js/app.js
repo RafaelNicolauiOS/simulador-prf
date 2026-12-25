@@ -907,11 +907,11 @@
       });
     }
     var nt = $('#nav-taf');
-    if (nt && window.ESTRUTURA && window.ESTRUTURA.taf) nt.hidden = false;
+    if (nt && (window.TAF || (window.ESTRUTURA && window.ESTRUTURA.taf))) nt.hidden = false;
   }
-  /* ---------- TAF e Checklist (window.ESTRUTURA.taf) ---------- */
+  /* ---------- TAF e Checklist (window.TAF ou window.ESTRUTURA.taf) ---------- */
   function renderTaf() {
-    var T = window.ESTRUTURA && window.ESTRUTURA.taf;
+    var T = window.TAF || (window.ESTRUTURA && window.ESTRUTURA.taf);
     var box = $('#taf-conteudo');
     if (!T || !box) return;
     db.taf = db.taf || { sexo: 'M', ex: {}, check: {} };

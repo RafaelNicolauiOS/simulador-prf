@@ -117,8 +117,8 @@
     return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
   }
   function mostrar(view) {
-    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital', 'agenda'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
-    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital', 'agenda'].indexOf(view) < 0 && a.dataset.view === 'home')); });
+    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital', 'agenda', 'taf'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital', 'agenda', 'taf'].indexOf(view) < 0 && a.dataset.view === 'home')); });
     window.scrollTo(0, 0);
   }
 
@@ -839,6 +839,7 @@
       if (v === 'portfolio') abrirPortfolio();
       else if (v === 'evolucao') abrirEvolucao();
       else if (v === 'edital') { renderEdital(); mostrar('edital'); }
+      else if (v === 'taf') { renderTaf(); mostrar('taf'); }
       else if (v === 'agenda') { renderAgenda(); mostrar('agenda'); }
       else { montarStats(); aplicarModo(); mostrar('home'); }
     });
@@ -905,6 +906,89 @@
         clearInterval(tick); S = null; fecharCiclos(); renderEdital(); mostrar('edital');
       });
     }
+    var nt = $('#nav-taf');
+    if (nt && window.ESTRUTURA && window.ESTRUTURA.taf) nt.hidden = false;
+  }
+  /* ---------- TAF e Checklist (window.ESTRUTURA.taf) ---------- */
+  function renderTaf() {
+    var T = window.ESTRUTURA && window.ESTRUTURA.taf;
+    var box = $('#taf-conteudo');
+    if (!T || !box) return;
+    db.taf = db.taf || { sexo: 'M', ex: {}, check: {} };
+    var st = db.taf;
+    st.ex = st.ex || {}; st.check = st.check || {};
+    var sexo = st.sexo === 'F' ? 'F' : 'M';
+    var totItens = T.exercicios.length + T.checklist.length;
+    var feitosEx = T.exercicios.filter(function (x) { return st.ex[x.id] && st.ex[x.id].ok; }).length;
+    var feitosCk = T.checklist.filter(function (x) { return !!st.check[x.id]; }).length;
+    var pct = totItens ? Math.round((feitosEx + feitosCk) / totItens * 100) : 0;
+
+    box.innerHTML =
+      '<div class="hero"><h1>' + esc(T.titulo) + '</h1><p>' + esc(T.resumo) + '</p></div>' +
+      '<div class="card">' +
+        '<div class="taf-topo">' +
+          '<div class="taf-seg" role="group" aria-label="Categoria do índice">' +
+            '<button type="button" data-sexo="M" class="' + (sexo === 'M' ? 'ativo' : '') + '">Masculino</button>' +
+            '<button type="button" data-sexo="F" class="' + (sexo === 'F' ? 'ativo' : '') + '">Feminino</button>' +
+          '</div>' +
+          '<button type="button" class="link-btn" id="taf-reset" style="margin:0">Zerar checklist</button>' +
+        '</div>' +
+        '<div class="taf-prog">' +
+          '<div class="taf-prog-head"><span><b>Progresso geral:</b> ' + (feitosEx + feitosCk) + ' de ' + totItens + ' itens confirmados</span><span><b>' + pct + '%</b></span></div>' +
+          '<div class="tbar-track"><div class="tbar-fill" style="width:' + pct + '%"></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<h2 class="section-title">Exercícios e índices mínimos (' + (sexo === 'M' ? 'Masculino' : 'Feminino') + ')</h2>' +
+      '<div class="taf-grid">' + T.exercicios.map(function (x) {
+        var cur = st.ex[x.id] || {};
+        var ok = !!cur.ok;
+        var ind = sexo === 'M' ? x.indiceM : x.indiceF;
+        var tipo = sexo === 'M' ? x.tipoM : x.tipoF;
+        var ph = sexo === 'M' ? x.placeholderM : x.placeholderF;
+        return '<article class="card taf-card' + (ok ? ' ok' : '') + '">' +
+          '<div class="taf-card-head"><h3>' + esc(x.nome) + '</h3><span class="tag">' + esc(tipo) + '</span></div>' +
+          '<div class="taf-indice">' + esc(ind) + '</div>' +
+          '<p class="taf-regras">' + esc(x.regras) + '</p>' +
+          '<div class="taf-marca-row">' +
+            '<label class="taf-check"><input type="checkbox" data-ex="' + esc(x.id) + '"' + (ok ? ' checked' : '') + '><span>' + (ok ? 'Índice batido!' : 'Confirmar treino') + '</span></label>' +
+            '<input type="text" class="taf-marca" data-marca="' + esc(x.id) + '" placeholder="' + esc(ph) + '" value="' + esc(cur.marca || '') + '" aria-label="Minha melhor marca em ' + esc(x.nome) + '">' +
+          '</div></article>';
+      }).join('') + '</div>' +
+      '<div class="card"><h2>Checklist de documentos e regras do dia</h2><ul class="taf-list">' + T.checklist.map(function (c) {
+        var ok = !!st.check[c.id];
+        return '<li class="' + (ok ? 'ok' : '') + '"><input type="checkbox" id="tck-' + esc(c.id) + '" data-ck="' + esc(c.id) + '"' + (ok ? ' checked' : '') + '>' +
+          '<label for="tck-' + esc(c.id) + '">' + esc(c.texto) + '</label></li>';
+      }).join('') + '</ul></div>' +
+      (T.regras && T.regras.length ? '<div class="card" style="margin-top:14px"><h2>Regras eliminatórias importantes</h2><ul class="edital-top">' + T.regras.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' : '');
+
+    box.querySelectorAll('[data-sexo]').forEach(function (b) {
+      b.onclick = function () { st.sexo = b.dataset.sexo; salvar(); renderTaf(); };
+    });
+    box.querySelectorAll('[data-ex]').forEach(function (i) {
+      i.onchange = function () {
+        var id = i.dataset.ex;
+        st.ex[id] = st.ex[id] || {};
+        st.ex[id].ok = i.checked;
+        salvar(); renderTaf();
+      };
+    });
+    box.querySelectorAll('[data-marca]').forEach(function (i) {
+      i.oninput = function () {
+        var id = i.dataset.marca;
+        st.ex[id] = st.ex[id] || {};
+        st.ex[id].marca = i.value;
+        salvar();
+      };
+    });
+    box.querySelectorAll('[data-ck]').forEach(function (i) {
+      i.onchange = function () { st.check[i.dataset.ck] = i.checked; salvar(); renderTaf(); };
+    });
+    var rst = $('#taf-reset');
+    if (rst) rst.onclick = function () {
+      if (confirm('Zerar todos os itens e marcas do checklist do TAF?')) {
+        db.taf = { sexo: sexo, ex: {}, check: {} }; salvar(); renderTaf();
+      }
+    };
   }
   /* ---------- Agenda das próximas provas (js/agenda.js) ---------- */
   function renderAgenda() {

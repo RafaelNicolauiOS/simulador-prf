@@ -68,6 +68,31 @@ const L = [
     { nome: 'Conhecimentos Gerais', disciplinas: [d('Língua Portuguesa', 10, LP + '; Redação oficial (Manual PR 2018); Gêneros do serviço', 1), d('Raciocínio Lógico-Matemático', 5, 'Proposições; Conectivos; Tabelas-verdade; De Morgan; Quantificadores; Sequências; Contagem e probabilidade; Razão, regra de três e porcentagem', 1), d('Noções de Direito Administrativo e Constitucional', 20, 'Administração direta/indireta; Princípios; Poderes e poder de polícia; Atos; Agentes e RJU Angra (Lei 412/1995); Responsabilidade; Bens públicos; Improbidade; CF arts. 1º–5º, 18, 29–31, 23, 144, 216 e 225; Setor Nuclear (CNEN, SIPRON, ANSN); Livro Azul; SUSP', 1), d('Noções de Informática', 5, 'Hardware e software; Windows 10/11; Microsoft 365; Internet/intranet e nuvem; Segurança da informação; LGPD (arts. 5º I–II e 6º)', 1)] },
     { nome: 'Conhecimentos Específicos', disciplinas: [d('Conhecimentos Específicos', 20, 'Direitos Humanos (DUDH, Pacto, Bangkok, Tortura, Uso da força/Port. MJSP 855/2025, Racismo, Maria da Penha, Pop. rua); Penal e CPP (arts. 1–29, 121–333, inquérito, cadeia de custódia, busca, flagrante, algemas); Leg. Extravagante (Lei 13.022, Lei Mun. 2.872/2012, Desarmamento, Abuso de autoridade, Lei 13.060, Lei 9.099, CTB/CONTRAN, ECA, Crimes Ambientais)', 2)] }],
   reuso: [r('pcmg', 'Língua Portuguesa', 'Língua Portuguesa'), r('pcerj', 'Língua Portuguesa', 'Língua Portuguesa'), r('pcmg', 'Raciocínio Lógico-Matemático', 'Raciocínio Lógico-Matemático'), r('pcmg', 'Direito Administrativo', 'Noções de Direito Administrativo e Constitucional'), r('pcmg', 'Direito Constitucional', 'Noções de Direito Administrativo e Constitucional'), r('pcmg', 'Informática Básica', 'Noções de Informática'), r('pcmg', 'Noções de Direitos Humanos', 'Conhecimentos Específicos'), r('pcmg', 'Direito Penal', 'Conhecimentos Específicos'), r('pcmg', 'Direito Processual Penal', 'Conhecimentos Específicos'), r('pcmg', 'Legislação Penal e Processual Extravagante', 'Conhecimentos Específicos')],
+  taf: {
+    titulo: 'TAF — Guarda Civil Municipal de Angra dos Reis',
+    resumo: 'Caráter eliminatório, tentativa única em cada exercício, gravado em vídeo e com intervalo mínimo de 5 minutos entre as provas (Edital nº 01/2026, itens 19 e 20).',
+    regras: [
+      'Não atingir o índice mínimo em qualquer exercício elimina imediatamente e impede fazer os seguintes.',
+      'Atestado médico específico (Anexo VI) emitido há no máximo 30 dias, dizendo expressamente "apto" para o TAF.',
+      'É vedado usar relógio inteligente, fone de ouvido, monitor cardíaco ou qualquer wearable.',
+      'Antropométrico na Inspeção de Saúde: altura mínima de 1,60 m (masculino) e 1,55 m (feminino).'
+    ],
+    exercicios: [
+      { id: 'barra', nome: 'Barra fixa', tipoM: 'Dinâmico', tipoF: 'Estático', indiceM: 'Mín. 6 repetições válidas', indiceF: 'Mín. 30 segundos sustentado', placeholderM: 'Ex.: 6 reps', placeholderF: 'Ex.: 32 s', regras: 'Pegada pronada ou supinada (largura dos ombros). Queixo acima da barra sem apoiar; extensão total dos cotovelos (masc.). Proibido impulso, pedalada, chute ou luva.' },
+      { id: 'c50', nome: 'Corrida de 50 metros', tipoM: 'Velocidade', tipoF: 'Velocidade', indiceM: 'Máx. 10 segundos', indiceF: 'Máx. 12 segundos', placeholderM: 'Ex.: 9,6 s', placeholderF: 'Ex.: 11,4 s', regras: 'Largada atrás da linha ao comando "PREPARAR...JÁ!". Cronômetro para quando o tórax cruza a chegada. Queima de largada conta como tentativa.' },
+      { id: 'c12', nome: 'Corrida de 12 minutos', tipoM: 'Resistência', tipoF: 'Resistência', indiceM: 'Mín. 2.400 metros', indiceF: 'Mín. 2.200 metros', placeholderM: 'Ex.: 2.450 m', placeholderF: 'Ex.: 2.220 m', regras: 'Pode alternar corrida e caminhada dentro do percurso. Ao soar o apito final, interrompa o deslocamento progressivo (pode caminhar apenas lateralmente).' },
+      { id: 'natacao', nome: 'Natação — 25 metros', tipoM: 'Estilo livre', tipoF: 'Estilo livre', indiceM: 'Máx. 2 min', indiceF: 'Máx. 2 min 20 s', placeholderM: 'Ex.: 1:42', placeholderF: 'Ex.: 2:05', regras: 'Largada dentro d\'água junto à borda. Obrigatório sunga/maiô, touca e chinelo. Permite 1 saída em falso (a 2ª desclassifica).' }
+    ],
+    checklist: [
+      { id: 'atestado', texto: 'Atestado médico específico (Anexo VI) emitido há até 30 dias com palavra "apto" (se digital: impresso + certificação/código).' },
+      { id: 'doc', texto: 'Documento oficial de identidade original com foto (não serve cópia).' },
+      { id: 'roupa', texto: 'Roupa esportiva e calçado adequado para corrida/barra.' },
+      { id: 'nat-kit', texto: 'Kit natação: sunga ou maiô, touca e chinelo de dedo.' },
+      { id: 'chegada', texto: 'Planejar chegada com antecedência mínima de 30 minutos.' },
+      { id: 'sem-eletronicos', texto: 'Ir sem smartwatch, fones, monitor cardíaco ou acessórios proibidos.' },
+      { id: 'toxicologico', texto: 'Preparar exames da Inspeção de Saúde (validade 60 dias) e toxicológico (janela mín. 60 dias, cabelos/pelos).' }
+    ]
+  },
   fontes: ['https://www.idib.org.br/', 'https://www.angra.rj.gov.br/'] }
 ];
 for (const E of L) {

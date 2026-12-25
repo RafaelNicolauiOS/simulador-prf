@@ -408,3 +408,30 @@ main[class] { padding-top: 28px; padding-bottom: 40px; }
 /* Muitos assuntos: rola dentro da caixa, para o botão de começar não ir parar longe */
 #temas[hidden] { display: none; }
 #temas { max-height: 17rem; overflow-y: auto; overscroll-behavior: contain; }
+
+/* TAF — Requisitos e Checklist */
+.taf-topo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.taf-prog { margin: 10px 0 0; }
+.taf-prog-head { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: 6px; }
+.taf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; margin: 16px 0; }
+.taf-card { border: 1.5px solid var(--line); transition: border-color .15s, background .15s; }
+.taf-card.ok { border-color: var(--ok); background: var(--ok-soft); }
+.taf-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.taf-card-head h3 { margin: 0; font-size: 1.02rem; }
+.taf-indice { font-weight: 700; color: var(--accent); font-size: .95rem; margin-bottom: 6px; }
+.taf-card.ok .taf-indice { color: var(--ok); }
+.taf-regras { font-size: .86rem; color: var(--muted); margin: 0 0 12px; }
+.taf-marca-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.taf-check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; cursor: pointer; user-select: none; }
+.taf-check input { width: 18px; height: 18px; accent-color: var(--ok); cursor: pointer; }
+.taf-marca { flex: 1 1 130px; min-width: 120px; font: inherit; font-size: .88rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+.taf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.taf-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.taf-list li.ok { border-color: var(--ok); background: var(--ok-soft); }
+.taf-list li input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ok); cursor: pointer; flex: none; }
+.taf-list li label { cursor: pointer; font-size: .92rem; line-height: 1.4; flex: 1; }
+.taf-list li.ok label { text-decoration: line-through; color: var(--muted); }
+.taf-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.taf-seg button { border: 0; background: var(--surface); color: var(--text); font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 14px; cursor: pointer; }
+.taf-seg button.ativo { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .taf-seg button.ativo { color: #0f1115; } }

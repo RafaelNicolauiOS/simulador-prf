@@ -16,13 +16,13 @@ const raiz = path.join(__dirname, '..');
 if (files[0] === '--todos') {
   const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
   files = [...html.matchAll(/<script src="(data\/[^"?]+)/g)].map(m => path.join(raiz, m[1]))
-    .filter(f => !/(simulados|estudo-[^/]*|estrutura)\.js$/.test(f) && !/\/estudo-/.test(f));
+    .filter(f => !/(simulados|niveis|taf-prf|estudo-[^/]*|estrutura)\.js$/.test(f) && !/\/estudo-/.test(f));
   for (const extra of fs.readdirSync(path.join(raiz, 'data', 'concursos')).map(f => f.replace('-estrutura.json', '.html'))) {
     if (!fs.existsSync(path.join(raiz, extra))) continue;
     const h = fs.readFileSync(path.join(raiz, extra), 'utf8');
     for (const m of h.matchAll(/<script src="(data\/[^"?]+)/g)) {
       const f = path.join(raiz, m[1]);
-      if (!files.includes(f) && !/(simulados|estrutura)\.js$/.test(f) && !/\/estudo/.test(f)) files.push(f);
+      if (!files.includes(f) && !/(simulados|niveis|taf-prf|estrutura)\.js$/.test(f) && !/\/estudo/.test(f)) files.push(f);
     }
   }
 }
@@ -39,9 +39,15 @@ for (const f of files) {
   porArquivo[f] = (ctx.window.QUESTOES || []).slice(antes);
 }
 const todas = ctx.window.QUESTOES || [];
+const arqNiveis = path.join(raiz, 'data', 'niveis.js');
+if (fs.existsSync(arqNiveis)) vm.runInContext(fs.readFileSync(arqNiveis, 'utf8'), ctx, { filename: arqNiveis });
+const NIVEIS_VALIDOS = new Set(['facil', 'medio', 'dificil']);
+const contNiveis = { facil: 0, medio: 0, dificil: 0 };
 const ids = new Map();
 for (const q of todas) {
   const tag = q.id || JSON.stringify(q).slice(0, 60);
+  if (!NIVEIS_VALIDOS.has(q.nivel)) { console.error('Nível de dificuldade ausente/inválido em', tag, '->', q.nivel); erros++; }
+  else contNiveis[q.nivel]++;
   for (const c of ['id', 'disciplina', 'tema', 'gabarito', 'enunciado', 'comentario']) {
     if (!q[c] || typeof q[c] !== 'string') { console.error('Campo ausente/ inválido', c, 'em', tag); erros++; }
   }
@@ -85,5 +91,6 @@ for (const [f, qs] of Object.entries(porArquivo)) {
   } else console.log(path.relative(raiz, f) + ': ' + qs.length + ' itens (' + c + ' C / ' + (qs.length - c) + ' E)');
 }
 console.log('Tópicos com itens por edital:', Object.keys(topicos).length);
+console.log('Níveis de dificuldade:', JSON.stringify(contNiveis));
 console.log(erros ? 'FALHOU com ' + erros + ' erro(s).' : 'OK');
 process.exit(erros ? 1 : 0);

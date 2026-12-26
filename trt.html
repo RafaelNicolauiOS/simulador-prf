@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
   <header class="topbar">
@@ -126,7 +126,7 @@
       <div class="progress"><div id="progress-bar"></div></div>
 
       <article class="card question">
-        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <div class="q-tags"><span class="q-tags-left"><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span> <span id="q-nivel" class="nivel"></span></span><span id="q-id" class="muted"></span></div>
         <p id="q-texto" class="q-text"></p>
 
         <div class="answers" id="answers">
@@ -145,7 +145,10 @@
 
       <div id="mapa-wrap" class="card mapa-wrap" hidden>
         <div class="mapa-head">
-          <h3>Folha de respostas</h3>
+          <div>
+            <h3>Folha de respostas</h3>
+            <div class="mapa-legenda"><span class="nivel-leg"><i class="nivel-dot dot-facil"></i>Fácil</span><span class="nivel-leg"><i class="nivel-dot dot-medio"></i>Médio</span><span class="nivel-leg"><i class="nivel-dot dot-dificil"></i>Difícil</span></div>
+          </div>
           <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
         </div>
         <div id="mapa" class="mapa"></div>
@@ -235,47 +238,48 @@
   <script src="js/agenda.js?v=22"></script>
   <script>window.CONCURSO = {"id":"trt","sigla":"TRT RJ","nome":"TRT-1 (RJ) — Agente da Polícia Judicial","store":"trt-simulador-v1","reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Matemática e Raciocínio Lógico"},{"de":"rio","disciplina":"Legislação do TRT-1","para":"Noções de Legislação"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Legislação","topicos":"^3"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Noções de Direitos Humanos"},{"de":"rio","disciplina":"Google Workspace","para":"Noções de Informática"},{"de":"pcmg","disciplina":"Informática Básica","para":"Noções de Informática","topicos":"^3\\.[1-7]"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação Aplicada"},{"de":"rio","disciplina":"Legislação de Segurança","para":"Legislação Aplicada"},{"de":"pcmg","disciplina":"Direito Penal","para":"Legislação Aplicada","topicos":"^3\\.7\\.[12] "},{"de":"judicial","disciplina":"Direito do Trabalho e Processo do Trabalho","para":"Direito do Trabalho e Processo do Trabalho"}],"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"extras":[{"nome":"Direito do Trabalho e Processo do Trabalho","nota":"Não cai para Agente da Polícia Judicial. No edital de 2025 do TRT-1, a matéria é cobrada em outros cargos."}],"ordem":["Língua Portuguesa","Matemática e Raciocínio Lógico","Noções de Legislação","Noções de Direitos Humanos","Noções de Informática","Segurança Institucional","Legislação Aplicada","Direito do Trabalho e Processo do Trabalho"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital TRT RJ","prova":{"blocos":[{"bloco":"Conhecimentos Gerais","minimo":null,"itens":[["Língua Portuguesa",10],["Matemática e Raciocínio Lógico",5],["Noções de Legislação",5],["Noções de Direitos Humanos",5],["Noções de Informática",5]]},{"bloco":"Conhecimentos Específicos","minimo":null,"itens":[["Segurança Institucional",15],["Legislação Aplicada",15]]}],"minimoTotal":54,"naoZerar":false,"lingua":false,"pesos":{"Segurança Institucional":2,"Legislação Aplicada":2},"tempo":"4h30, incluída a redação","criterios":"Conhecimentos Gerais têm peso 1 e Específicos, peso 2. Mínimo: média ponderada 6,0 em 10, o que equivale a 54 de 90 pontos. A divisão entre as duas disciplinas dos Específicos é aproximada: o edital fixa só o total de 30. Há também redação e teste de aptidão física.","nota":"Distribuição por disciplina conforme a última prova (FCC, 2025)."},"textos":{"titulo":"Simulador TRT RJ · Múltipla escolha","sub":"Múltipla escolha · estilo FCC","heroTitulo":"Treine para TRT-1 (RJ) — Agente da Polícia Judicial no formato da banca","heroTexto":"Escolha a alternativa correta (atalhos: teclas A, B, C, D, E). Na correção, o erro <b>não desconta</b>: nunca deixe questão em branco.","rodape":"Questões inéditas elaboradas no estilo da banca FCC para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
   window.ESTRUTURA = {"id":"trt","sigla":"TRT RJ","nome":"TRT-1 (RJ) — Agente da Polícia Judicial","banca":"FCC","edital":"TRT da 1ª Região, Edital nº 01/2025, de 12/02/2025","anoProva":2025,"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"totalQuestoes":60,"minimoTotal":54,"duracao":"4h30, incluída a redação","criterios":"Conhecimentos Gerais têm peso 1 e Específicos, peso 2. Mínimo: média ponderada 6,0 em 10, o que equivale a 54 de 90 pontos. A divisão entre as duas disciplinas dos Específicos é aproximada: o edital fixa só o total de 30. Há também redação e teste de aptidão física.","blocos":[{"nome":"Conhecimentos Gerais","disciplinas":[{"nome":"Língua Portuguesa","questoes":10,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita","Redação oficial"]},{"nome":"Matemática e Raciocínio Lógico","questoes":5,"topicos":["Estruturas lógicas","Números inteiros e racionais","Proporcionalidade","Regra de três","Porcentagem","Média, mediana, moda e dispersão","Gráficos e tabelas"]},{"nome":"Noções de Legislação","questoes":5,"topicos":["Política de sustentabilidade do Judiciário (Res. CNJ 400/2021, alterada pela 550/2024)","Código de Ética do TRT-1 (RA 11/2022)","Regimento Interno do TRT-1","Política contra assédio e discriminação (Res. CSJT 360/2023)"]},{"nome":"Noções de Direitos Humanos","questoes":5,"topicos":["Evolução e fundamentos","Tratados e Constituição","Controle de convencionalidade","DUDH, PIDCP e PIDESC","Sistema interamericano","Grupos vulneráveis","Perspectiva de gênero e equidade","Tribunal Penal Internacional"]},{"nome":"Noções de Informática","questoes":5,"topicos":["Windows 10 e 11","Google Workspace e Microsoft 365","Redes e internet","Navegadores e busca","Arquivos e pastas","Segurança da informação","Autenticação em dois fatores"]}]},{"nome":"Conhecimentos Específicos","disciplinas":[{"nome":"Segurança Institucional","questoes":15,"topicos":["Segurança de dignitários","Análise de riscos","Contingências","Planejamento de segurança","Equipamentos eletrônicos e CFTV","Primeiros socorros","Direção defensiva e ofensiva","Incêndios (NR-23)","Inteligência","Gerenciamento de crises"],"peso":2},{"nome":"Legislação Aplicada","questoes":15,"topicos":["Crimes contra a pessoa, o patrimônio e a Administração","Uso da força (Lei 13.060/2014 e normas da ONU)","CTB","Cerimonial (Decreto 70.274/1972)","Lei 10.826/2003","LGPD","Lei 9.099/1995","Lei 13.869/2019 e Lei 14.321/2022","Lei 7.716/1989","Pessoa idosa, acessibilidade e prioridade","Lei 5.553/1968","Resoluções CNJ 344/2020, 383/2021, 435/2021 e 467/2022"],"peso":2}]}],"reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Matemática e Raciocínio Lógico"},{"de":"rio","disciplina":"Legislação do TRT-1","para":"Noções de Legislação"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Legislação","topicos":"^3"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Noções de Direitos Humanos"},{"de":"rio","disciplina":"Google Workspace","para":"Noções de Informática"},{"de":"pcmg","disciplina":"Informática Básica","para":"Noções de Informática","topicos":"^3\\.[1-7]"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação Aplicada"},{"de":"rio","disciplina":"Legislação de Segurança","para":"Legislação Aplicada"},{"de":"pcmg","disciplina":"Direito Penal","para":"Legislação Aplicada","topicos":"^3\\.7\\.[12] "},{"de":"judicial","disciplina":"Direito do Trabalho e Processo do Trabalho","para":"Direito do Trabalho e Processo do Trabalho"}],"extras":[{"nome":"Direito do Trabalho e Processo do Trabalho","nota":"Não cai para Agente da Polícia Judicial. No edital de 2025 do TRT-1, a matéria é cobrada em outros cargos."}],"taf":{"titulo":"TAF — TRT-1 RJ (Agente da Polícia Judicial)","resumo":"Caráter eliminatório (Apto ou Inapto), com índices variáveis conforme sexo e faixa etária (Edital nº 01/2025 — FCC). Não exige barra fixa nem natação.","regras":["Os índices do abdominal e da corrida de 12 min variam conforme a faixa etária na data da prova.","A banca FCC adota flexão de braços em apoio no solo no lugar da barra fixa.","Confira sempre a tabela exata da sua faixa etária no Anexo do Edital nº 01/2025 do TRT-1."],"exercicios":[{"id":"flexao","nome":"Flexão de braços (apoio no solo)","tipoM":"Apoio estendido","tipoF":"Apoio com joelhos","indiceM":"Conforme faixa etária (apoio no solo)","indiceF":"Conforme faixa etária (apoio c/ joelhos)","placeholderM":"Ex.: 22 reps","placeholderF":"Ex.: 16 reps","regras":"Executar conforme padrão técnico do Anexo do edital da FCC, respeitando sua faixa etária."},{"id":"abdominal","nome":"Teste abdominal (1 min)","tipoM":"Por faixa etária","tipoF":"Por faixa etária","indiceM":"20–29a: 20 · 30–39a: 16 · 40–49a: 13","indiceF":"20–29a: 15 · 30–39a: 12 · 40–49a: 9","placeholderM":"Ex.: 22 reps","placeholderF":"Ex.: 16 reps","regras":"Demais faixas: 18–19a (23 M / 19 F); 50–59a (11 M / 3 F); 60+ (7 M / 2 F)."},{"id":"c12","nome":"Corrida de 12 minutos","tipoM":"Por faixa etária","tipoF":"Por faixa etária","indiceM":"Metragem mínima conforme faixa etária","indiceF":"Metragem mínima conforme faixa etária","placeholderM":"Ex.: 2.200 m","placeholderF":"Ex.: 1.850 m","regras":"Pode correr ou caminhar durante os 12 minutos dentro da pista demarcada. Confirme a tabela da sua idade no edital."}],"checklist":[{"id":"atestado","texto":"Atestado médico específico de aptidão física dentro do prazo do edital."},{"id":"doc","texto":"Documento oficial de identidade original com foto."},{"id":"tabela","texto":"Confirmar índices exatos da minha faixa etária no Anexo do Edital nº 01/2025."},{"id":"roupa","texto":"Roupa esportiva e tênis adequados para execução dos 3 testes."}]},"fontes":["https://www.concursosfcc.com.br/concursos/trt1r124/index.html","https://www.concursosfcc.com.br/concursos/trt1r124/trt1r124_edital_de_abertura_2025_final.pdf","https://www.trt1.jus.br/legislacao"],"estilo":["Cinco alternativas, uma correta; erro não desconta.","Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."]};</script>
-  <script src="data/pcmg/direito-penal-2.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/direito-penal-4.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/direito-penal.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/direitos-humanos-3.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/direitos-humanos-4.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/direitos-humanos.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/estudo-a.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/estudo-b.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/informatica-3.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/informatica-4.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/informatica.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/lingua-portuguesa-4.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/lingua-portuguesa.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/raciocinio-logico-3.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/raciocinio-logico-4.js?v=my2ubvlp"></script>
-  <script src="data/pcmg/raciocinio-logico.js?v=my2ubvlp"></script>
-  <script src="data/pcerj/estudo-pcerj.js?v=my2ubvlp"></script>
-  <script src="data/pcerj/lingua-portuguesa.js?v=my2ubvlp"></script>
-  <script src="data/rio/estudo-rio.js?v=my2ubvlp"></script>
-  <script src="data/rio/google-workspace-2.js?v=my2ubvlp"></script>
-  <script src="data/rio/google-workspace.js?v=my2ubvlp"></script>
-  <script src="data/rio/legislacao-seguranca-2.js?v=my2ubvlp"></script>
-  <script src="data/rio/legislacao-seguranca.js?v=my2ubvlp"></script>
-  <script src="data/rio/legislacao-trt1-2.js?v=my2ubvlp"></script>
-  <script src="data/rio/legislacao-trt1-3.js?v=my2ubvlp"></script>
-  <script src="data/rio/legislacao-trt1.js?v=my2ubvlp"></script>
-  <script src="data/judicial/estudo-judicial.js?v=my2ubvlp"></script>
-  <script src="data/judicial/legislacao.js?v=my2ubvlp"></script>
-  <script src="data/judicial/seguranca-2.js?v=my2ubvlp"></script>
-  <script src="data/judicial/seguranca-3.js?v=my2ubvlp"></script>
-  <script src="data/judicial/seguranca-4.js?v=my2ubvlp"></script>
-  <script src="data/judicial/seguranca-5.js?v=my2ubvlp"></script>
-  <script src="data/judicial/seguranca.js?v=my2ubvlp"></script>
-  <script src="data/judicial/sustentabilidade.js?v=my2ubvlp"></script>
-  <script src="data/judicial/trabalho-2.js?v=my2ubvlp"></script>
-  <script src="data/judicial/trabalho-3.js?v=my2ubvlp"></script>
-  <script src="data/judicial/trabalho-4.js?v=my2ubvlp"></script>
-  <script src="data/judicial/trabalho-5.js?v=my2ubvlp"></script>
-  <script src="data/judicial/trabalho.js?v=my2ubvlp"></script>
-  <script src="data/trt/simulados.js?v=my2ubvlp"></script>
-  <script src="js/reuso.js?v=my2ubvlp"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="data/pcmg/direito-penal-2.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/direito-penal-4.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/direito-penal.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/direitos-humanos-3.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/direitos-humanos-4.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/direitos-humanos.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/estudo-a.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/estudo-b.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/informatica-3.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/informatica-4.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/informatica.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/lingua-portuguesa-4.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/lingua-portuguesa.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/raciocinio-logico-3.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/raciocinio-logico-4.js?v=my3ksdnh"></script>
+  <script src="data/pcmg/raciocinio-logico.js?v=my3ksdnh"></script>
+  <script src="data/pcerj/estudo-pcerj.js?v=my3ksdnh"></script>
+  <script src="data/pcerj/lingua-portuguesa.js?v=my3ksdnh"></script>
+  <script src="data/rio/estudo-rio.js?v=my3ksdnh"></script>
+  <script src="data/rio/google-workspace-2.js?v=my3ksdnh"></script>
+  <script src="data/rio/google-workspace.js?v=my3ksdnh"></script>
+  <script src="data/rio/legislacao-seguranca-2.js?v=my3ksdnh"></script>
+  <script src="data/rio/legislacao-seguranca.js?v=my3ksdnh"></script>
+  <script src="data/rio/legislacao-trt1-2.js?v=my3ksdnh"></script>
+  <script src="data/rio/legislacao-trt1-3.js?v=my3ksdnh"></script>
+  <script src="data/rio/legislacao-trt1.js?v=my3ksdnh"></script>
+  <script src="data/judicial/estudo-judicial.js?v=my3ksdnh"></script>
+  <script src="data/judicial/legislacao.js?v=my3ksdnh"></script>
+  <script src="data/judicial/seguranca-2.js?v=my3ksdnh"></script>
+  <script src="data/judicial/seguranca-3.js?v=my3ksdnh"></script>
+  <script src="data/judicial/seguranca-4.js?v=my3ksdnh"></script>
+  <script src="data/judicial/seguranca-5.js?v=my3ksdnh"></script>
+  <script src="data/judicial/seguranca.js?v=my3ksdnh"></script>
+  <script src="data/judicial/sustentabilidade.js?v=my3ksdnh"></script>
+  <script src="data/judicial/trabalho-2.js?v=my3ksdnh"></script>
+  <script src="data/judicial/trabalho-3.js?v=my3ksdnh"></script>
+  <script src="data/judicial/trabalho-4.js?v=my3ksdnh"></script>
+  <script src="data/judicial/trabalho-5.js?v=my3ksdnh"></script>
+  <script src="data/judicial/trabalho.js?v=my3ksdnh"></script>
+  <script src="data/trt/simulados.js?v=my3ksdnh"></script>
+  <script src="data/niveis.js?v=my3ksdnh"></script>
+  <script src="js/reuso.js?v=my3ksdnh"></script>
+  <script src="js/app.js?v=28"></script>
 </body>
 </html>

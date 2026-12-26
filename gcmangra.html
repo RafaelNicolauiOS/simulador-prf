@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
   <header class="topbar">
@@ -126,7 +126,7 @@
       <div class="progress"><div id="progress-bar"></div></div>
 
       <article class="card question">
-        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <div class="q-tags"><span class="q-tags-left"><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span> <span id="q-nivel" class="nivel"></span></span><span id="q-id" class="muted"></span></div>
         <p id="q-texto" class="q-text"></p>
 
         <div class="answers" id="answers">
@@ -145,7 +145,10 @@
 
       <div id="mapa-wrap" class="card mapa-wrap" hidden>
         <div class="mapa-head">
-          <h3>Folha de respostas</h3>
+          <div>
+            <h3>Folha de respostas</h3>
+            <div class="mapa-legenda"><span class="nivel-leg"><i class="nivel-dot dot-facil"></i>Fácil</span><span class="nivel-leg"><i class="nivel-dot dot-medio"></i>Médio</span><span class="nivel-leg"><i class="nivel-dot dot-dificil"></i>Difícil</span></div>
+          </div>
           <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
         </div>
         <div id="mapa" class="mapa"></div>
@@ -235,40 +238,41 @@
   <script src="js/agenda.js?v=22"></script>
   <script>window.CONCURSO = {"id":"gcmangra","sigla":"GCM Angra","nome":"GCM Angra dos Reis — Guarda Civil Municipal","store":"gcmangra-simulador-v1","reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico-Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo e Constitucional"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Administrativo e Constitucional"},{"de":"pcmg","disciplina":"Informática Básica","para":"Noções de Informática"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Direito Penal","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Legislação Penal e Processual Extravagante","para":"Conhecimentos Específicos"}],"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"extras":[],"ordem":["Língua Portuguesa","Raciocínio Lógico-Matemático","Noções de Direito Administrativo e Constitucional","Noções de Informática","Conhecimentos Específicos"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital GCM Angra","prova":{"blocos":[{"bloco":"Conhecimentos Gerais","minimo":null,"itens":[["Língua Portuguesa",10],["Raciocínio Lógico-Matemático",5],["Noções de Direito Administrativo e Constitucional",20],["Noções de Informática",5]]},{"bloco":"Conhecimentos Específicos","minimo":null,"itens":[["Conhecimentos Específicos",20]]}],"minimoTotal":40,"naoZerar":true,"lingua":false,"pesos":{"Língua Portuguesa":1,"Raciocínio Lógico-Matemático":1,"Noções de Direito Administrativo e Constitucional":1,"Noções de Informática":1,"Conhecimentos Específicos":2},"tempo":"5 horas, incluindo a redação","criterios":"Conhecimentos Gerais têm peso 1 (40 questões = 40 pts) e Específicos têm peso 2 (20 questões = 40 pts), totalizando 80 pts. Mínimos: 50% (40 pts) no total, 1,0 pt em cada disciplina de Gerais e 2,0 pts em Específicos. Erro não desconta. Redação: 20–30 linhas (30 pts; mín. 15).","nota":"Distribuição por disciplina conforme a última prova (IDIB, 2027)."},"textos":{"titulo":"Simulador GCM Angra · Múltipla escolha","sub":"Múltipla escolha · estilo IDIB","heroTitulo":"Treine para GCM Angra dos Reis — Guarda Civil Municipal no formato da banca","heroTexto":"Escolha a alternativa correta (atalhos: teclas A, B, C, D, E). Na correção, o erro <b>não desconta</b>: nunca deixe questão em branco.","rodape":"Questões inéditas elaboradas no estilo da banca IDIB para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
   window.ESTRUTURA = {"id":"gcmangra","sigla":"GCM Angra","nome":"GCM Angra dos Reis — Guarda Civil Municipal","banca":"IDIB","edital":"Edital nº 01/2026 (com Retificações nº 01 e nº 02)","anoProva":2027,"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"totalQuestoes":60,"minimoTotal":40,"naoZerar":true,"duracao":"5 horas, incluindo a redação","criterios":"Conhecimentos Gerais têm peso 1 (40 questões = 40 pts) e Específicos têm peso 2 (20 questões = 40 pts), totalizando 80 pts. Mínimos: 50% (40 pts) no total, 1,0 pt em cada disciplina de Gerais e 2,0 pts em Específicos. Erro não desconta. Redação: 20–30 linhas (30 pts; mín. 15).","blocos":[{"nome":"Conhecimentos Gerais","disciplinas":[{"nome":"Língua Portuguesa","questoes":10,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita","Redação oficial (Manual PR 2018)","Gêneros do serviço"],"peso":1},{"nome":"Raciocínio Lógico-Matemático","questoes":5,"topicos":["Proposições","Conectivos","Tabelas-verdade","De Morgan","Quantificadores","Sequências","Contagem e probabilidade","Razão, regra de três e porcentagem"],"peso":1},{"nome":"Noções de Direito Administrativo e Constitucional","questoes":20,"topicos":["Administração direta/indireta","Princípios","Poderes e poder de polícia","Atos","Agentes e RJU Angra (Lei 412/1995)","Responsabilidade","Bens públicos","Improbidade","CF arts. 1º–5º, 18, 29–31, 23, 144, 216 e 225","Setor Nuclear (CNEN, SIPRON, ANSN)","Livro Azul","SUSP"],"peso":1},{"nome":"Noções de Informática","questoes":5,"topicos":["Hardware e software","Windows 10/11","Microsoft 365","Internet/intranet e nuvem","Segurança da informação","LGPD (arts. 5º I–II e 6º)"],"peso":1}]},{"nome":"Conhecimentos Específicos","disciplinas":[{"nome":"Conhecimentos Específicos","questoes":20,"topicos":["Direitos Humanos (DUDH, Pacto, Bangkok, Tortura, Uso da força/Port. MJSP 855/2025, Racismo, Maria da Penha, Pop. rua)","Penal e CPP (arts. 1–29, 121–333, inquérito, cadeia de custódia, busca, flagrante, algemas)","Leg. Extravagante (Lei 13.022, Lei Mun. 2.872/2012, Desarmamento, Abuso de autoridade, Lei 13.060, Lei 9.099, CTB/CONTRAN, ECA, Crimes Ambientais)"],"peso":2}]}],"reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico-Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo e Constitucional"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Administrativo e Constitucional"},{"de":"pcmg","disciplina":"Informática Básica","para":"Noções de Informática"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Direito Penal","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Conhecimentos Específicos"},{"de":"pcmg","disciplina":"Legislação Penal e Processual Extravagante","para":"Conhecimentos Específicos"}],"taf":{"titulo":"TAF — Guarda Civil Municipal de Angra dos Reis","resumo":"Caráter eliminatório, tentativa única em cada exercício, gravado em vídeo e com intervalo mínimo de 5 minutos entre as provas (Edital nº 01/2026, itens 19 e 20).","regras":["Não atingir o índice mínimo em qualquer exercício elimina imediatamente e impede fazer os seguintes.","Atestado médico específico (Anexo VI) emitido há no máximo 30 dias, dizendo expressamente \"apto\" para o TAF.","É vedado usar relógio inteligente, fone de ouvido, monitor cardíaco ou qualquer wearable.","Antropométrico na Inspeção de Saúde: altura mínima de 1,60 m (masculino) e 1,55 m (feminino)."],"exercicios":[{"id":"barra","nome":"Barra fixa","tipoM":"Dinâmico","tipoF":"Estático","indiceM":"Mín. 6 repetições válidas","indiceF":"Mín. 30 segundos sustentado","placeholderM":"Ex.: 6 reps","placeholderF":"Ex.: 32 s","regras":"Pegada pronada ou supinada (largura dos ombros). Queixo acima da barra sem apoiar; extensão total dos cotovelos (masc.). Proibido impulso, pedalada, chute ou luva."},{"id":"c50","nome":"Corrida de 50 metros","tipoM":"Velocidade","tipoF":"Velocidade","indiceM":"Máx. 10 segundos","indiceF":"Máx. 12 segundos","placeholderM":"Ex.: 9,6 s","placeholderF":"Ex.: 11,4 s","regras":"Largada atrás da linha ao comando \"PREPARAR...JÁ!\". Cronômetro para quando o tórax cruza a chegada. Queima de largada conta como tentativa."},{"id":"c12","nome":"Corrida de 12 minutos","tipoM":"Resistência","tipoF":"Resistência","indiceM":"Mín. 2.400 metros","indiceF":"Mín. 2.200 metros","placeholderM":"Ex.: 2.450 m","placeholderF":"Ex.: 2.220 m","regras":"Pode alternar corrida e caminhada dentro do percurso. Ao soar o apito final, interrompa o deslocamento progressivo (pode caminhar apenas lateralmente)."},{"id":"natacao","nome":"Natação — 25 metros","tipoM":"Estilo livre","tipoF":"Estilo livre","indiceM":"Máx. 2 min","indiceF":"Máx. 2 min 20 s","placeholderM":"Ex.: 1:42","placeholderF":"Ex.: 2:05","regras":"Largada dentro d'água junto à borda. Obrigatório sunga/maiô, touca e chinelo. Permite 1 saída em falso (a 2ª desclassifica)."}],"checklist":[{"id":"atestado","texto":"Atestado médico específico (Anexo VI) emitido há até 30 dias com palavra \"apto\" (se digital: impresso + certificação/código)."},{"id":"doc","texto":"Documento oficial de identidade original com foto (não serve cópia)."},{"id":"roupa","texto":"Roupa esportiva e calçado adequado para corrida/barra."},{"id":"nat-kit","texto":"Kit natação: sunga ou maiô, touca e chinelo de dedo."},{"id":"chegada","texto":"Planejar chegada com antecedência mínima de 30 minutos."},{"id":"sem-eletronicos","texto":"Ir sem smartwatch, fones, monitor cardíaco ou acessórios proibidos."},{"id":"toxicologico","texto":"Preparar exames da Inspeção de Saúde (validade 60 dias) e toxicológico (janela mín. 60 dias, cabelos/pelos)."}]},"fontes":["https://www.idib.org.br/","https://www.angra.rj.gov.br/"],"estilo":["Cinco alternativas, uma correta; erro não desconta.","Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."]};</script>
-  <script src="data/pcmg/direito-administrativo-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-administrativo-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-administrativo.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-constitucional-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-constitucional-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-constitucional.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-penal-2.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-penal-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direito-penal.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direitos-humanos-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direitos-humanos-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/direitos-humanos.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/estudo-a.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/estudo-b.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/informatica-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/informatica-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/informatica.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/legislacao-extravagante-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/legislacao-extravagante-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/legislacao-extravagante.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/lingua-portuguesa-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/lingua-portuguesa.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/processo-penal-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/processo-penal-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/processo-penal.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/raciocinio-logico-3.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/raciocinio-logico-4.js?v=my2ubvjy"></script>
-  <script src="data/pcmg/raciocinio-logico.js?v=my2ubvjy"></script>
-  <script src="data/pcerj/estudo-pcerj.js?v=my2ubvjy"></script>
-  <script src="data/pcerj/lingua-portuguesa.js?v=my2ubvjy"></script>
-  <script src="data/gcmangra/legislacao-angra.js?v=my2ubvjy"></script>
-  <script src="data/gcmangra/estudo-gcmangra.js?v=my2ubvjy"></script>
-  <script src="data/gcmangra/simulados.js?v=my2ubvjy"></script>
-  <script src="js/reuso.js?v=my2ubvjy"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="data/pcmg/direito-administrativo-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-administrativo-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-administrativo.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-constitucional-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-constitucional-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-constitucional.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-penal-2.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-penal-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direito-penal.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direitos-humanos-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direitos-humanos-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/direitos-humanos.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/estudo-a.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/estudo-b.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/informatica-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/informatica-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/informatica.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/legislacao-extravagante-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/legislacao-extravagante-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/legislacao-extravagante.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/lingua-portuguesa-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/lingua-portuguesa.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/processo-penal-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/processo-penal-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/processo-penal.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/raciocinio-logico-3.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/raciocinio-logico-4.js?v=my3ksdm0"></script>
+  <script src="data/pcmg/raciocinio-logico.js?v=my3ksdm0"></script>
+  <script src="data/pcerj/estudo-pcerj.js?v=my3ksdm0"></script>
+  <script src="data/pcerj/lingua-portuguesa.js?v=my3ksdm0"></script>
+  <script src="data/gcmangra/legislacao-angra.js?v=my3ksdm0"></script>
+  <script src="data/gcmangra/estudo-gcmangra.js?v=my3ksdm0"></script>
+  <script src="data/gcmangra/simulados.js?v=my3ksdm0"></script>
+  <script src="data/niveis.js?v=my3ksdm0"></script>
+  <script src="js/reuso.js?v=my3ksdm0"></script>
+  <script src="js/app.js?v=28"></script>
 </body>
 </html>

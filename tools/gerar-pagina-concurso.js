@@ -74,7 +74,7 @@ for (const id of ids) {
     for (const de of [...new Set(cfg.reuso.map(x => x.de))]) {
       const lista = de === 'prf' ? modeloPRF : fs.readdirSync(path.join(raiz, 'data', de)).filter(f => f.endsWith('.js')).map(f => 'data/' + de + '/' + f);
       const regras = cfg.reuso.filter(x => x.de === de);
-      for (const f of lista.filter(f => !/simulados\.js$/.test(f))) {
+      for (const f of lista.filter(f => !/(simulados|niveis|taf-prf)\.js$/.test(f))) {
         const x = { window: {} }; vm.createContext(x); vm.runInContext(fs.readFileSync(path.join(raiz, f), 'utf8'), x);
         const usa = (x.window.QUESTOES || []).some(q => regras.some(g => g.disciplina === q.disciplina && (!g.topicos || new RegExp(g.topicos).test(q.topico || '')))) ||
           Object.keys(x.window.ESTUDO || {}).some(k => regras.some(g => g.disciplina === k.split('|')[0]));
@@ -86,6 +86,7 @@ for (const id of ids) {
     '  <script>window.CONCURSO = ' + JSON.stringify(cfg) + ';\n  window.ESTRUTURA = ' + JSON.stringify(E) + ';</script>\n' +
     extras.map(f => '  <script src="' + f + '?v=' + v + '"></script>\n').join('') +
     arquivos.map(f => '  <script src="data/' + id + '/' + f + '?v=' + v + '"></script>\n').join('') +
+    '  <script src="data/niveis.js?v=' + v + '"></script>\n' +
     (cfg.reuso.length ? '  <script src="js/reuso.js?v=' + v + '"></script>\n' : '');
 
   let html = modelo

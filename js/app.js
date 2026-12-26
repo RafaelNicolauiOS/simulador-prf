@@ -26,6 +26,15 @@
   var LETRAS = (CFG.formato.alternativas || ['A', 'B', 'C', 'D', 'E']);
   function notaDe(c, e) { return CFG.formato.erroDesconta ? c - e : c; }
   function rotResp(v) { return MC ? v : (v === 'C' ? 'Certo' : 'Errado'); }
+  var ROT_NIVEL = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' };
+  function nivelDe(q) {
+    var n = q && (q.nivel || (window.NIVEIS && window.NIVEIS[q.id]));
+    return ROT_NIVEL[n] ? n : 'medio';
+  }
+  function htmlNivel(q) {
+    var n = nivelDe(q);
+    return '<span class="nivel nivel-' + n + '" title="Dificuldade: ' + ROT_NIVEL[n] + '"><i class="nivel-dot"></i>' + ROT_NIVEL[n] + '</span>';
+  }
 
   var BANCO = (window.QUESTOES || []).filter(function (q) { return (q.concurso || 'prf') === CFG.id; });
   // Matérias extras (fora do edital do cargo): só treino avulso, não entram nos totais nem na prova completa
@@ -395,6 +404,12 @@
     $('#q-id').textContent = '#' + q.id;
     $('#q-fonte').textContent = q.fonte ? q.fonte + (q.ref ? ' · ' + q.ref : '') : (q.topico ? (ehExtra(q.disciplina) ? 'Matéria extra' : CFG.rotuloEdital || 'Edital') + ' · item ' + q.topico.split(' ')[0] : '');
     $('#q-fonte').hidden = !q.fonte && !q.topico;
+    var nv = nivelDe(q), elNv = $('#q-nivel');
+    if (elNv) {
+      elNv.className = 'nivel nivel-' + nv;
+      elNv.title = 'Dificuldade: ' + ROT_NIVEL[nv];
+      elNv.innerHTML = '<i class="nivel-dot"></i>' + ROT_NIVEL[nv];
+    }
     $('#q-texto').textContent = q.enunciado;
 
     var travado = S.modo === 'treino' && S.revelado[q.id];
@@ -444,9 +459,9 @@
 
   function renderMapa() {
     $('#mapa').innerHTML = S.lista.map(function (q, idx) {
-      var r = S.resp[q.id];
-      return '<button type="button" data-i="' + idx + '" class="' + (r ? 'done ' : '') + (idx === S.i ? 'atual' : '') + '">' +
-        (idx + 1) + '<small>' + (r || '') + '</small></button>';
+      var r = S.resp[q.id], nv = nivelDe(q);
+      return '<button type="button" data-i="' + idx + '" title="Item ' + (idx + 1) + ' · ' + ROT_NIVEL[nv] + '" class="' + (r ? 'done ' : '') + (idx === S.i ? 'atual' : '') + '">' +
+        '<i class="mapa-dot dot-' + nv + '"></i>' + (idx + 1) + '<small>' + (r || '') + '</small></button>';
     }).join('');
   }
 
@@ -558,7 +573,7 @@
     $('#revisao').innerHTML = S.lista.map(function (q, idx) {
       var r = S.resp[q.id], cls = !r ? 'blank' : r === q.gabarito ? 'ok' : 'bad';
       var sua = !r ? 'em branco' : rotResp(r);
-      return '<div class="rev ' + cls + '"><div class="rev-head"><span>' + (idx + 1) + '. ' + esc(q.tema) + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' · #' + q.id + '</span>' +
+      return '<div class="rev ' + cls + '"><div class="rev-head"><span class="rev-meta">' + (idx + 1) + '. ' + esc(q.tema) + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' · #' + q.id + ' ' + htmlNivel(q) + '</span>' +
         '<span>Sua resposta: <span class="pill ' + (cls === 'blank' ? '' : cls) + '">' + sua + '</span> · Gabarito: <b>' +
         rotResp(q.gabarito) + '</b></span></div>' +
         '<p>' + esc(q.enunciado) + '</p>' + htmlAlternativas(q, r) + '<div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
@@ -695,7 +710,7 @@
           '<details class="port-det" open><summary>Material de estudo</summary>' + htmlEstudo(k) + '</details>' +
           '<details class="port-det"><summary>Questões (' + itens.length + ')</summary>' + itens.map(function (x) {
             var q = x.q, p = x.p;
-            return '<div class="rev ' + (p.rec ? 'ok' : 'bad') + '"><div class="rev-head"><span>#' + q.id + (q.fonte ? ' · ' + esc(q.fonte) : '') + '</span>' +
+            return '<div class="rev ' + (p.rec ? 'ok' : 'bad') + '"><div class="rev-head"><span class="rev-meta">#' + q.id + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' ' + htmlNivel(q) + '</span>' +
               '<span>' + (p.rec ? '<span class="pill ok">Recuperada</span>' : '<span class="pill bad">' + (p.ult === 'branco' ? 'Em branco' : 'Errada') + '</span>') +
               ' · separada ' + p.vezes + 'x · tentativas depois: ' + p.tent + '</span></div>' +
               '<p>' + esc(q.enunciado) + '</p>' + htmlAlternativas(q) + '<p class="coment"><b>Gabarito: ' + rotResp(q.gabarito) + '</b></p><div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';

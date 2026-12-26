@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
   <header class="topbar">
@@ -126,7 +126,7 @@
       <div class="progress"><div id="progress-bar"></div></div>
 
       <article class="card question">
-        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <div class="q-tags"><span class="q-tags-left"><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span> <span id="q-nivel" class="nivel"></span></span><span id="q-id" class="muted"></span></div>
         <p id="q-texto" class="q-text"></p>
 
         <div class="answers" id="answers">
@@ -145,7 +145,10 @@
 
       <div id="mapa-wrap" class="card mapa-wrap" hidden>
         <div class="mapa-head">
-          <h3>Folha de respostas</h3>
+          <div>
+            <h3>Folha de respostas</h3>
+            <div class="mapa-legenda"><span class="nivel-leg"><i class="nivel-dot dot-facil"></i>Fácil</span><span class="nivel-leg"><i class="nivel-dot dot-medio"></i>Médio</span><span class="nivel-leg"><i class="nivel-dot dot-dificil"></i>Difícil</span></div>
+          </div>
           <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
         </div>
         <div id="mapa" class="mapa"></div>
@@ -272,8 +275,9 @@
   <script src="data/estudo-administrativo.js?v=1"></script>
   <script src="data/estudo-penal.js?v=1"></script>
   <script src="data/estudo-constitucional-dh.js?v=2"></script>
+  <script src="data/niveis.js?v=1"></script>
   <script src="js/agenda.js?v=22"></script>
   <script src="data/taf-prf.js?v=1"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="js/app.js?v=28"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
   <header class="topbar">
@@ -126,7 +126,7 @@
       <div class="progress"><div id="progress-bar"></div></div>
 
       <article class="card question">
-        <div class="q-tags"><span><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span></span><span id="q-id" class="muted"></span></div>
+        <div class="q-tags"><span class="q-tags-left"><span id="q-tema" class="tag"></span> <span id="q-fonte" class="tag tag-fonte"></span> <span id="q-nivel" class="nivel"></span></span><span id="q-id" class="muted"></span></div>
         <p id="q-texto" class="q-text"></p>
 
         <div class="answers" id="answers">
@@ -145,7 +145,10 @@
 
       <div id="mapa-wrap" class="card mapa-wrap" hidden>
         <div class="mapa-head">
-          <h3>Folha de respostas</h3>
+          <div>
+            <h3>Folha de respostas</h3>
+            <div class="mapa-legenda"><span class="nivel-leg"><i class="nivel-dot dot-facil"></i>Fácil</span><span class="nivel-leg"><i class="nivel-dot dot-medio"></i>Médio</span><span class="nivel-leg"><i class="nivel-dot dot-dificil"></i>Difícil</span></div>
+          </div>
           <button class="btn btn-primary" id="finalizar" type="button">Finalizar simulado</button>
         </div>
         <div id="mapa" class="mapa"></div>
@@ -235,50 +238,51 @@
   <script src="js/agenda.js?v=22"></script>
   <script>window.CONCURSO = {"id":"trf","sigla":"TRF RJ","nome":"TRF-2 (RJ/ES) — Agente da Polícia Judicial","store":"trf-simulador-v1","reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico e Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo"},{"de":"prfadm","disciplina":"Noções de Direito Administrativo","para":"Noções de Direito Administrativo","topicos":"^(8|10) "},{"de":"judicial","disciplina":"Regime Jurídico e Ética","para":"Noções de Direito Administrativo","topicos":"^[234] "},{"de":"rio","disciplina":"Normas da Justiça Federal","para":"Noções de Direito Administrativo","topicos":"^Código"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Constitucional"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Sustentabilidade"},{"de":"rio","disciplina":"Gestão Estratégica","para":"Noções de Gestão Estratégica"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Noções de Direitos Humanos e Acessibilidade"},{"de":"pcmg","disciplina":"Direito Penal","para":"Noções de Direito Penal","topicos":"^3\\.([1-5]|7\\.[124])"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Noções de Direito Processual Penal"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação da Polícia Judicial"},{"de":"rio","disciplina":"Normas da Justiça Federal","para":"Legislação da Polícia Judicial","topicos":"^Segurança"},{"de":"rio","disciplina":"Legislação de Segurança","para":"Legislação da Polícia Judicial","topicos":"^[24] "}],"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"extras":[],"ordem":["Língua Portuguesa","Raciocínio Lógico e Matemático","Noções de Direito Administrativo","Noções de Direito Constitucional","Noções de Sustentabilidade","Noções de Gestão Estratégica","Noções de Direitos Humanos e Acessibilidade","Noções de Direito Penal","Noções de Direito Processual Penal","Segurança Institucional","Legislação da Polícia Judicial"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital TRF RJ","prova":{"blocos":[{"bloco":"Conhecimentos Gerais","minimo":10,"itens":[["Língua Portuguesa",2],["Raciocínio Lógico e Matemático",2],["Noções de Direito Administrativo",2],["Noções de Direito Constitucional",2],["Noções de Sustentabilidade",1],["Noções de Gestão Estratégica",1],["Noções de Direitos Humanos e Acessibilidade",2],["Noções de Direito Penal",4],["Noções de Direito Processual Penal",4]]},{"bloco":"Conhecimentos Específicos","minimo":18,"itens":[["Segurança Institucional",20],["Legislação da Polícia Judicial",15]]}],"minimoTotal":54,"naoZerar":false,"lingua":false,"pesos":{"Segurança Institucional":2,"Legislação da Polícia Judicial":2},"tempo":"5 horas, incluída a redação","criterios":"Conhecimentos Gerais valem 1 ponto por questão e Específicos, 2. Mínimos: metade de cada bloco (10 acertos em Gerais e 18 em Específicos) e 60% do total (54 de 90 pontos). A divisão por disciplina segue a prova aplicada em 2024. Há também redação e teste de aptidão física.","nota":"Distribuição por disciplina conforme a última prova (Instituto AOCP, 2024)."},"textos":{"titulo":"Simulador TRF RJ · Múltipla escolha","sub":"Múltipla escolha · estilo Instituto AOCP","heroTitulo":"Treine para TRF-2 (RJ/ES) — Agente da Polícia Judicial no formato da banca","heroTexto":"Escolha a alternativa correta (atalhos: teclas A, B, C, D, E). Na correção, o erro <b>não desconta</b>: nunca deixe questão em branco.","rodape":"Questões inéditas elaboradas no estilo da banca Instituto AOCP para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
   window.ESTRUTURA = {"id":"trf","sigla":"TRF RJ","nome":"TRF-2 (RJ/ES) — Agente da Polícia Judicial","banca":"Instituto AOCP","edital":"TRF da 2ª Região, Edital nº 1/2024, de 11/04/2024","anoProva":2024,"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"totalQuestoes":55,"minimoTotal":54,"duracao":"5 horas, incluída a redação","criterios":"Conhecimentos Gerais valem 1 ponto por questão e Específicos, 2. Mínimos: metade de cada bloco (10 acertos em Gerais e 18 em Específicos) e 60% do total (54 de 90 pontos). A divisão por disciplina segue a prova aplicada em 2024. Há também redação e teste de aptidão física.","blocos":[{"nome":"Conhecimentos Gerais","minimo":10,"disciplinas":[{"nome":"Língua Portuguesa","questoes":2,"topicos":["Interpretação de textos","Tipos e gêneros textuais","Ortografia","Coesão","Morfossintaxe","Pontuação","Concordância e regência","Crase","Colocação pronominal","Reescrita","Redação oficial"]},{"nome":"Raciocínio Lógico e Matemático","questoes":2,"topicos":["Estruturas lógicas","Equivalências e quantificadores","Porcentagem e juros","Razão, proporção e regra de três","Medidas","Médias, tabelas e gráficos"]},{"nome":"Noções de Direito Administrativo","questoes":2,"topicos":["Princípios","Atos","Poderes","Administração direta e indireta","Agentes públicos","Lei 8.112/1990","Lei 8.429/1992","Lei 9.784/1999","Código de Conduta da Justiça Federal (Res. CJF 147/2011)"]},{"nome":"Noções de Direito Constitucional","questoes":2,"topicos":["Princípios fundamentais","Eficácia das normas","Direitos e garantias","Administração Pública","Poder Judiciário, CNJ e CJF","Seguridade social"]},{"nome":"Noções de Sustentabilidade","questoes":1,"topicos":["Art. 225 da CF","Desenvolvimento sustentável","A3P","Res. CNJ 400/2021","Lei 12.187/2009","Lei 12.305/2010"]},{"nome":"Noções de Gestão Estratégica","questoes":1,"topicos":["Res. CNJ 325/2020 e CJF 668/2020","Ferramentas de análise","BSC, indicadores, projetos e competências"]},{"nome":"Noções de Direitos Humanos e Acessibilidade","questoes":2,"topicos":["Teoria geral","DUDH","Agenda 2030","Lei 13.146/2015","Lei 10.098/2000","Lei 10.048/2000"]},{"nome":"Noções de Direito Penal","questoes":4,"topicos":["Infração penal","Tipicidade, ilicitude e culpabilidade","Concurso de pessoas","Crimes contra a pessoa, o patrimônio e a Administração","Racismo","Abuso de autoridade"]},{"nome":"Noções de Direito Processual Penal","questoes":4,"topicos":["Inquérito","Ação penal","Prova","Prisões e flagrante"]}]},{"nome":"Conhecimentos Específicos","minimo":18,"disciplinas":[{"nome":"Segurança Institucional","questoes":20,"topicos":["Segurança de dignitários","Análise de riscos","Contingências","Planejamento de segurança","Segurança orgânica","CFTV e controle de acesso","Incêndios (NR-23)","Primeiros socorros","Inteligência e contrainteligência","Crises e negociação","Direção defensiva e ofensiva"],"peso":2},{"nome":"Legislação da Polícia Judicial","questoes":15,"topicos":["Lei 9.099/1995","Lei 13.869/2019","Lei 7.716/1989","Pessoa idosa","Acessibilidade e prioridade","Lei 5.553/1968","Lei 10.826/2003","Resoluções CNJ 344/2020, 383/2021, 435/2021 e 467/2022","Res. CJF 502/2018"],"peso":2}]}],"reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcerj","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Raciocínio Lógico-Matemático","para":"Raciocínio Lógico e Matemático"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Noções de Direito Administrativo"},{"de":"prfadm","disciplina":"Noções de Direito Administrativo","para":"Noções de Direito Administrativo","topicos":"^(8|10) "},{"de":"judicial","disciplina":"Regime Jurídico e Ética","para":"Noções de Direito Administrativo","topicos":"^[234] "},{"de":"rio","disciplina":"Normas da Justiça Federal","para":"Noções de Direito Administrativo","topicos":"^Código"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Noções de Direito Constitucional"},{"de":"judicial","disciplina":"Noções de Sustentabilidade","para":"Noções de Sustentabilidade"},{"de":"rio","disciplina":"Gestão Estratégica","para":"Noções de Gestão Estratégica"},{"de":"pcmg","disciplina":"Noções de Direitos Humanos","para":"Noções de Direitos Humanos e Acessibilidade"},{"de":"pcmg","disciplina":"Direito Penal","para":"Noções de Direito Penal","topicos":"^3\\.([1-5]|7\\.[124])"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Noções de Direito Processual Penal"},{"de":"judicial","disciplina":"Segurança Institucional","para":"Segurança Institucional"},{"de":"judicial","disciplina":"Legislação da Polícia Judicial","para":"Legislação da Polícia Judicial"},{"de":"rio","disciplina":"Normas da Justiça Federal","para":"Legislação da Polícia Judicial","topicos":"^Segurança"},{"de":"rio","disciplina":"Legislação de Segurança","para":"Legislação da Polícia Judicial","topicos":"^[24] "}],"taf":{"titulo":"TAF — TRF-2 RJ/ES (Agente da Polícia Judicial)","resumo":"Caráter eliminatório (Apto ou Inapto), composto por 3 testes obrigatórios (Edital nº 1/2024 — Instituto AOCP).","regras":["É necessário atingir aptidão em todos os 3 exercícios.","Conferir no edital de convocação a quantidade mínima de repetições/tempo da barra fixa vigente."],"exercicios":[{"id":"barra","nome":"Barra fixa","tipoM":"Dinâmico","tipoF":"Estático","indiceM":"Flexão dinâmica na barra fixa","indiceF":"Sustentação estática na barra","placeholderM":"Ex.: 5 reps","placeholderF":"Ex.: 15 s","regras":"Execução conforme parâmetros técnicos do Edital nº 1/2024 do Instituto AOCP."},{"id":"abdominal","nome":"Teste abdominal","tipoM":"Resistência local","tipoF":"Resistência local","indiceM":"Mín. 38 repetições","indiceF":"Mín. 29 repetições","placeholderM":"Ex.: 40 reps","placeholderF":"Ex.: 31 reps","regras":"Executar o número mínimo de repetições válidas dentro do tempo previsto no edital."},{"id":"c12","nome":"Corrida de 12 minutos","tipoM":"Resistência aeróbica","tipoF":"Resistência aeróbica","indiceM":"Mín. 2.400 metros","indiceF":"Mín. 2.000 metros","placeholderM":"Ex.: 2.480 m","placeholderF":"Ex.: 2.080 m","regras":"Percorrer a distância mínima dentro do tempo limite de 12 minutos na pista demarcada."}],"checklist":[{"id":"atestado","texto":"Atestado médico específico de aptidão física dentro da validade do edital."},{"id":"doc","texto":"Documento oficial de identidade original com foto."},{"id":"roupa","texto":"Roupa esportiva e tênis adequados para barra, abdominal e corrida."},{"id":"convocacao","texto":"Conferir local, horário e índice exato da barra fixa no edital de convocação."}]},"fontes":["https://www.trf2.jus.br/trf2/consultas-e-servicos/concurso-de-servidores-2024","https://static.trf2.jus.br/nas-internet/documento/transparencia/gestao-de-pessoas/concursos-e-estagios/concurso-2024/edital-de-concurso-publico-n-1-2024.pdf","https://arquivos-site.institutoaocp.org.br/publicacoes/20ab98b7-7759-45fa-ad37-6b5a317bcb27.pdf"],"estilo":["Cinco alternativas, uma correta; erro não desconta.","Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."]};</script>
-  <script src="data/pcmg/direito-administrativo-3.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-administrativo-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-administrativo.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-constitucional-3.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-constitucional-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-constitucional.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-penal-2.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-penal-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direito-penal.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direitos-humanos-3.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direitos-humanos-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/direitos-humanos.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/estudo-a.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/estudo-b.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/lingua-portuguesa-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/lingua-portuguesa.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/processo-penal-3.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/processo-penal-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/processo-penal.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/raciocinio-logico-3.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/raciocinio-logico-4.js?v=my2ubvmt"></script>
-  <script src="data/pcmg/raciocinio-logico.js?v=my2ubvmt"></script>
-  <script src="data/pcerj/estudo-pcerj.js?v=my2ubvmt"></script>
-  <script src="data/pcerj/lingua-portuguesa.js?v=my2ubvmt"></script>
-  <script src="data/prfadm/direito-administrativo.js?v=my2ubvmt"></script>
-  <script src="data/prfadm/estudo-prfadm.js?v=my2ubvmt"></script>
-  <script src="data/judicial/estudo-judicial.js?v=my2ubvmt"></script>
-  <script src="data/judicial/legislacao.js?v=my2ubvmt"></script>
-  <script src="data/judicial/regime.js?v=my2ubvmt"></script>
-  <script src="data/judicial/seguranca-2.js?v=my2ubvmt"></script>
-  <script src="data/judicial/seguranca-3.js?v=my2ubvmt"></script>
-  <script src="data/judicial/seguranca-4.js?v=my2ubvmt"></script>
-  <script src="data/judicial/seguranca-5.js?v=my2ubvmt"></script>
-  <script src="data/judicial/seguranca.js?v=my2ubvmt"></script>
-  <script src="data/judicial/sustentabilidade.js?v=my2ubvmt"></script>
-  <script src="data/rio/estudo-rio.js?v=my2ubvmt"></script>
-  <script src="data/rio/gestao-estrategica-2.js?v=my2ubvmt"></script>
-  <script src="data/rio/gestao-estrategica.js?v=my2ubvmt"></script>
-  <script src="data/rio/legislacao-seguranca-2.js?v=my2ubvmt"></script>
-  <script src="data/rio/legislacao-seguranca.js?v=my2ubvmt"></script>
-  <script src="data/rio/normas-cjf-2.js?v=my2ubvmt"></script>
-  <script src="data/rio/normas-cjf.js?v=my2ubvmt"></script>
-  <script src="data/trf/simulados.js?v=my2ubvmt"></script>
-  <script src="js/reuso.js?v=my2ubvmt"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="data/pcmg/direito-administrativo-3.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-administrativo-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-administrativo.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-constitucional-3.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-constitucional-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-constitucional.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-penal-2.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-penal-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direito-penal.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direitos-humanos-3.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direitos-humanos-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/direitos-humanos.js?v=my3ksdob"></script>
+  <script src="data/pcmg/estudo-a.js?v=my3ksdob"></script>
+  <script src="data/pcmg/estudo-b.js?v=my3ksdob"></script>
+  <script src="data/pcmg/lingua-portuguesa-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/lingua-portuguesa.js?v=my3ksdob"></script>
+  <script src="data/pcmg/processo-penal-3.js?v=my3ksdob"></script>
+  <script src="data/pcmg/processo-penal-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/processo-penal.js?v=my3ksdob"></script>
+  <script src="data/pcmg/raciocinio-logico-3.js?v=my3ksdob"></script>
+  <script src="data/pcmg/raciocinio-logico-4.js?v=my3ksdob"></script>
+  <script src="data/pcmg/raciocinio-logico.js?v=my3ksdob"></script>
+  <script src="data/pcerj/estudo-pcerj.js?v=my3ksdob"></script>
+  <script src="data/pcerj/lingua-portuguesa.js?v=my3ksdob"></script>
+  <script src="data/prfadm/direito-administrativo.js?v=my3ksdob"></script>
+  <script src="data/prfadm/estudo-prfadm.js?v=my3ksdob"></script>
+  <script src="data/judicial/estudo-judicial.js?v=my3ksdob"></script>
+  <script src="data/judicial/legislacao.js?v=my3ksdob"></script>
+  <script src="data/judicial/regime.js?v=my3ksdob"></script>
+  <script src="data/judicial/seguranca-2.js?v=my3ksdob"></script>
+  <script src="data/judicial/seguranca-3.js?v=my3ksdob"></script>
+  <script src="data/judicial/seguranca-4.js?v=my3ksdob"></script>
+  <script src="data/judicial/seguranca-5.js?v=my3ksdob"></script>
+  <script src="data/judicial/seguranca.js?v=my3ksdob"></script>
+  <script src="data/judicial/sustentabilidade.js?v=my3ksdob"></script>
+  <script src="data/rio/estudo-rio.js?v=my3ksdob"></script>
+  <script src="data/rio/gestao-estrategica-2.js?v=my3ksdob"></script>
+  <script src="data/rio/gestao-estrategica.js?v=my3ksdob"></script>
+  <script src="data/rio/legislacao-seguranca-2.js?v=my3ksdob"></script>
+  <script src="data/rio/legislacao-seguranca.js?v=my3ksdob"></script>
+  <script src="data/rio/normas-cjf-2.js?v=my3ksdob"></script>
+  <script src="data/rio/normas-cjf.js?v=my3ksdob"></script>
+  <script src="data/trf/simulados.js?v=my3ksdob"></script>
+  <script src="data/niveis.js?v=my3ksdob"></script>
+  <script src="js/reuso.js?v=my3ksdob"></script>
+  <script src="js/app.js?v=28"></script>
 </body>
 </html>

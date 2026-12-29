@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
   <header class="topbar">
@@ -18,7 +18,7 @@
         <span class="brand-text">Simulador <small id="brand-sub">Certo ou Errado · estilo CEBRASPE</small></span>
       </a>
       <nav class="concursos" aria-label="Concurso"><a href="index.html" data-c="prf">PRF</a><a href="prfadm.html" data-c="prfadm">PRF Adm</a><a href="pf.html" data-c="pf">PF</a><a href="abin.html" data-c="abin">ABIN</a><a href="anpd.html" data-c="anpd">ANPD</a><a href="gcmangra.html" data-c="gcmangra">GCM Angra</a><a href="pcmg.html" data-c="pcmg">PCMG</a><a href="pcerj.html" data-c="pcerj">PCERJ</a><a href="trt.html" data-c="trt">TRT RJ</a><a href="trf.html" data-c="trf">TRF RJ</a></nav>
-      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a><a href="#" data-view="taf" id="nav-taf" hidden>TAF</a><a href="#" data-view="agenda">Agenda</a></nav>
+      <nav class="topnav"><a href="#" data-view="home" class="ativo">Simular</a><a href="#" data-view="portfolio">Portfólio</a><a href="#" data-view="painel">Painel</a><a href="#" data-view="evolucao">Evolução</a><a href="relacao.html" id="nav-edital">Edital</a><a href="#" data-view="taf" id="nav-taf" hidden>TAF</a><a href="#" data-view="agenda">Agenda</a></nav>
     </div>
   </header>
 
@@ -185,22 +185,29 @@
     <!-- PORTFÓLIO -->
     <section id="view-portfolio" class="view" hidden>
       <div class="hero">
-        <h1>Portfólio de erros</h1>
-        <p>Toda questão que você erra ou deixa em branco em um simulado ou prova completa vem para cá, agrupada por tópico do edital e com material de estudo: resumo, pontos-chave, macetes, dicas e pegadinhas. Quando você acertar a questão depois (no treino ou em outra prova), ela passa a contar como recuperada.</p>
+        <h1>Portfólio de questões e erros</h1>
+        <p>Todas as questões feitas nos simulados, provas completas e sessões de treino ficam reunidas aqui, agrupadas por tópico do edital e com material de estudo (resumo, pontos-chave, macetes, dicas e pegadinhas). As erradas ou em branco ficam marcadas como pendentes até você acertá-las depois.</p>
       </div>
       <div id="port-stats" class="stat-grid stat-grid-4"></div>
       <div class="card port-ctrl">
         <label class="field"><span>Disciplina</span><select id="port-disc"></select></label>
         <label class="field"><span>Mostrar</span>
           <select id="port-status">
-            <option value="pendentes">Pendentes</option>
-            <option value="recuperadas">Recuperadas</option>
-            <option value="todas">Todas</option>
+            <option value="todas" selected>Todas as feitas (simulados e treinos)</option>
+            <option value="simulados">Feitas nos simulados e provas</option>
+            <option value="pendentes">Pendentes (erradas / em branco)</option>
+            <option value="recuperadas">Recuperadas (acertou depois)</option>
+            <option value="acertadas">Acertadas de primeira</option>
           </select>
         </label>
         <button type="button" class="btn btn-primary" id="port-treinar">Treinar pendentes</button>
       </div>
       <div id="port-lista"></div>
+    </section>
+
+    <!-- PAINEL POR NÍVEL DE DIFICULDADE (TODOS OS CONCURSOS) -->
+    <section id="view-painel" class="view" hidden>
+      <div id="painel-conteudo"></div>
     </section>
 
     <!-- EDITAL (concursos com estrutura em window.ESTRUTURA) -->
@@ -225,6 +232,7 @@
         <p>Acompanhe quanto dos seus erros você já recuperou e como o seu aproveitamento evolui de prova em prova.</p>
       </div>
       <div id="evo-stats" class="stat-grid stat-grid-4"></div>
+      <div class="card evo-card"><h2>Acertos por nível de dificuldade neste concurso</h2><p class="muted sub">Taxa de acerto (%) em questões Fáceis (azul), Médias (verde) e Difíceis (vermelho).</p><div id="evo-pizza"></div></div>
       <div class="card evo-card"><h2>Aproveitamento por simulado ou prova</h2><p class="muted sub">Nota líquida (acertos − erros) ÷ número de itens, em ordem cronológica.</p><div id="evo-chart1"></div></div>
       <div class="card evo-card"><h2>Erros separados × recuperados</h2><p class="muted sub">Total acumulado por dia. Quanto mais a linha de recuperadas se aproxima da de separadas, melhor.</p><div id="evo-chart2"></div></div>
       <div class="card evo-card"><h2>Evolução por disciplina</h2><div id="evo-tabela"></div></div>
@@ -238,38 +246,39 @@
   <script src="js/agenda.js?v=22"></script>
   <script>window.CONCURSO = {"id":"pcerj","sigla":"PCERJ","nome":"PCERJ — Investigador Policial","store":"pcerj-simulador-v1","reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Direito Constitucional"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Direito Administrativo"},{"de":"pcmg","disciplina":"Direito Penal","para":"Direito Penal"},{"de":"pcmg","disciplina":"Legislação Penal e Processual Extravagante","para":"Direito Penal"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Direito Processual Penal"},{"de":"pcmg","disciplina":"Informática Básica","para":"Informática Básica"}],"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"extras":[],"ordem":["Língua Portuguesa","Direito Constitucional","Direito Administrativo","Direito Penal","Direito Processual Penal","Informática Básica"],"padrao":"Língua Portuguesa","rotuloEdital":"Edital PCERJ","prova":{"blocos":[{"bloco":"Língua Portuguesa","minimo":15,"itens":[["Língua Portuguesa",30]]},{"bloco":"Conhecimentos Específicos","minimo":30,"itens":[["Direito Constitucional",12],["Direito Administrativo",13],["Direito Penal",18],["Direito Processual Penal",17]]},{"bloco":"Informática","minimo":5,"itens":[["Informática Básica",10]]}],"minimoTotal":50,"naoZerar":false,"lingua":false,"pesos":null,"tempo":"5 horas","criterios":"Mínimo de 50% em cada módulo: 15 em Português, 30 em Conhecimentos Específicos e 5 em Informática. A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","nota":"Distribuição por disciplina conforme a última prova (FGV, 2022)."},"textos":{"titulo":"Simulador PCERJ · Múltipla escolha","sub":"Múltipla escolha · estilo FGV","heroTitulo":"Treine para PCERJ — Investigador Policial no formato da banca","heroTexto":"Escolha a alternativa correta (atalhos: teclas A, B, C, D, E). Na correção, o erro <b>não desconta</b>: nunca deixe questão em branco.","rodape":"Questões inéditas elaboradas no estilo da banca FGV para estudo. Não são questões oficiais nem reproduzem provas anteriores. Progresso, portfólio e simulados deste concurso ficam separados dos demais."}};
   window.ESTRUTURA = {"id":"pcerj","sigla":"PCERJ","nome":"PCERJ — Investigador Policial","banca":"FGV","edital":"Edital PCERJ nº 2 (concurso de 2021)","anoProva":2022,"formato":{"tipo":"multipla","alternativas":["A","B","C","D","E"],"erroDesconta":false},"totalQuestoes":100,"minimoTotal":50,"duracao":"5 horas","criterios":"Mínimo de 50% em cada módulo: 15 em Português, 30 em Conhecimentos Específicos e 5 em Informática. A divisão por disciplina dentro dos blocos é aproximada: o edital fixa só o total do bloco.","blocos":[{"nome":"Língua Portuguesa","minimo":15,"disciplinas":[{"nome":"Língua Portuguesa","questoes":30,"topicos":["Gênero e interpretação do texto","Semântica","Morfologia","Sintaxe","Coesão","Ortografia e acentuação","Crase","Pontuação","Reescrita e variação linguística"]}]},{"nome":"Conhecimentos Específicos","minimo":30,"disciplinas":[{"nome":"Direito Constitucional","questoes":12,"topicos":["Direitos e deveres","Direitos sociais, nacionalidade e políticos","Repartição de competências","Administração pública","Poder Executivo","Segurança pública na CF e na Constituição do RJ","Ordem social"]},{"nome":"Direito Administrativo","questoes":13,"topicos":["Organização","Princípios","Poderes","Atos","Agentes","Decreto-Lei 220/1975 e Decreto 2.479/1979","Decreto-Lei 218/1975 e Decreto 3.044/1980","Licitação","Controle","Responsabilidade civil"]},{"nome":"Direito Penal","questoes":18,"topicos":["Parte geral","Penas","Concurso de crimes","Crimes em espécie","Tortura","Drogas","Abuso de autoridade","ECA","Trânsito","Meio ambiente","Consumidor","Lavagem","Armas","Hediondos","Interceptação","Maria da Penha","Racismo","Organização criminosa","Pessoa com deficiência"]},{"nome":"Direito Processual Penal","questoes":17,"topicos":["Inquérito policial","Algemas","Ação penal","Prisões","BNMP","Medidas cautelares","Violência doméstica","Identificação criminal e perfil genético","Busca e apreensão","Prova e cadeia de custódia","Juizados especiais e TCO"]}]},{"nome":"Informática","minimo":5,"disciplinas":[{"nome":"Informática Básica","questoes":10,"topicos":["Hardware","Arquivos digitais","Windows 10","Editores de texto","Planilhas","Internet e navegadores","Segurança","E-mail","Microsoft Office e LibreOffice"]}]}],"reuso":[{"de":"pcmg","disciplina":"Língua Portuguesa","para":"Língua Portuguesa"},{"de":"pcmg","disciplina":"Direito Constitucional","para":"Direito Constitucional"},{"de":"pcmg","disciplina":"Direito Administrativo","para":"Direito Administrativo"},{"de":"pcmg","disciplina":"Direito Penal","para":"Direito Penal"},{"de":"pcmg","disciplina":"Legislação Penal e Processual Extravagante","para":"Direito Penal"},{"de":"pcmg","disciplina":"Direito Processual Penal","para":"Direito Processual Penal"},{"de":"pcmg","disciplina":"Informática Básica","para":"Informática Básica"}],"taf":{"titulo":"TAF — PCERJ (Investigador Policial)","resumo":"Caráter eliminatório (Apto ou Inapto), com apenas uma tentativa oficial por exercício e sem compensação entre testes (Edital PCERJ nº 2/2021 — FGV). Não exige barra fixa nem natação.","regras":["Apenas 1 tentativa oficial por exercício — treine margem de segurança acima do índice mínimo.","É necessário atingir o mínimo em TODOS os 4 testes (sem compensação).","Não exige barra fixa nem natação para o cargo de Investigador."],"exercicios":[{"id":"flexao","nome":"Flexão de braços no solo (1 min)","tipoM":"Apoio 4 pontos","tipoF":"Apoio 6 pontos (joelhos)","indiceM":"Mín. 30 repetições","indiceF":"Mín. 20 repetições","placeholderM":"Ex.: 34 reps","placeholderF":"Ex.: 24 reps","regras":"Execução contínua em até 1 minuto. Homens em 4 apoios; mulheres em 6 apoios (joelhos no solo)."},{"id":"abdominal","nome":"Flexão abdominal (1 min)","tipoM":"Resistência local","tipoF":"Resistência local","indiceM":"Mín. 30 repetições","indiceF":"Mín. 25 repetições","placeholderM":"Ex.: 35 reps","placeholderF":"Ex.: 28 reps","regras":"Executar o maior número de repetições válidas em até 1 minuto."},{"id":"c100","nome":"Corrida de velocidade — 100 m","tipoM":"Velocidade","tipoF":"Velocidade","indiceM":"Máx. 20 segundos","indiceF":"Máx. 22 segundos","placeholderM":"Ex.: 17,5 s","placeholderF":"Ex.: 19,8 s","regras":"Percorrer 100 m em pista demarcada dentro do tempo máximo."},{"id":"c12","nome":"Corrida de resistência — 12 min","tipoM":"Resistência aeróbica","tipoF":"Resistência aeróbica","indiceM":"Mín. 2.400 metros","indiceF":"Mín. 2.000 metros","placeholderM":"Ex.: 2.500 m","placeholderF":"Ex.: 2.100 m","regras":"Percorrer a distância mínima no tempo limite de 12 minutos."}],"checklist":[{"id":"atestado","texto":"Atestado médico específico de aptidão física conforme edital de convocação."},{"id":"doc","texto":"Documento oficial de identidade original com foto."},{"id":"roupa","texto":"Roupa esportiva leve e tênis de corrida em bom estado."},{"id":"chegada","texto":"Chegar com antecedência ao local e horário convocados (sem atrasos)."}]},"fontes":["https://conhecimento.fgv.br/sites/default/files/concursos/edital_2_investigador_policial.pdf","https://conhecimento.fgv.br/concursos/pcrj21/02"],"estilo":["Cinco alternativas, uma correta; erro não desconta.","Casos curtos seguidos de comando objetivo; distratores com prazo, autoridade ou conceito trocado."]};</script>
-  <script src="data/pcmg/direito-administrativo-3.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-administrativo-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-administrativo.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-constitucional-3.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-constitucional-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-constitucional.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-penal-2.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-penal-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/direito-penal.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/estudo-a.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/estudo-b.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/informatica-3.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/informatica-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/informatica.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/legislacao-extravagante-3.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/legislacao-extravagante-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/legislacao-extravagante.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/lingua-portuguesa-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/lingua-portuguesa.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/processo-penal-3.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/processo-penal-4.js?v=my3ksdn2"></script>
-  <script src="data/pcmg/processo-penal.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/direito-administrativo.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/direito-constitucional.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/direito-penal.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/informatica.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/lingua-portuguesa.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/processo-penal.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/estudo-pcerj.js?v=my3ksdn2"></script>
-  <script src="data/pcerj/simulados.js?v=my3ksdn2"></script>
-  <script src="data/niveis.js?v=my3ksdn2"></script>
-  <script src="js/reuso.js?v=my3ksdn2"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="data/pcmg/direito-administrativo-3.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-administrativo-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-administrativo.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-constitucional-3.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-constitucional-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-constitucional.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-penal-2.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-penal-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/direito-penal.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/estudo-a.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/estudo-b.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/informatica-3.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/informatica-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/informatica.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/legislacao-extravagante-3.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/legislacao-extravagante-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/legislacao-extravagante-5.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/legislacao-extravagante.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/lingua-portuguesa-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/lingua-portuguesa.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/processo-penal-3.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/processo-penal-4.js?v=my8v9p0l"></script>
+  <script src="data/pcmg/processo-penal.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/direito-administrativo.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/direito-constitucional.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/direito-penal.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/informatica.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/lingua-portuguesa.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/processo-penal.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/estudo-pcerj.js?v=my8v9p0l"></script>
+  <script src="data/pcerj/simulados.js?v=my8v9p0l"></script>
+  <script src="data/niveis.js?v=my8v9p0l"></script>
+  <script src="js/reuso.js?v=my8v9p0l"></script>
+  <script src="js/app.js?v=29"></script>
 </body>
 </html>

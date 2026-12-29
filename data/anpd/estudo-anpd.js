@@ -67,6 +67,50 @@ Object.assign(window.ESTUDO, {
       'Exigir consentimento de AMBOS os pais quando a lei diz “pelo menos um”.'
     ]
   },
+  'Proteção de Dados e Plataformas|1.4 LGPD: Poder Público, transferência internacional e ANPD': {
+    resumo: 'Abrange o regime do Poder Público (arts. 23–30), transferência internacional (arts. 33–36 e Res. CD/ANPD nº 19/2024), estrutura autárquica da ANPD (Lei nº 14.460/2022) e regulamentos da ANPD sobre pequeno porte (Res. 2/2022), dosimetria (Res. 4/2023) e incidentes (Res. 15/2024).',
+    pontos: [
+      'Poder Público (arts. 23 e 26): finalidade pública + transparência ativa; regra geral VEDA transferir dados a entidades privadas (salvo exceções legais/descentralização/dados públicos).',
+      'Estatais concorrenciais (art. 24): seguem o regime privado (sujeitas a multas); estatais de políticas públicas seguem o regime público.',
+      'Transferência internacional (art. 33): adequação, cláusulas-padrão, cláusulas específicas, normas corporativas globais, selos ou hipóteses legais.',
+      'ANPD (Lei 14.460/2022): autarquia de natureza especial; Conselho Diretor (5 diretores, mandato 4 anos, decisório) × CNPD (23 membros, consultivo).',
+      'Res. 15/2024 (incidentes): prazo geral de 3 dias úteis à ANPD e titulares (dobro para pequeno porte); Res. 2/2022 exclui quem faz tratamento de ALTO RISCO.'
+    ],
+    macetes: [
+      'Conselho Diretor = 5 (Decide); CNPD = 23 (Consulta).',
+      'Incidente ANPD (Res. 15/2024): “3 dias úteis regra geral; 6 para pequeno porte”.'
+    ],
+    dicas: [
+      'Na Res. CD/ANPD nº 4/2023 (dosimetria), boas práticas prévias comprovadas funcionam como atenuante.',
+      'Art. 16 da LGPD permite conservar dados após o término do tratamento para cumprir obrigação legal ou regulatória.'
+    ],
+    pegadinhas: [
+      'Dizer que a ANPD ainda é órgão da Presidência da República (texto revogado pela Lei 14.460/2022).',
+      'Afirmar que pequeno porte com tratamento de ALTO RISCO continua dispensado de indicar encarregado.'
+    ]
+  },
+  'Proteção de Dados e Plataformas|1.5 Governança em privacidade, boas práticas e plataformas digitais': {
+    resumo: 'Trata de programas de governança (art. 50), ROPA (art. 37), segurança e Privacy by Design (arts. 46–47), regulação do encarregado (Res. CD/ANPD nº 18/2024), teste de legítimo interesse (art. 10), cookies, dark patterns e raspagem de dados públicos.',
+    pontos: [
+      'ROPA (art. 37): controlador E operador devem manter registro das operações, especialmente sob legítimo interesse.',
+      'Encarregado (Res. 18/2024): pode ser pessoa natural ou jurídica (interna ou externa), sem conflito de interesses e sem responsabilidade pessoal perante a ANPD.',
+      'Legítimo interesse (art. 10): exige situação concreta, teste de balanceamento (expectativas do titular), minimização e transparência/opt-out.',
+      'Cookies e Dark Patterns: consentimento não se presume por rolagem ou caixas pré-marcadas; rejeitar cookies não essenciais deve ser fácil.',
+      'Dados manifestamente públicos (art. 7º, §§ 3º, 4º e 7º): dispensam consentimento inicial, mas continuam protegidos pelos princípios e direitos da LGPD.'
+    ],
+    macetes: [
+      'Teste LIA em 3 passos: Finalidade concreta → Necessidade mínima → Balanceamento + Salvaguardas.',
+      'ROPA = Controlador + Operador (os dois registram!).'
+    ],
+    dicas: [
+      'Controladores conjuntos diretamente envolvidos no dano respondem solidariamente (art. 42, § 1º, II).',
+      'O dever de segurança da informação subsiste mesmo após o término do tratamento (art. 47).'
+    ],
+    pegadinhas: [
+      'Dizer que dado tornado público pelo titular em rede social sai do escopo da LGPD para qualquer scraping comercial.',
+      'Proibir pessoa jurídica externa (DPO as a Service) na função de encarregado.'
+    ]
+  },
   'Regulação e Agências Reguladoras|2.1 Lei 13.848/2019 e agências reguladoras': {
     resumo: 'A Lei Geral das Agências Reguladoras (Lei nº 13.848/2019) disciplina gestão, autonomia, processo decisório colegiado, transparência, controle social e articulação interinstitucional das autarquias em regime especial.',
     pontos: [

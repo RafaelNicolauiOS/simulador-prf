@@ -27,8 +27,18 @@
   function notaDe(c, e) { return CFG.formato.erroDesconta ? c - e : c; }
   function rotResp(v) { return MC ? v : (v === 'C' ? 'Certo' : 'Errado'); }
   var ROT_NIVEL = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' };
+  function nivelPorId(id) {
+    var M = window.NIVEIS || {}, cur = String(id || '');
+    for (var i = 0; i < 4; i++) {
+      if (ROT_NIVEL[M[cur]]) return M[cur];
+      var p = cur.indexOf('_');
+      if (p < 0) break;
+      cur = cur.slice(p + 1);
+    }
+    return null;
+  }
   function nivelDe(q) {
-    var n = q && (q.nivel || (window.NIVEIS && window.NIVEIS[q.id]));
+    var n = q && (q.nivel || nivelPorId(q.id));
     return ROT_NIVEL[n] ? n : 'medio';
   }
   function htmlNivel(q) {
@@ -58,6 +68,14 @@
   // Portfólio de erros: itens errados ou em branco em simulados/provas
   // { id: { desde, vezes, ult: 'erro'|'branco', tent, acertos, rec, recEm } }
   db.port = db.port || {};
+  // Marca itens já separados anteriormente (vinham exclusivamente de simulados/provas) e migra erros antigos de db.q
+  Object.keys(db.port).forEach(function (id) { if (db.port[id].sim === undefined) db.port[id].sim = 1; });
+  Object.keys(db.q).forEach(function (id) {
+    var s = db.q[id];
+    if (s && s.t > s.c && !db.port[id]) {
+      db.port[id] = { desde: Date.now(), vezes: s.t - s.c, ult: 'erro', tent: s.c ? 1 : 0, acertos: s.c, rec: !!s.ult, recEm: s.ult ? Date.now() : null };
+    }
+  });
 
   /* ---------- Rodadas sem repetição ----------
    * Por disciplina: itens já respondidos ficam fora das sessões até que
@@ -126,8 +144,8 @@
     return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
   }
   function mostrar(view) {
-    ['home', 'quiz', 'result', 'portfolio', 'evolucao', 'edital', 'agenda', 'taf'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
-    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'evolucao', 'edital', 'agenda', 'taf'].indexOf(view) < 0 && a.dataset.view === 'home')); });
+    ['home', 'quiz', 'result', 'portfolio', 'painel', 'evolucao', 'edital', 'agenda', 'taf'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.topnav [data-view]').forEach(function (a) { a.classList.toggle('ativo', a.dataset.view === view || (['portfolio', 'painel', 'evolucao', 'edital', 'agenda', 'taf'].indexOf(view) < 0 && a.dataset.view === 'home')); });
     window.scrollTo(0, 0);
   }
 
@@ -471,7 +489,8 @@
       if (S.revelado[q.id]) return;
       S.resp[q.id] = v;
       S.revelado[q.id] = true;
-      registrar(q, v);
+      registrar(q, v, false);
+      if (v !== q.gabarito) { separar(q, false, false); S.separadas = (S.separadas || 0) + 1; salvar(); }
       render();
     } else {
       S.resp[q.id] = S.resp[q.id] === v ? undefined : v;
@@ -479,24 +498,27 @@
     }
   }
 
-  function registrar(q, v) {
+  function registrar(q, v, emSim) {
     var s = db.q[q.id] || { t: 0, c: 0 };
     var ok = v === q.gabarito;
     s.t++; if (ok) s.c++; s.ult = ok;
+    if (emSim) s.sim = 1; else s.tr = 1;
     db.q[q.id] = s;
     ciclo(q.disciplina).visto[q.id] = 1;
     var p = db.port[q.id];
     if (p) {                       // nova tentativa de um item do portfólio
       p.tent++;
+      if (emSim) p.sim = 1;
       if (ok) { p.acertos++; p.rec = true; if (!p.recEm) p.recEm = Date.now(); }
       else p.rec = false;
     }
     salvar();
   }
-  function separar(q, branco) {
+  function separar(q, branco, emSim) {
     var p = db.port[q.id];
     if (!p) p = db.port[q.id] = { desde: Date.now(), vezes: 0, tent: 0, acertos: 0, rec: false, recEm: null };
     p.vezes++; p.ult = branco ? 'branco' : 'erro'; p.rec = false;
+    if (emSim) p.sim = 1;
   }
 
   function avancar() {
@@ -509,11 +531,11 @@
       var brancos = S.lista.filter(function (q) { return !S.resp[q.id]; }).length;
       var msg = brancos ? 'Você deixou ' + brancos + ' item(ns) em branco. Finalizar mesmo assim?' : (S.modo === 'prova' ? 'Finalizar e corrigir a prova?' : 'Finalizar e corrigir o simulado?');
       if (!confirm(msg)) return;
-      S.lista.forEach(function (q) { if (S.resp[q.id]) registrar(q, S.resp[q.id]); });
+      S.lista.forEach(function (q) { if (S.resp[q.id]) registrar(q, S.resp[q.id], true); });
       S.separadas = 0;
       S.lista.forEach(function (q) {
         var r = S.resp[q.id];
-        if (!r || r !== q.gabarito) { separar(q, !r); S.separadas++; }
+        if (!r || r !== q.gabarito) { separar(q, !r, true); S.separadas++; }
       });
       salvar();
     }
@@ -557,9 +579,12 @@
 
     renderBlocos(liq);
     var avisoPort = $('#r-port');
-    if (S.modo !== 'treino' && S.separadas) {
-      avisoPort.innerHTML = '📌 <b>' + S.separadas + '</b> ' + (S.separadas === 1 ? 'questão errada ou em branco foi separada' : 'questões erradas ou em branco foram separadas') +
-        ' no seu portfólio, com material de estudo do tópico. <button type="button" class="link-btn" id="ir-port">Abrir portfólio</button>';
+    if (S.modo !== 'treino' || S.separadas) {
+      var txtPort = S.modo !== 'treino'
+        ? '📌 As <b>' + n + '</b> questões deste ' + (S.modo === 'prova' ? 'simulado/prova' : 'simulado') + ' já estão no seu portfólio com material de estudo' +
+          (S.separadas ? ' (<b>' + S.separadas + '</b> pendente' + (S.separadas === 1 ? '' : 's') + ' para revisar).' : ' (100% acertadas!).')
+        : '📌 <b>' + S.separadas + '</b> ' + (S.separadas === 1 ? 'questão errada foi separada' : 'questões erradas foram separadas') + ' no seu portfólio com material de estudo.';
+      avisoPort.innerHTML = txtPort + ' <button type="button" class="link-btn" id="ir-port">Abrir portfólio</button>';
       avisoPort.hidden = false;
       $('#ir-port').onclick = function () { clearInterval(tick); S = null; fecharCiclos(); abrirPortfolio(); };
     } else avisoPort.hidden = true;
@@ -637,6 +662,20 @@
     return Object.keys(db.port).map(function (id) { return { q: POR_ID_GLOBAL[id], p: db.port[id] }; })
       .filter(function (x) { return x.q; });
   }
+  function itensPortfolioCompleto() {
+    var mapaIds = {};
+    Object.keys(db.port).forEach(function (id) { mapaIds[id] = 1; });
+    Object.keys(db.q).forEach(function (id) { mapaIds[id] = 1; });
+    var temSimHist = (db.hist || []).some(function (h) { return h.modo !== 'treino'; });
+    return Object.keys(mapaIds).map(function (id) {
+      var q = POR_ID_GLOBAL[id];
+      if (!q) return null;
+      var p = db.port[id] || null, s = db.q[id] || null;
+      var tipo = p ? (p.rec ? 'recuperada' : 'pendente') : 'acertada';
+      var emSim = !!((p && p.sim) || (s && s.sim) || (temSimHist && s && !s.tr));
+      return { q: q, p: p, s: s, tipo: tipo, emSim: emSim };
+    }).filter(Boolean);
+  }
   var POR_ID_GLOBAL = {};
   BANCO.forEach(function (q) { POR_ID_GLOBAL[q.id] = q; });
   var ORDEM_DISC = CFG.ordem || [];
@@ -656,35 +695,40 @@
   function abrirPortfolio() { renderPortfolio(); mostrar('portfolio'); }
 
   function renderPortfolio() {
-    var todos = itensPortfolio();
-    var pend = todos.filter(function (x) { return !x.p.rec; }), recup = todos.length - pend.length;
+    var todos = itensPortfolioCompleto();
+    var erros = itensPortfolio();
+    var pend = erros.filter(function (x) { return !x.p.rec; }), recup = erros.length - pend.length;
+    var dominadas = todos.filter(function (x) { return x.tipo !== 'pendente'; }).length;
     $('#port-stats').innerHTML =
-      '<div class="stat"><b>' + todos.length + '</b><small>questões separadas</small></div>' +
-      '<div class="stat"><b>' + pend.length + '</b><small>pendentes para revisar</small></div>' +
-      '<div class="stat"><b>' + recup + '</b><small>recuperadas (acertou depois)</small></div>' +
-      '<div class="stat"><b>' + (todos.length ? Math.round(recup / todos.length * 100) + '%' : '—') + '</b><small>taxa de recuperação</small></div>';
+      '<div class="stat"><b>' + todos.length + '</b><small>questões feitas no portfólio</small></div>' +
+      '<div class="stat"><b>' + pend.length + '</b><small>pendentes (erradas / em branco)</small></div>' +
+      '<div class="stat"><b>' + dominadas + '</b><small>acertadas ou recuperadas</small></div>' +
+      '<div class="stat"><b>' + (erros.length ? Math.round(recup / erros.length * 100) + '%' : '—') + '</b><small>taxa de recuperação dos erros</small></div>';
 
     var selD = $('#port-disc'), atualD = selD.value;
     var discs = unicos(todos.map(function (x) { return x.q.disciplina; })).sort(ordemDisc);
-    selD.innerHTML = '<option value="">Todas as disciplinas</option>' + discs.map(function (d) {
-      var n = todos.filter(function (x) { return x.q.disciplina === d && !x.p.rec; }).length;
-      return '<option value="' + esc(d) + '">' + esc(d) + ' (' + n + ' pendentes)</option>';
+    selD.innerHTML = '<option value="">Todas as disciplinas (' + todos.length + ')</option>' + discs.map(function (d) {
+      var totD = todos.filter(function (x) { return x.q.disciplina === d; }).length;
+      var n = todos.filter(function (x) { return x.q.disciplina === d && x.tipo === 'pendente'; }).length;
+      return '<option value="' + esc(d) + '">' + esc(d) + ' (' + totD + ' feitas · ' + n + ' pend.)</option>';
     }).join('');
     if (discs.indexOf(atualD) >= 0) selD.value = atualD;
 
     var status = $('#port-status').value, d = selD.value;
     var vis = todos.filter(function (x) {
       if (d && x.q.disciplina !== d) return false;
-      if (status === 'pendentes') return !x.p.rec;
-      if (status === 'recuperadas') return x.p.rec;
+      if (status === 'simulados') return x.emSim;
+      if (status === 'pendentes') return x.tipo === 'pendente';
+      if (status === 'recuperadas') return x.tipo === 'recuperada';
+      if (status === 'acertadas') return x.tipo === 'acertada';
       return true;
     });
-    var pendVis = vis.filter(function (x) { return !x.p.rec; });
-    $('#port-treinar').disabled = !pendVis.length;
-    $('#port-treinar').textContent = 'Treinar ' + pendVis.length + ' pendente' + (pendVis.length === 1 ? '' : 's') + ' (modo treino)';
+    var pendBase = todos.filter(function (x) { return (!d || x.q.disciplina === d) && x.tipo === 'pendente'; });
+    $('#port-treinar').disabled = !pendBase.length;
+    $('#port-treinar').textContent = 'Treinar ' + pendBase.length + ' pendente' + (pendBase.length === 1 ? '' : 's') + ' (modo treino)';
 
     if (!todos.length) {
-      $('#port-lista').innerHTML = '<div class="card vazio"><h3>Seu portfólio está vazio</h3><p class="muted">Faça um simulado ou uma prova completa. Ao finalizar, as questões que você errar ou deixar em branco são separadas aqui automaticamente, agrupadas por tópico e com material de estudo.</p></div>';
+      $('#port-lista').innerHTML = '<div class="card vazio"><h3>Seu portfólio está vazio</h3><p class="muted">Resolva questões no simulado, na prova completa ou no treino. Todas as questões feitas aparecem aqui agrupadas por tópico e com material de estudo.</p></div>';
       return;
     }
     if (!vis.length) { $('#port-lista').innerHTML = '<p class="muted">Nenhuma questão com esses filtros.</p>'; return; }
@@ -698,21 +742,26 @@
     });
     var html = Object.keys(grupos).sort(ordemDisc).map(function (disc) {
       var topicos = Object.keys(grupos[disc]).sort(function (a, b) {
-        return grupos[disc][b].filter(function (x) { return !x.p.rec; }).length - grupos[disc][a].filter(function (x) { return !x.p.rec; }).length ||
+        return grupos[disc][b].filter(function (x) { return x.tipo === 'pendente'; }).length - grupos[disc][a].filter(function (x) { return x.tipo === 'pendente'; }).length ||
           rotuloChave(a).localeCompare(rotuloChave(b), 'pt-BR', { numeric: true });
       });
       return '<section class="port-disc"><h2>' + esc(disc) + '</h2>' + topicos.map(function (k) {
-        var itens = grupos[disc][k], np = itens.filter(function (x) { return !x.p.rec; }).length;
+        var itens = grupos[disc][k], np = itens.filter(function (x) { return x.tipo === 'pendente'; }).length;
         return '<article class="card port-top"><div class="port-top-head"><div><h3>' + esc(rotuloChave(k)) + '</h3>' +
-          '<span class="muted">' + itens.length + ' separada' + (itens.length === 1 ? '' : 's') + ' · ' +
-          (np ? '<b class="txt-bad">' + np + ' pendente' + (np === 1 ? '' : 's') + '</b>' : '<b class="txt-ok">tudo recuperado</b>') + '</span></div>' +
-          '<button type="button" class="btn btn-sm" data-treinar="' + esc(k) + '"' + (np ? '' : ' disabled') + '>Treinar tópico</button></div>' +
+          '<span class="muted">' + itens.length + ' feita' + (itens.length === 1 ? '' : 's') + ' · ' +
+          (np ? '<b class="txt-bad">' + np + ' pendente' + (np === 1 ? '' : 's') + '</b>' : '<b class="txt-ok">em dia (' + itens.length + ' dominada' + (itens.length === 1 ? '' : 's') + ')</b>') + '</span></div>' +
+          '<button type="button" class="btn btn-sm" data-treinar="' + esc(k) + '"' + (np ? '' : ' disabled') + '>Treinar pendentes</button></div>' +
           '<details class="port-det" open><summary>Material de estudo</summary>' + htmlEstudo(k) + '</details>' +
           '<details class="port-det"><summary>Questões (' + itens.length + ')</summary>' + itens.map(function (x) {
-            var q = x.q, p = x.p;
-            return '<div class="rev ' + (p.rec ? 'ok' : 'bad') + '"><div class="rev-head"><span class="rev-meta">#' + q.id + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' ' + htmlNivel(q) + '</span>' +
-              '<span>' + (p.rec ? '<span class="pill ok">Recuperada</span>' : '<span class="pill bad">' + (p.ult === 'branco' ? 'Em branco' : 'Errada') + '</span>') +
-              ' · separada ' + p.vezes + 'x · tentativas depois: ' + p.tent + '</span></div>' +
+            var q = x.q, p = x.p, s = x.s;
+            var okCard = x.tipo !== 'pendente';
+            var selo = x.tipo === 'recuperada'
+              ? '<span class="pill ok">Recuperada</span> · errou ' + p.vezes + 'x · acertou depois'
+              : x.tipo === 'acertada'
+                ? '<span class="pill ok">Acertada</span>' + (s ? ' · ' + s.c + '/' + s.t + ' acertos' : '') + (x.emSim ? ' · Simulado/Prova' : '')
+                : '<span class="pill bad">' + (p.ult === 'branco' ? 'Em branco' : 'Errada') + '</span> · separada ' + p.vezes + 'x' + (p.tent ? ' · tentativas depois: ' + p.tent : '');
+            return '<div class="rev ' + (okCard ? 'ok' : 'bad') + '"><div class="rev-head"><span class="rev-meta">#' + q.id + (q.fonte ? ' · ' + esc(q.fonte) : '') + ' ' + htmlNivel(q) + '</span>' +
+              '<span>' + selo + '</span></div>' +
               '<p>' + esc(q.enunciado) + '</p>' + htmlAlternativas(q) + '<p class="coment"><b>Gabarito: ' + rotResp(q.gabarito) + '</b></p><div class="coment">' + comentarioHtml(q.comentario) + '</div></div>';
           }).join('') + '</details></article>';
       }).join('') + '</section>';
@@ -784,6 +833,9 @@
       '<div class="stat"><b>' + provas.length + '</b><small>simulados e provas feitos</small></div>' +
       '<div class="stat"><b>' + (melhor === null ? '—' : melhor + '%') + '</b><small>melhor aproveitamento (nota líquida ÷ itens)</small></div>';
 
+    var boxPizza = $('#evo-pizza');
+    if (boxPizza) boxPizza.innerHTML = blocoPizzaHtml(statsNivelDeStore(db), 'taxa');
+
     // Gráfico 1: aproveitamento por prova
     var c1 = $('#evo-chart1');
     if (provas.length < 2) {
@@ -845,6 +897,162 @@
     }).join('') + '</ol>' : '<p class="muted">Nenhum tópico com pendências. 👏</p>';
   }
 
+  /* ======================= Painel de Pizza por Concurso e Dificuldade ======================= */
+  var LISTA_CONCURSOS = [
+    { id: 'prf', sigla: 'PRF', nome: 'PRF — Policial Rodoviário Federal', store: 'prf-simulador-v1', href: 'index.html' },
+    { id: 'prfadm', sigla: 'PRF Adm', nome: 'PRF — Agente Administrativo', store: 'prfadm-simulador-v1', href: 'prfadm.html' },
+    { id: 'pf', sigla: 'PF', nome: 'Polícia Federal — Agente', store: 'pf-simulador-v1', href: 'pf.html' },
+    { id: 'abin', sigla: 'ABIN', nome: 'ABIN — Agente de Inteligência', store: 'abin-simulador-v1', href: 'abin.html' },
+    { id: 'anpd', sigla: 'ANPD', nome: 'ANPD — Especialista (Dados e Regulação)', store: 'anpd-simulador-v1', href: 'anpd.html' },
+    { id: 'gcmangra', sigla: 'GCM Angra', nome: 'GCM Angra dos Reis — Guarda Municipal', store: 'gcmangra-simulador-v1', href: 'gcmangra.html' },
+    { id: 'pcmg', sigla: 'PCMG', nome: 'PCMG — Investigador de Polícia', store: 'pcmg-simulador-v1', href: 'pcmg.html' },
+    { id: 'pcerj', sigla: 'PCERJ', nome: 'PCERJ — Investigador Policial', store: 'pcerj-simulador-v1', href: 'pcerj.html' },
+    { id: 'trt', sigla: 'TRT RJ', nome: 'TRT-1 (RJ) — Polícia Judicial', store: 'trt-simulador-v1', href: 'trt.html' },
+    { id: 'trf', sigla: 'TRF RJ', nome: 'TRF-2 (RJ/ES) — Polícia Judicial', store: 'trf-simulador-v1', href: 'trf.html' }
+  ];
+  var COR_NIVEL = { facil: '#2563eb', medio: '#16a34a', dificil: '#dc2626' };
+  var modoPizzaAtual = 'taxa'; // 'taxa' (% de acerto de cada nível) | 'volume' (distribuição dos acertos)
+
+  function lerStoreConcurso(storeKey) {
+    if (storeKey === STORE) return db;
+    try { return JSON.parse(localStorage.getItem(storeKey)) || {}; } catch (e) { return {}; }
+  }
+  function statsNivelDeStore(raw) {
+    var qMap = (raw && raw.q) || {};
+    var st = {
+      facil: { q: 0, t: 0, c: 0, pct: null },
+      medio: { q: 0, t: 0, c: 0, pct: null },
+      dificil: { q: 0, t: 0, c: 0, pct: null },
+      totQ: 0, totT: 0, totC: 0, totPct: null,
+      provas: ((raw && raw.hist) || []).filter(function (h) { return h.modo !== 'treino'; }).length
+    };
+    Object.keys(qMap).forEach(function (id) {
+      var s = qMap[id];
+      if (!s || !s.t) return;
+      var nv = nivelPorId(id) || (POR_ID_GLOBAL[id] && POR_ID_GLOBAL[id].nivel) || 'medio';
+      if (!st[nv]) nv = 'medio';
+      st[nv].q++; st[nv].t += s.t; st[nv].c += s.c;
+      st.totQ++; st.totT += s.t; st.totC += s.c;
+    });
+    ['facil', 'medio', 'dificil'].forEach(function (nv) {
+      if (st[nv].t > 0) st[nv].pct = Math.round(st[nv].c / st[nv].t * 100);
+    });
+    if (st.totT > 0) st.totPct = Math.round(st.totC / st.totT * 100);
+    return st;
+  }
+
+  function svgPizza(st, modo) {
+    var cx = 80, cy = 80, r = 70;
+    var fatias = ['facil', 'medio', 'dificil'].map(function (nv) {
+      var d = st[nv];
+      var val = modo === 'volume' ? d.c : (d.pct || 0);
+      return { nv: nv, val: val, d: d, cor: COR_NIVEL[nv], rot: ROT_NIVEL[nv] };
+    }).filter(function (f) { return f.val > 0; });
+    var soma = fatias.reduce(function (s, f) { return s + f.val; }, 0);
+
+    if (!soma) {
+      var msg = st.totT ? '0% acertos' : 'Sem dados';
+      return '<svg class="pizza-svg" viewBox="0 0 160 160" role="img" aria-label="Gráfico de pizza sem acertos registrados">' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="pie-empty"/>' +
+        '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" class="pie-empty-txt">' + msg + '</text></svg>';
+    }
+    var g = '';
+    if (fatias.length === 1) {
+      var f0 = fatias[0];
+      var lbl0 = modo === 'volume' ? '100%' : f0.d.pct + '%';
+      g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f0.cor + '" class="pie-slice">' +
+        '<title>' + esc(f0.rot + ': ' + f0.d.pct + '% de acerto (' + f0.d.c + '/' + f0.d.t + ')') + '</title></circle>' +
+        '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" class="pie-lbl">' + lbl0 + '</text>';
+    } else {
+      var ang = -Math.PI / 2;
+      fatias.forEach(function (f) {
+        var frac = f.val / soma, delta = frac * Math.PI * 2;
+        var a1 = ang, a2 = ang + delta, mid = a1 + delta / 2;
+        var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        var x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        var large = delta > Math.PI ? 1 : 0;
+        var dPath = 'M ' + cx + ' ' + cy + ' L ' + x1.toFixed(2) + ' ' + y1.toFixed(2) +
+          ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + ' Z';
+        var tip = f.rot + ': ' + f.d.pct + '% de acerto (' + f.d.c + ' acertos em ' + f.d.t + ' tentativas)';
+        g += '<path d="' + dPath + '" fill="' + f.cor + '" class="pie-slice"><title>' + esc(tip) + '</title></path>';
+        if (frac >= 0.13) {
+          var lx = cx + r * 0.58 * Math.cos(mid), ly = cy + r * 0.58 * Math.sin(mid) + 4;
+          var txt = modo === 'volume' ? Math.round(frac * 100) + '%' : f.d.pct + '%';
+          g += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="pie-lbl">' + txt + '</text>';
+        }
+        ang = a2;
+      });
+    }
+    return '<svg class="pizza-svg" viewBox="0 0 160 160" role="img" aria-label="Gráfico de pizza de acertos por dificuldade">' + g + '</svg>';
+  }
+
+  function blocoPizzaHtml(st, modo) {
+    return '<div class="pizza-wrap">' + svgPizza(st, modo) +
+      '<div class="pizza-leg">' + ['facil', 'medio', 'dificil'].map(function (nv) {
+        var d = st[nv], pctTxt = d.pct === null ? '—' : d.pct + '%';
+        return '<div class="pizza-row"><div class="pizza-row-head">' +
+          '<span class="pizza-row-lbl"><i class="nivel-dot dot-' + nv + '"></i>' + ROT_NIVEL[nv] + '</span>' +
+          '<span><b>' + pctTxt + '</b> <span class="muted">(' + d.c + '/' + d.t + ')</span></span></div>' +
+          '<div class="pizza-bar"><div class="bar-' + nv + '" style="width:' + (d.pct || 0) + '%"></div></div></div>';
+      }).join('') + '</div></div>';
+  }
+
+  function abrirPainel() { renderPainel(); mostrar('painel'); }
+
+  function renderPainel() {
+    var box = $('#painel-conteudo');
+    if (!box) return;
+    var dados = LISTA_CONCURSOS.map(function (c) {
+      return { info: c, st: statsNivelDeStore(lerStoreConcurso(c.store)), atual: c.id === CFG.id };
+    });
+    var glob = { facil: { c: 0, t: 0 }, medio: { c: 0, t: 0 }, dificil: { c: 0, t: 0 }, totC: 0, totT: 0, ativos: 0 };
+    dados.forEach(function (x) {
+      if (x.st.totT > 0) glob.ativos++;
+      glob.totC += x.st.totC; glob.totT += x.st.totT;
+      ['facil', 'medio', 'dificil'].forEach(function (nv) { glob[nv].c += x.st[nv].c; glob[nv].t += x.st[nv].t; });
+    });
+    // Ordena: concurso atual primeiro, depois os que já têm questões respondidas, depois os demais na ordem do menu
+    var ordenados = dados.filter(function (x) { return x.atual; })
+      .concat(dados.filter(function (x) { return !x.atual && x.st.totT > 0; }))
+      .concat(dados.filter(function (x) { return !x.atual && x.st.totT === 0; }));
+
+    var pctDe = function (o) { return o.t ? Math.round(o.c / o.t * 100) + '%' : '—'; };
+
+    box.innerHTML =
+      '<div class="hero"><h1>Painel por concurso — Acertos por dificuldade</h1>' +
+      '<p>Gráfico de pizza para cada um dos 10 concursos comparando o seu percentual de acertos em questões <b>Fáceis (azul)</b>, <b>Médias (verde)</b> e <b>Difíceis (vermelho)</b>.</p></div>' +
+      '<div class="stat-grid stat-grid-4">' +
+        '<div class="stat"><b>' + (glob.totT ? Math.round(glob.totC / glob.totT * 100) + '%' : '—') + '</b><small>acerto geral (' + glob.totC + '/' + glob.totT + ' em ' + glob.ativos + ' concurso' + (glob.ativos === 1 ? '' : 's') + ')</small></div>' +
+        '<div class="stat"><b>' + pctDe(glob.facil) + '</b><small><i class="nivel-dot dot-facil"></i> Fácil (' + glob.facil.c + '/' + glob.facil.t + ')</small></div>' +
+        '<div class="stat"><b>' + pctDe(glob.medio) + '</b><small><i class="nivel-dot dot-medio"></i> Médio (' + glob.medio.c + '/' + glob.medio.t + ')</small></div>' +
+        '<div class="stat"><b>' + pctDe(glob.dificil) + '</b><small><i class="nivel-dot dot-dificil"></i> Difícil (' + glob.dificil.c + '/' + glob.dificil.t + ')</small></div>' +
+      '</div>' +
+      '<div class="painel-bar">' +
+        '<span class="muted" style="font-size:.88rem">' + (modoPizzaAtual === 'taxa' ? 'Fatias proporcionais à <b>taxa de acerto (%)</b> em cada nível.' : 'Fatias proporcionais ao <b>volume de acertos</b> vindos de cada nível.') + '</span>' +
+        '<div class="taf-seg" role="group" aria-label="Modo do gráfico de pizza">' +
+          '<button type="button" data-mp="taxa" class="' + (modoPizzaAtual === 'taxa' ? 'ativo' : '') + '">% de acerto</button>' +
+          '<button type="button" data-mp="volume" class="' + (modoPizzaAtual === 'volume' ? 'ativo' : '') + '">Volume de acertos</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="painel-grid">' + ordenados.map(function (x) {
+        var c = x.info, st = x.st;
+        return '<article class="card painel-card' + (x.atual ? ' atual' : '') + '">' +
+          '<div class="painel-head"><div><h3>' + esc(c.sigla) + (x.atual ? ' <span class="tag">Atual</span>' : '') + '</h3>' +
+            '<small>' + esc(c.nome) + '</small></div>' +
+            '<span class="tag">' + (st.totPct === null ? '0%' : st.totPct + '% geral') + '</span></div>' +
+          blocoPizzaHtml(st, modoPizzaAtual) +
+          '<div class="painel-foot"><span>' + st.totQ + ' ' + (st.totQ === 1 ? 'questão feita' : 'questões feitas') + ' · ' + st.provas + ' ' + (st.provas === 1 ? 'simulado' : 'simulados') + '</span>' +
+            (x.atual ? '<a href="#" data-ir-simular="1">Treinar agora →</a>' : '<a href="' + esc(c.href) + '">Abrir ' + esc(c.sigla) + ' →</a>') +
+          '</div></article>';
+      }).join('') + '</div>';
+
+    box.querySelectorAll('[data-mp]').forEach(function (b) {
+      b.onclick = function () { modoPizzaAtual = b.dataset.mp; renderPainel(); };
+    });
+    var irSim = box.querySelector('[data-ir-simular]');
+    if (irSim) irSim.onclick = function (ev) { ev.preventDefault(); montarStats(); aplicarModo(); mostrar('home'); };
+  }
+
   document.querySelectorAll('.topnav [data-view]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       ev.preventDefault();
@@ -852,6 +1060,7 @@
       clearInterval(tick); S = null; fecharCiclos();
       var v = a.dataset.view;
       if (v === 'portfolio') abrirPortfolio();
+      else if (v === 'painel') abrirPainel();
       else if (v === 'evolucao') abrirEvolucao();
       else if (v === 'edital') { renderEdital(); mostrar('edital'); }
       else if (v === 'taf') { renderTaf(); mostrar('taf'); }
